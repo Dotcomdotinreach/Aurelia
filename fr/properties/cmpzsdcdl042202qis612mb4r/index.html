@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legend Hill - Villa Chamarel | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const map = L.map('property-map', { scrollWheelZoom: false }).setView([-20.3495468, 57.3695814], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        L.marker([-20.3495468, 57.3695814]).addTo(map);
+      });
+    </script>
+  
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../fr/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../en/properties/cmpzsdcdl042202qis612mb4r/" class="lang-switch">EN</a>
+
+          <a class="btn-signin" href="../../../fr/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Connexion</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher des propriétés (ex. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Populaire :</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Maurice</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Le luxe est dans chaque détail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Fermer</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../fr/properties/" class="sliding-menu-link"><span class="num">01</span><span>La Collection</span></a>
+            <a href="../../../fr/projects/" class="sliding-menu-link"><span class="num">02</span><span>Programmes Neufs</span></a>
+            <a href="../../../fr/about/" class="sliding-menu-link"><span class="num">03</span><span>Le Cabinet</span></a>
+            <a href="../../../fr/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Maurice</span></a>
+            <a href="../../../fr/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../fr/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Estimations</span></a>
+            <a href="../../../fr/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../fr/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Retour à la Collection
+      </a>
+      
+      <div class="prop-detail-title-row">
+        <div>
+          <span class="card-location">64, rue Sainte</span>
+          <h1 style="margin-top: 0.5rem; font-size: clamp(2rem, 4vw, 3rem);">Legend Hill - Villa Chamarel</h1>
+        </div>
+        <div class="prop-detail-price"><span class="price-val-converted" data-price-eur="4841000">€48,41,000</span></div>
+      </div>
+    </section>
+
+    <!-- Specs Bar -->
+    <section class="container">
+      <div class="prop-specs-bar">
+        
+          <div class="spec-box">
+            <span class="spec-val">5</span>
+            <span class="spec-lbl">Chambres</span>
+          </div>
+        
+        
+          <div class="spec-box">
+            <span class="spec-val">331 m²</span>
+            <span class="spec-lbl">Surface Habitable</span>
+          </div>
+        
+        
+          <div class="spec-box">
+            <span class="spec-val">1291 m²</span>
+            <span class="spec-lbl">Terrain</span>
+          </div>
+        
+        <div class="spec-box">
+          <span class="spec-val" style="font-size: 1.25rem; font-family: var(--font-sans); margin-top: 0.6rem;">Maurice</span>
+          <span class="spec-lbl" style="margin-top: 0.25rem;">Région</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="container gallery-container">
+      <div class="gallery-main relative group" data-images="%5B%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595304%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fvue_piscine_-_pool_view.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595301%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsuite_parentale_-_master_bedroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595301%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fvue_-_view.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595301%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fmaster_dressing.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595301%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fchambre_5_-_bedroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595301%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fdouble_vasque_-_double_sink.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595302%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fvue_terrasse_chambre_-_bedroom_terrace_view.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595302%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fdressing.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595302%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2FVilla_3_drone.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595302%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fchambre_3_-_bedroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595302%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fchambre_1_-_bedroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595302%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fvue_terrasse_-_terrace_view.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595302%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2FChambre_vue_-_bedroom_view.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595302%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fchambre_4_-_bedroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595303%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsalle_de_bain_3_-_bathroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595303%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsalle_a_manger_-_dining_1.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595303%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2FChambre_vue_mer_-_bedroom_sea_view.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595303%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fpaysage_-_landscaping.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595303%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2FChambre_-_bedroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595303%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsalle_a_manger_-_dining.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595304%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fcave_-_cellar.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595304%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fvue_chambre_-_bedroom_view.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595304%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fvue_rez-de-chaussee_-_ground_floor_view.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595304%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fexterieur_-_outdoor.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595304%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fcuisine_-_kitchen.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595304%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fchambre_lit_double_-_twin_bedroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595304%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fchambre_-_bedroom_2.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595304%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsalle_a_manger_sejour_-_dining_living.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595305%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsejour_-_living_1.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595305%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fterrasse_-_terrace.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595305%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsalle_de_bain_2_-_bathroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595305%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fchambre_-_bedroom_4.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595305%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsalle_de_bain_master_-_master_bathroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595305%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fchambre_2_-_bedroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595305%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsalle_a_manger_effet_nuit_-_dining_night.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595305%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fcave_a_vin_-_wine_cellar.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595306%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsejour_-_living.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595306%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Ftable_a_manger_exterior_-_outdoor_dining.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595306%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fcuisine_s_a_m-_kitchen_dining.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595306%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsalle_de_bain_1_-_bathroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595306%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsalle_de_bain_-_bathroom.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595306%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fvue_piscine_-_pool_view_1.jpeg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1780595306%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmpzsdcdl042202qis612mb4r%2Fsejour_vue_cuisine_-_living_view_kitchen.jpeg.jpg%22%5D" style="position: relative; overflow: hidden; cursor: pointer; display: flex; justify-content: center; align-items: center;">
+        
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_piscine_-_pool_view.jpeg.jpg" id="main-gallery-img" alt="Legend Hill - Villa Chamarel">
+          <div class="gallery-expand-btn" style="position: absolute; top: 1.5rem; right: 1.5rem; width: 40px; height: 40px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 25; pointer-events: none; border: 1px solid rgba(255, 255, 255, 0.25); transition: background-color 0.3s;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize-2"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
+          </div>
+
+        
+      </div>
+      <div class="gallery-thumbs">
+        
+      <div class="thumb-item active" data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_piscine_-_pool_view.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_piscine_-_pool_view.jpeg.jpg" alt="Thumbnail 1">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595301/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/suite_parentale_-_master_bedroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595301/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/suite_parentale_-_master_bedroom.jpeg.jpg" alt="Thumbnail 2">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595301/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_-_view.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595301/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_-_view.jpeg.jpg" alt="Thumbnail 3">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595301/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/master_dressing.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595301/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/master_dressing.jpeg.jpg" alt="Thumbnail 4">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595301/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_5_-_bedroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595301/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_5_-_bedroom.jpeg.jpg" alt="Thumbnail 5">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595301/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/double_vasque_-_double_sink.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595301/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/double_vasque_-_double_sink.jpeg.jpg" alt="Thumbnail 6">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_terrasse_chambre_-_bedroom_terrace_view.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_terrasse_chambre_-_bedroom_terrace_view.jpeg.jpg" alt="Thumbnail 7">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/dressing.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/dressing.jpeg.jpg" alt="Thumbnail 8">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/Villa_3_drone.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/Villa_3_drone.jpeg.jpg" alt="Thumbnail 9">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_3_-_bedroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_3_-_bedroom.jpeg.jpg" alt="Thumbnail 10">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_1_-_bedroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_1_-_bedroom.jpeg.jpg" alt="Thumbnail 11">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_terrasse_-_terrace_view.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_terrasse_-_terrace_view.jpeg.jpg" alt="Thumbnail 12">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/Chambre_vue_-_bedroom_view.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/Chambre_vue_-_bedroom_view.jpeg.jpg" alt="Thumbnail 13">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_4_-_bedroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595302/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_4_-_bedroom.jpeg.jpg" alt="Thumbnail 14">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_de_bain_3_-_bathroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_de_bain_3_-_bathroom.jpeg.jpg" alt="Thumbnail 15">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_a_manger_-_dining_1.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_a_manger_-_dining_1.jpeg.jpg" alt="Thumbnail 16">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/Chambre_vue_mer_-_bedroom_sea_view.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/Chambre_vue_mer_-_bedroom_sea_view.jpeg.jpg" alt="Thumbnail 17">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/paysage_-_landscaping.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/paysage_-_landscaping.jpeg.jpg" alt="Thumbnail 18">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/Chambre_-_bedroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/Chambre_-_bedroom.jpeg.jpg" alt="Thumbnail 19">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_a_manger_-_dining.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595303/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_a_manger_-_dining.jpeg.jpg" alt="Thumbnail 20">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/cave_-_cellar.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/cave_-_cellar.jpeg.jpg" alt="Thumbnail 21">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_chambre_-_bedroom_view.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_chambre_-_bedroom_view.jpeg.jpg" alt="Thumbnail 22">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_rez-de-chaussee_-_ground_floor_view.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_rez-de-chaussee_-_ground_floor_view.jpeg.jpg" alt="Thumbnail 23">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/exterieur_-_outdoor.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/exterieur_-_outdoor.jpeg.jpg" alt="Thumbnail 24">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/cuisine_-_kitchen.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/cuisine_-_kitchen.jpeg.jpg" alt="Thumbnail 25">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_lit_double_-_twin_bedroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_lit_double_-_twin_bedroom.jpeg.jpg" alt="Thumbnail 26">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_-_bedroom_2.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_-_bedroom_2.jpeg.jpg" alt="Thumbnail 27">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_a_manger_sejour_-_dining_living.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_a_manger_sejour_-_dining_living.jpeg.jpg" alt="Thumbnail 28">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/sejour_-_living_1.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/sejour_-_living_1.jpeg.jpg" alt="Thumbnail 29">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/terrasse_-_terrace.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/terrasse_-_terrace.jpeg.jpg" alt="Thumbnail 30">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_de_bain_2_-_bathroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_de_bain_2_-_bathroom.jpeg.jpg" alt="Thumbnail 31">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_-_bedroom_4.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_-_bedroom_4.jpeg.jpg" alt="Thumbnail 32">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_de_bain_master_-_master_bathroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_de_bain_master_-_master_bathroom.jpeg.jpg" alt="Thumbnail 33">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_2_-_bedroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/chambre_2_-_bedroom.jpeg.jpg" alt="Thumbnail 34">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_a_manger_effet_nuit_-_dining_night.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_a_manger_effet_nuit_-_dining_night.jpeg.jpg" alt="Thumbnail 35">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/cave_a_vin_-_wine_cellar.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595305/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/cave_a_vin_-_wine_cellar.jpeg.jpg" alt="Thumbnail 36">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/sejour_-_living.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/sejour_-_living.jpeg.jpg" alt="Thumbnail 37">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/table_a_manger_exterior_-_outdoor_dining.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/table_a_manger_exterior_-_outdoor_dining.jpeg.jpg" alt="Thumbnail 38">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/cuisine_s_a_m-_kitchen_dining.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/cuisine_s_a_m-_kitchen_dining.jpeg.jpg" alt="Thumbnail 39">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_de_bain_1_-_bathroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_de_bain_1_-_bathroom.jpeg.jpg" alt="Thumbnail 40">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_de_bain_-_bathroom.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/salle_de_bain_-_bathroom.jpeg.jpg" alt="Thumbnail 41">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_piscine_-_pool_view_1.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_piscine_-_pool_view_1.jpeg.jpg" alt="Thumbnail 42">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/sejour_vue_cuisine_-_living_view_kitchen.jpeg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595306/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/sejour_vue_cuisine_-_living_view_kitchen.jpeg.jpg" alt="Thumbnail 43">
+      </div>
+    
+      </div>
+    </section>
+
+    <!-- Description & Contact -->
+    <section class="container section-padding" style="border-top: 1px solid hsl(var(--border));">
+      <div class="grid-2">
+        <div>
+          <h2 style="font-size: 2.2rem; margin-bottom: 2rem;">À propos du bien</h2>
+          <div class="markdown-content font-sans" style="line-height: 1.8; color: hsl(var(--muted-foreground));">
+            <p>Dominant le lagon mauricien face au Morne, au sein du programme exclusif Legend Hill à Rivière Noire, la villa Chamarel incarne une vision raffinée du luxe tropical contemporain.</p><p>Pensée comme une résidence intimiste ouverte sur l’horizon, cette propriété d’exception développe près de 677 m² d’espaces de vie dans une parfaite continuité entre intérieur et extérieur.</p><p>Les vastes réceptions s’organisent autour d’une cuisine ouverte élégamment intégrée, tandis que les cinq suites disposent chacune de leur salle de bains privative. Dressing, buanderie et espaces de service complètent des prestations conçues pour un confort absolu au quotidien.</p><p>L’architecture privilégie les volumes généreux, la lumière naturelle et les perspectives permanentes sur le lagon. Les matériaux nobles, les textures organiques et les inspirations mauriciennes subtilement revisitées composent une atmosphère élégante et apaisante.</p><p>À l’extérieur, les terrasses prolongent naturellement les espaces de vie et accueillent une spectaculaire piscine à débordement de 36 m², parfaitement intégrée à son environnement tropical. Depuis chaque pièce, les vues panoramiques embrassent le lagon et les reliefs emblématiques de la côte ouest mauricienne.</p><p>La propriété peut accueillir jusqu’à dix personnes et bénéficie d’un terrain paysager d’environ 1 291 m².</p><p>Les propriétaires ont également accès aux prestations et services du resort Legend Hill, offrant un niveau de confort et d’accompagnement comparable aux plus belles adresses hôtelières de l’île.</p><p>Une adresse rare où intimité, nature et sophistication s’équilibrent avec élégance.</p><p>5 chambres, 5 salles de bains, piscine privative.</p><p>Surface de vie intérieure : 330,7 m2.</p><p>Surface de vie extérieure : 346,6 m2.</p>
+          </div>
+        </div>
+        
+        <div style="background-color: hsl(var(--secondary)); padding: 3rem; border: 1px solid hsl(var(--border));">
+          <h3 style="margin-bottom: 1.5rem;">Intéressé ?</h3>
+          <p style="color: hsl(var(--muted-foreground)); margin-bottom: 2rem; font-family: var(--font-sans); line-height: 1.6;">Contactez-nous pour de plus amples informations ou pour organiser une visite.</p>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <a href="mailto:p.monville@aureliaestates.com" class="btn-dark" style="text-align: center;">Nous Écrire</a>
+            <a href="tel:+33488043807" class="btn-outline" style="text-align: center;">Nous Appeler</a>
+          </div>
+          
+          <div style="margin-top: 2rem; font-family: var(--font-sans); font-size: 0.85rem; border-top: 1px solid hsl(var(--border)); padding-top: 1.5rem;">
+            <p style="margin-bottom: 0.5rem;"><strong>Email:</strong> p.monville@aureliaestates.com</p>
+            <p><strong>Tel:</strong> +33 4 88 04 38 07</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location map -->
+    
+      <section class="container section-padding" style="border-top: 1px solid hsl(var(--border));">
+        <h2>Localisation</h2>
+        <div class="map-container" id="property-map"></div>
+      </section>
+    
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Vivez Inspiré</h4>
+          <p class="newsletter-text">
+            Inscrivez-vous pour recevoir notre sélection de biens et nos analyses de marché.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+            <input type="email" placeholder="Votre adresse e-mail" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Siège Social</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Bureau Océan Indien</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/properties/?region=mauritius">Maurice</a></li>
+            <li><a href="../../../fr/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../fr/projects/">Programmes Neufs</a></li>
+            <li><a href="../../../fr/news/">Le Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Entreprise</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/about/">À Propos</a></li>
+            <li><a href="../../../fr/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          <a href="../../../fr/terms/">Conditions d'Utilisation</a>
+          <a href="../../../fr/gdpr/">RGPD</a>
+          <a href="../../../fr/cookies/">Cookies</a>
+          <a href="../../../fr/legal/">Mentions Légales</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

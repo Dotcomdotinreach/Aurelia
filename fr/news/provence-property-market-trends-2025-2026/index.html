@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provence Property Market Trends 2025-2026 | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../fr/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../en/news/provence-property-market-trends-2025-2026/" class="lang-switch">EN</a>
+
+          <a class="btn-signin" href="../../../fr/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Connexion</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher des propriétés (ex. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Populaire :</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Maurice</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Le luxe est dans chaque détail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Fermer</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../fr/properties/" class="sliding-menu-link"><span class="num">01</span><span>La Collection</span></a>
+            <a href="../../../fr/projects/" class="sliding-menu-link"><span class="num">02</span><span>Programmes Neufs</span></a>
+            <a href="../../../fr/about/" class="sliding-menu-link"><span class="num">03</span><span>Le Cabinet</span></a>
+            <a href="../../../fr/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Maurice</span></a>
+            <a href="../../../fr/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../fr/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Estimations</span></a>
+            <a href="../../../fr/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../fr/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Retour au Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">Provence Property Market Trends 2025-2026</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Provence Property Market Trends 2025-2026" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The Provence property market 2025 and 2026 is entering a more confident, but also more selective, phase. Across France, the resale market showed clear signs of recovery through 2025, while price growth remained measured. In provincial France, existing-home prices returned to positive annual growth in late 2025, with apartments generally advancing faster than houses.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For Provence, this creates a market shaped less by broad momentum than by the quality, location and usability of each property. Marseille, the Aix-en-Provence countryside, the Luberon, the Alpilles and the Avignon-side Provençal axis each offer a different ownership setting. Urban apartments, bastides, village houses, countryside estates and character homes do not respond to the same expectations.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In 2025 and 2026, the strongest reading of Provence is therefore one of renewed confidence, clearer buyer expectations and sharper differentiation between locations and property types. The most attractive assets are those that combine setting, architectural quality, practical comfort and long-term coherence.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">At the national level, the recovery is now visible enough to treat as real. Existing-home activity has picked up again, and the latest signals point toward a market that has stabilised and resumed direction at a more sustainable pace.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This matters because the current cycle is not simply about more transactions. It is also about more deliberate decisions. Buyers who paused projects in 2023 and 2024 are re-entering the market with clearer priorities and a more analytical mindset.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Financing conditions became more workable in late 2025, with average rates for new housing loans stabilising around 3.09% to 3.10%. In early 2026, rates edged upward again, so financing remains a point to monitor rather than a settled advantage. Even so, this shift helped reactivate some projects, especially among motivated second-home buyers, lifestyle purchasers and investors looking for assets with real use value.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For Provence, this creates a specific market dynamic. Demand is present, but it is more precise. Buyers are not only asking whether a property is beautiful. They are asking whether it is usable, well located, technically coherent and suited to the way they intend to own it.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The most meaningful shift is qualitative. The market has moved from hesitation to renewed engagement, but buyers are now more selective about what they are willing to buy, finance and maintain.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Well-positioned properties continue to attract attention. Others may require more careful pricing, stronger presentation or a clearer explanation of their potential. Time on market has become a more useful signal, because properties aligned with demand tend to move more convincingly.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This shift is particularly visible in Provence because the region naturally offers a wide range of property types and ownership experiences. A buyer considering a city apartment in Marseille is not weighing the same priorities as a buyer looking at a bastide near Aix-en-Provence or a character home in the Luberon. The recent market adjustment did not reduce the appeal of Provence. It made buyers more precise about the form of Provençal ownership they want.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">What stands out in 2025 and 2026 is the clearer hierarchy between properties. The homes most likely to hold attention are those whose value proposition is immediately understandable. They are well located, coherent in their design and condition, and aligned with how they are meant to be used.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This shift is reinforced by structural factors. Energy performance now plays a more visible role. Regulatory frameworks around rental and property condition have evolved. Buyers are more attentive to long-term costs, works and comfort.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In a region where many desirable properties are older, this has real implications. Renovation remains attractive when the project is clearly understood, properly assessed and aligned with the buyer’s intentions. But turnkey properties with strong technical fundamentals and minimal uncertainty now stand out more clearly. They offer immediate usability and a smoother ownership experience.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">One of the clearest trends in the Provence property market is the strong position of homes that are already usable, coherent and well maintained. This does not mean buyers no longer appreciate renovation potential. Provence has always attracted people who are sensitive to character, architecture and the possibility of shaping a property over time.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The difference is that renovation is now assessed with greater attention to timing, coordination, technical works and budget. Works require reliable contractors, local coordination, technical understanding and financial planning. For buyers who do not live in France full-time, this becomes an important part of the ownership decision.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Turnkey homes therefore offer more than comfort. They offer ease, clarity and immediate enjoyment. They allow buyers to understand how the property will function from the first season of ownership, with clearer costs and fewer operational unknowns.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Renovation assets remain attractive for buyers who want land, authenticity, scale or a specific architectural identity. Their appeal is strongest when the project is clearly defined and when the final result supports both the emotional and practical logic of ownership.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Property type now plays a central role in shaping value. In Provence, a village house, a bastide, a mas, a countryside estate and a city apartment do not answer the same ownership brief.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A city apartment in Marseille may offer ease, accessibility and lower operational complexity. A bastide in the Aix countryside offers balance and elegance, but usually requires a different level of involvement. A mas in the Luberon may offer authenticity and landscape integration, but can also involve maintenance, land management and renovation exposure.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Buyers are therefore not only choosing a location. They are choosing a lifestyle structure. This reinforces the idea that Provence cannot be reduced to one single market. It is a combination of distinct ownership models, each responding to a different set of expectations.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Provence continues to benefit from strong structural appeal. Lifestyle, climate, cultural identity and international visibility all contribute to its long-term attractiveness. The region remains closely linked to second-home ownership and seasonal use, which supports underlying demand.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">But this broad appeal does not translate into uniform behaviour across the region. Marseille operates as an urban market with its own logic. Aix-en-Provence offers a more balanced residential environment. The Luberon and the Alpilles represent scarcity-sensitive, landscape-led markets. The Avignon-side axis introduces another layer, combining heritage, scale and different price positioning.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">These are not simply variations of the same market. They are distinct environments that share a regional identity, but require different ways of reading value.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Marseille occupies a specific place within the Provençal market. It responds to buyers looking for a more immediate and operational form of ownership, particularly through luxury apartment living in central or waterfront locations.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The appeal of Marseille lies in its clarity. Apartments in central and waterfront settings offer accessibility, ease of use and a structure that can work year-round. For second-home buyers, this can represent a simpler alternative to countryside ownership.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This does not make Marseille superior to other parts of Provence. It makes it different. A luxury apartment in Marseille does not need to be read against the same criteria as a country house in the Luberon. It answers another brief, suited to buyers who want an urban Provençal base with energy, sea views, access and lower day-to-day complexity.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The Aix-en-Provence countryside offers a different proposition. Here, the attraction lies in balance rather than immediacy.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Buyers drawn to this area are often looking for a more stable form of Provençal living. The environment combines accessibility, architectural quality and a lifestyle that can extend beyond occasional use. It is not purely seasonal.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This balance makes Aix particularly resilient in a selective market. Buyers can seek privacy, space and elegance while remaining connected to services, transport links and cultural life. In a market where usability matters more, this combination becomes increasingly valuable.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The Luberon and the Alpilles occupy a distinctive emotional space within Provence. They represent a deeply rooted vision of the region, built around landscape, heritage and atmosphere.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">These areas often function as scarcity-sensitive premium markets, where availability can be limited and property selection becomes more specific. The most desirable properties are often highly particular in character, which supports value and increases the importance of careful selection.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Ownership here asks for a more engaged relationship with place. Older buildings, land, renovation choices and long-term stewardship all play a role. Buyers are drawn to these areas for their identity, but also for the depth and character of the ownership experience they can offer.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The strongest homes in the Luberon and the Alpilles are not simply beautiful. They offer a coherent relationship between architecture, setting, privacy, access and long-term maintenance.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The Avignon-side axis introduces another dimension. It offers access to larger properties, heritage homes and more expansive land configurations.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This part of Provence is less defined by image and more by substance. Buyers may find more space, more architectural depth and different value structures compared with more iconic micro-markets. For some, this represents an opportunity to engage with Provence in a more grounded way.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">As elsewhere, clarity remains key. The strongest properties are those that balance character with usability. Vineyard settings, countryside estates and homes near historic towns can offer a broader ownership experience, provided the property is aligned with the buyer’s intended use.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Second-home ownership remains one of the major forces behind the appeal of Provence, but buyers are becoming more strategic about how a second home will actually function.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The question is no longer only whether a home is beautiful enough for holidays. It is whether it can support repeated use, family stays, remote work, guest visits, maintenance needs and possible seasonal rental periods without becoming difficult to manage.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is why access, local services, comfort, energy performance, security and management solutions now form part of the value equation. Seasonal rental potential also requires a more careful reading than before. While the 2025 G-rating rental restriction applies to long-term rentals rather than seasonal furnished tourist lets, energy performance, local rules, management, wear and tear, and seasonal demand still need to be assessed carefully.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For this reason, the strongest second-home decisions in Provence are not based only on charm. They are based on compatibility between the property, the buyer’s lifestyle and the level of operational involvement they are willing to accept.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Across all micro-markets, buyer behaviour is converging around a few key priorities.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Clarity of use is essential. Buyers want to understand how a property will function in their daily or seasonal life. Condition also matters more. The ability to use a property without major works is increasingly valued, and even buyers open to renovation want a realistic understanding of what the project involves.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Location remains fundamental, but it is now assessed in relation to accessibility, services and long-term practicality. A beautiful setting is stronger when it also supports the way the buyer intends to live.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Complexity is increasingly taken into account in pricing and buyer decision-making. Properties that require significant adaptation, renovation or ongoing management must justify that effort.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In Provence, the best purchase is rarely the one that looks attractive in isolation. It is the one where the setting, architecture, condition and intended use all work together.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The Provence property market in 2025 and 2026 should be understood as a market of regained confidence, greater clarity and more mature decision-making.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Activity has returned, prices have stabilised, and financing conditions are more workable than during the previous tightening phase. The region remains structurally attractive, supported by lifestyle appeal, second-home demand and the enduring strength of the Provençal identity.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">At the same time, the market is becoming more sophisticated, with increasing emphasis on coherence, quality and alignment between property and use.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For buyers, this means the opportunity is real, but it requires precision. Provence is not one decision. It is a series of choices about location, property type and level of involvement.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The strongest purchases are those where the property, the setting and the intended use all align. That is where the Provence market now finds its balance, and where its most compelling opportunities are taking shape.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.notaires.fr/fr/article/tendances-et-evolutions-des-prix-de-limmobilier-au-4e-trimestre-2025">Notaires de France — Tendances et évolutions des prix de l’immobilier au 4e trimestre 2025 (français)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.banque-france.fr/fr/statistiques/credit/credits-aux-particuliers-2025-11">Banque de France — Crédits aux particuliers, novembre 2025 (français)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.insee.fr/fr/statistiques/8684886">INSEE — 5 219 000 habitants en Provence-Alpes-Côte d’Azur au 1er janvier 2023 (français)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.insee.fr/fr/statistiques/8676183">INSEE — Les Bouches-du-Rhône et les Hautes-Alpes soutiennent la fréquentation touristique, saison estivale 2025 (français)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.ecologie.gouv.fr/politiques-publiques/audit-energetique-reglementaire">Ministère de la Transition écologique — Audit énergétique réglementaire (français)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.service-public.fr/particuliers/actualites/A17883">Service Public — Locations touristiques, de nouvelles règles en 2025 (français)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>This article is provided for general information only and reflects market observations available at the time of writing. It does not constitute financial, legal, tax or investment advice, and should not be relied upon as a recommendation to buy, sell or invest in any property. Property prices, financing conditions, rental rules and market trends may change over time and can vary significantly by location, property type and individual circumstances. Buyers should seek independent professional advice from qualified legal, tax, financial and real estate advisers before making any property purchase or investment decision.</em></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Vivez Inspiré</h4>
+          <p class="newsletter-text">
+            Inscrivez-vous pour recevoir notre sélection de biens et nos analyses de marché.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+            <input type="email" placeholder="Votre adresse e-mail" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Siège Social</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Bureau Océan Indien</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/properties/?region=mauritius">Maurice</a></li>
+            <li><a href="../../../fr/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../fr/projects/">Programmes Neufs</a></li>
+            <li><a href="../../../fr/news/">Le Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Entreprise</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/about/">À Propos</a></li>
+            <li><a href="../../../fr/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          <a href="../../../fr/terms/">Conditions d'Utilisation</a>
+          <a href="../../../fr/gdpr/">RGPD</a>
+          <a href="../../../fr/cookies/">Cookies</a>
+          <a href="../../../fr/legal/">Mentions Légales</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

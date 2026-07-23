@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living the Provence Lifestyle | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../fr/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../en/news/living-the-provence-lifestyle/" class="lang-switch">EN</a>
+
+          <a class="btn-signin" href="../../../fr/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Connexion</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher des propriétés (ex. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Populaire :</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Maurice</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Le luxe est dans chaque détail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Fermer</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../fr/properties/" class="sliding-menu-link"><span class="num">01</span><span>La Collection</span></a>
+            <a href="../../../fr/projects/" class="sliding-menu-link"><span class="num">02</span><span>Programmes Neufs</span></a>
+            <a href="../../../fr/about/" class="sliding-menu-link"><span class="num">03</span><span>Le Cabinet</span></a>
+            <a href="../../../fr/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Maurice</span></a>
+            <a href="../../../fr/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../fr/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Estimations</span></a>
+            <a href="../../../fr/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../fr/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Retour au Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">Living the Provence Lifestyle</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Living the Provence Lifestyle" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Provence lifestyle</strong> is shaped by villages, markets, vineyards, long lunches and a slower rhythm of life that still feels deeply rooted in place. It is a way of living in which beauty and everyday life remain naturally connected, from the fountain in the village square to the terrace table set almost without thought. What makes the region so compelling is not only its scenery, but the way it turns habit, season and pleasure into a coherent art of living.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is what gives Provence its lasting power. It offers more than charm. It offers a way of being in the world that feels calmer, more sensorial and more finely measured. Here, refinement rarely needs to announce itself. It appears in the line of a stone façade, in the shade cast by plane trees, in the quality of a simple lunch, in the ease with which indoors opens to the outdoors. Provence does not rely on excess. It relies on rightness.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That sense of rightness runs through everything. Here, even ordinary moments are given the space to matter. Provence suggests that pleasure does not need to be extravagant to be meaningful. It needs time, place and attention.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Some places impress immediately and then fade. Provence does the opposite. Its appeal deepens with familiarity because it is built not only on images, but on textures, scents, rhythms and familiar habits. Old stone warmed by the sun. Terracotta roofs rising above narrow lanes. Cypress trees drawing precise lines against the sky. Olive groves, vineyard edges, dry paths bordered by thyme and rosemary. Nothing feels ornamental. Everything feels lived with.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">There is a particular intelligence in the way Provence holds beauty. It is not preserved behind glass. It is touched, crossed, used and inhabited. A terrace becomes part of the house. A square becomes part of the day. A lane becomes part of memory. Even silence feels shaped here. It carries warmth, shade, scent and the distant movement of ordinary life. Provence understands that a place becomes memorable not only through what it shows, but through how it lets one live.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">If Provence has a heart, it is often found in its villages. Not simply because they are beautiful, though many are, but because they still preserve a scale of life that feels deeply human. A bakery, a café, a weekly market, a fountain at the centre of a square, a church bell marking the hour without urgency. These are signs of a world in which daily life still remains visible.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">What is so moving about the villages of Provence is that they feel inhabited rather than performed. They do not exist only to be admired. They continue to carry ordinary life, and that is exactly what gives them their emotional force. A lane in the afternoon heat. Chairs set out on a terrace. Half-closed shutters above pale stone walls. A dog sleeping in the shade. A few voices crossing the square. Beauty here is not isolated from life. It grows out of it.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">And yet Provence never offers one village mood repeated endlessly. Some villages feel lively and sociable, shaped by terraces, galleries and market mornings. Others are quieter, more inward, almost mineral in their calm. Some seem inseparable from vineyards. Others belong more naturally to hills, olive groves or open countryside. This variety matters. It means that Provence offers not one fixed dream, but many different ways of inhabiting beauty.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The villages of Provence also suggest that life can still be legible, and that sense of measure is one of the region’s deepest seductions.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Part of what makes Provence so distinctive is that it is experienced as much through the senses as through the eye. Light plays a leading role, of course. It falls sharply on pale façades, softens toward evening, warms ochre walls, settles across a square and changes the mood of a village from one hour to the next. But Provence is also a region of scent and sound. Lavender in the heat. Rosemary along a path. Warm stone. A breeze moving through cypress trees. The murmur of a fountain. The insistence of cicadas in summer.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This sensory richness gives Provence an unusual kind of presence. It does not remain a backdrop. It enters daily life. Morning air through open shutters. Linen drying in the sun. Fruit ripening on a kitchen counter. Herbs waiting on a table before lunch. Soap carrying the scent of the South. Provence is not only seen from the outside. It is felt from within.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Wine belongs to Provence with complete naturalness. It does not sit apart from the landscape, and still less from daily life. The vineyards are part of the scenery, part of the seasons, part of the table and part of the wider social fabric of the region. They accompany the road into a village, soften the horizon beyond old stone walls and return again at lunch, at the apéritif, in those long, unhurried moments that the South of France knows how to make feel essential.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is one of Provence’s great strengths. Wine here rarely feels detached from the life around it. It belongs to conversation as much as to tasting, to friendship as much as to expertise. Rosé may be the image most immediately associated with the region, but Provence is richer than a colour in a glass. What matters more deeply is the relationship between land, climate, food and people. Wine is not simply consumed here. It remains closely woven into daily life.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Wine also expresses something essential about Provence itself. Its refinement does not come from abstraction. It comes from terroir, from climate, from patience and cultivation. In that sense, wine is one expression of a wider Provence lifestyle shaped by land, season and sociability. It speaks of season, character, restraint and the quiet confidence of things done well.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">To speak of Provence without speaking of food would be to leave the portrait unfinished. Yet what makes Provençal gastronomy so compelling is not excess, but clarity. Olive oil, herbs, ripe vegetables, fish, cheeses, truffles, fruit at the height of the season, all used with enough restraint to let the ingredients speak for themselves. Provence does not confuse richness with abundance. It understands that flavour becomes more memorable when it is given space.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">There is something deeply satisfying in that approach. A tomato that tastes fully of summer. A slice of goat’s cheese. A little tapenade. Grilled fish with fennel. Apricots or figs at the end of lunch. A table that remains simple and yet somehow complete. The pleasure lies in ripeness, freshness and timing, and in the confidence of a cuisine that does not need to overstate itself.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">And yet Provence is not rustic in any narrow sense. It moves easily between the village table and culinary refinement. The same region that values market produce also knows how to cultivate finesse. Simplicity and sophistication are not in conflict here. They belong to the same culture of taste.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">More deeply still, meals in Provence are not treated as an interruption to the day. They are one of the ways the day becomes meaningful. A lunch that lingers. A table in the shade. Bread passed slowly. Conversation given time. Food is not only nourishment, nor merely indulgence. It is one of the forms through which life is made fuller.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">If the table is one expression of Provence, the market is its heartbeat. It is there that the region feels most immediate. Familiar stalls returning each week. Conversation passing as naturally as goods from hand to hand. The market is not an accessory to local life. It is one of the ways local life still takes shape.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">It also reveals how deeply Provence remains a seasonal place. Spring arrives with freshness and colour. Summer stretches into long lunches and evenings outdoors. Autumn deepens both the landscape and the appetite. Winter brings a quieter pleasure, more intimate, shaped by olive oil, warm dishes and shorter days. Provence never feels fixed in one mood. It changes with the year, and that changing rhythm is part of what gives it depth.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">To live in Provence is also to feel the year unfold through its own distinct pleasures and rhythms: the terrace in summer, then the colder months drawing life indoors, with warm interiors, crackling fires and the scent of roasting chestnuts in the air, before spring returns with its first softness after winter quiet. Provence does not merely accompany the seasons. It gives them shape.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Provence is not only sensorial. It is convivial. The terrace matters here, and so does the apéritif, the spontaneous meeting, the unhurried conversation, the sense that being together does not always need to be arranged in order to matter. There is a sociability in Provence that feels light rather than demonstrative. It lives in the café, in the square, in the easy occupation of public space, in the way a village can feel both calm and inhabited at once.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is one of the most attractive aspects of life in the region. Many people are drawn to Provence for its beauty, but remain attached to it because of its social ease. These small freedoms shape the emotional texture of a place.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In Provence, the art of being together is woven through small, familiar moments that make everyday life warmer and more human. The terrace, the village lunch, the evening walk, the familiar exchange at the bakery, all of it contributes to a way of living in which one is not constantly cut off from others.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Provence lifestyle</strong> is also expressed through making. Savoir-faire is encountered in the village street as much as in the home: in artisan shops, small galleries, workshops and ateliers where pottery, ceramics, soaps, fabrics, santons and other handmade objects remain part of the region’s visual language.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is part of what gives the region such appeal. Craftsmanship is not hidden behind heritage alone. It remains visible, browseable and alive. One passes from a square into a small shop, from a village lane into an atelier, from a market street into a gallery where local materials, colours and forms continue to shape what is made. In this way, craftsmanship remains woven into the experience of Provence itself.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">What one brings home from that world is therefore more than an object. It is a continuation of atmosphere. Beauty is rarely separated from use here. It appears in the textures, materials and gestures of daily life, in the quiet presence of things made well and meant to last. The home becomes one extension of that sensibility: warm, grounded and open to its surroundings, with indoor life rarely imagined as entirely separate from terraces, courtyards, gardens and the slower pleasures of the outdoors.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This, too, is part of Provençal savoir-faire: not ostentation, but attention. A way of shaping objects, spaces and daily habits so that life feels both beautiful and at ease.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Any true reading of Provence would feel incomplete if it stopped at villages, wine and food. The region also carries real cultural and architectural depth. Its towns and cities bring another register to the Provençal experience, one shaped by heritage, art, elegant streets, old stone, Roman traces, festivals and a long familiarity with beauty. Provence is not only pastoral. It is also cultivated in the fullest sense of the word.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That is part of what gives the region such resonance. It offers retreat, but not withdrawal. It offers calm, but not emptiness. There is movement here, but of a different kind. Exhibitions, market days, architecture, conversation, cultural life woven into the everyday. Even in its more urban expressions, Provence remains human in scale.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">It is no coincidence that artists and writers have found so much to love here. The quality of light, the structure of the landscape, the contrast between heat and shade, the weight of old stone, the clarity of colour, all of it seems to invite attention. Provence sharpens perception. It turns looking into a deeper act. That is why it has inspired painters, photographers and dreamers for so long.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">One of Provence’s real strengths is that it does not impose a single idea of happiness. Some are drawn to hilltop villages and inland quiet, where the countryside is never far away and the days seem to unfold more slowly. Others prefer the life of elegant towns, where markets, galleries, restaurants and cultural life bring a little more movement to the week. Others still respond most strongly to vineyard landscapes, where the sense of place feels especially complete.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This variety is part of the region’s richness. Provence allows for different temperaments, different rhythms, different ways of imagining the good life. Solitude and sociability, simplicity and refinement, heritage and pleasure, rural calm and cultural vitality all find their place here. That is why the region holds the imagination so strongly. It offers not one Provence, but many.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">And perhaps this is what gives Provence its lasting relevance. It can be contemplative or animated, polished or rustic, inward or convivial, and that openness is part of what allows such deep personal attachment.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">To explore how the Provence lifestyle can translate into real homes, browse a selection of character properties, stone houses and contemporary villas from Aurelia Luxury Estates’s Provence portfolio.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmordbv3z002m02s9onef3tpi">Vaugines, character home near Lourmarin</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmoqskrdb00lv02r3l86ppxby">Cheval-Blanc, renovated stone mas in the Luberon</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmoqqbuvl00ky02r3cn48atww">Cucuron, historic property in the Luberon</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmn4zj1sq004hp602setqc3m1">Sorgues, 17th-century Provençal stone house near Mont Ventoux</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmor7cbhi00qm02r310moue16">Le Puy-Sainte-Réparade, contemporary villa near Aix-en-Provence</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>This article is provided for general informational and editorial purposes only. It is intended to describe the lifestyle, atmosphere and cultural appeal of Provence, and should not be considered legal, tax, financial, investment or real estate advice.</em></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Vivez Inspiré</h4>
+          <p class="newsletter-text">
+            Inscrivez-vous pour recevoir notre sélection de biens et nos analyses de marché.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+            <input type="email" placeholder="Votre adresse e-mail" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Siège Social</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Bureau Océan Indien</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/properties/?region=mauritius">Maurice</a></li>
+            <li><a href="../../../fr/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../fr/projects/">Programmes Neufs</a></li>
+            <li><a href="../../../fr/news/">Le Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Entreprise</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/about/">À Propos</a></li>
+            <li><a href="../../../fr/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          <a href="../../../fr/terms/">Conditions d'Utilisation</a>
+          <a href="../../../fr/gdpr/">RGPD</a>
+          <a href="../../../fr/cookies/">Cookies</a>
+          <a href="../../../fr/legal/">Mentions Légales</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

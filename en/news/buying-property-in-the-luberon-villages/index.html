@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buying Property in the Luberon Villages | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../en/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../fr/news/buying-property-in-the-luberon-villages/" class="lang-switch">FR</a>
+
+          <a class="btn-signin" href="../../../en/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Sign In</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Search properties (e.g. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Popular:</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Mauritius</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Luxury is in each detail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Close</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../en/properties/" class="sliding-menu-link"><span class="num">01</span><span>The Collection</span></a>
+            <a href="../../../en/projects/" class="sliding-menu-link"><span class="num">02</span><span>New Developments</span></a>
+            <a href="../../../en/about/" class="sliding-menu-link"><span class="num">03</span><span>The Firm</span></a>
+            <a href="../../../en/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Mauritius</span></a>
+            <a href="../../../en/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../en/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Valuations</span></a>
+            <a href="../../../en/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../en/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../en/privacy/">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">Buying Property in the Luberon Villages</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Buying Property in the Luberon Villages" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Buying property in the Luberon villages is rarely a matter of choosing a beautiful setting alone. What draws buyers here is the sense that landscape, architecture and village life still belong naturally together. The beauty of the Luberon does not feel added on. It is woven into the scale of the villages, the texture of the stone, the cultivation of the land, the quality of the light and the way daily life still seems to unfold in close connection with its surroundings.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">But that coherence should not be mistaken for uniformity. The Luberon may appear unified at first glance, yet its villages offer distinctly different ways of living in Provence. Some feel more social and immediately accessible, while others are more elevated, more discreet, more symbolic or more seasonal in rhythm. That difference matters because the strongest purchase is rarely the one that best reflects a general image of Provence, but the one that fits most convincingly with the life a buyer truly wants to lead there.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Part of the Luberon’s appeal lies in the depth of identity it still retains. This is not simply a collection of beautiful villages set across a rural backdrop, but a territory whose landscape, architecture and cultivation have long been shaped in relation to one another. Its position within a protected regional park with UNESCO recognition only reinforces that sense of continuity and substance.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For buyers, that matters because value here is rarely confined to the property alone. It is tied to a wider environment: the integrity of the village, the quality of the setting and the enduring coherence between house, landscape and way of life.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">One of the most important things to understand when buying here is that the Luberon is not one flat property landscape. Village character changes meaningfully from one setting to another. South Luberon villages such as Lourmarin, Vaugines and Cucuron suggest one kind of balance, while more iconic or more elevated villages such as Bonnieux or Saint-Saturnin-lès-Apt introduce another.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That difference is not only visual. It is practical, emotional and social. Some villages lend themselves more naturally to a more social rhythm and a more immediately legible sense of village life. Others speak more through topography, long views, stronger visual drama or a more overt prestige image. Some feel more clearly shaped by year-round habitation, while others carry a more visible second-home rhythm. None of that makes one village superior to another. It simply means they suit different ways of living in Provence.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is why it is not especially useful to ask, in the abstract, which Luberon village is “best”. The more useful question is what kind of village life a buyer is actually seeking. Is the goal a place that feels elegant, social and easy to inhabit? A quieter village near stronger hubs? A more grounded setting with a stronger sense of ordinary life beneath the image? Or a more dramatic, elevated village identity where views, relief and symbolic presence carry greater weight?</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">These are not superficial distinctions. They shape how ownership feels over time. They influence how a buyer will use the property, how the village will feel in different seasons, and how naturally the purchase will fit into the rhythm of life the buyer wants to create in Provence.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Lourmarin is often one of the clearest reference points for buyers considering South Luberon villages. It has the kind of recognisable appeal that feels immediately convincing, yet its strength lies in more than reputation. What makes it persuasive is the balance it offers between beauty and legibility. It feels elegant without becoming brittle, lively without becoming chaotic, refined without becoming formal.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For buyers, that can be important. Some villages are beautiful to visit but more difficult to imagine as part of ordinary life. Lourmarin tends to feel easier to inhabit. Its rhythm is more readable, its atmosphere more immediately welcoming. The appeal lies not only in image, but in the sense that one could genuinely live there, return there often, or structure time there without constantly negotiating the village.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">It therefore suits buyers who want village life to feel cultivated and sociable. It often appeals to those drawn to movement, refinement, ease of access and a more visible sense of Provençal art de vivre. At the same time, it remains a highly desirable address, which is part of what gives it both its energy and its polish.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Vaugines speaks to a slightly different desire. It sits close enough to the stronger village anchors of South Luberon to benefit from their appeal, yet it retains a more discreet identity of its own. That distinction matters. Some buyers want the atmosphere of South Luberon, and perhaps even proximity to Lourmarin, without choosing a village whose name carries the same degree of exposure.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Vaugines can answer that need especially well. It suggests intimacy, calm and a closer relationship to the surrounding landscape. The village often feels quieter, more rooted and less defined by visibility. That discretion is part of what makes it so appealing.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is also where the difference between prestige and fit becomes especially clear. A buyer does not always need the most famous village to make the strongest purchase. Sometimes the better choice is the village that feels more aligned with how the property will actually be lived in. Vaugines offers beauty, atmosphere and location, but in a softer and more understated register. For buyers who value calm, authenticity and a more private sense of village life, that can be deeply persuasive.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cucuron introduces a different balance. It belongs fully to the same cultural and architectural world that draws buyers to the Luberon, yet it often feels more grounded and more naturally inhabited. In a buyer’s reading of the region, that matters. A village does not need to be the most photographed to be the most convincing.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Part of Cucuron’s appeal lies in that quieter assurance. It still carries the charm, character and material language that make the Luberon so desirable, but it often feels more settled and more lived in. There is a stronger sense of continuity between the beauty of the setting and the reality of everyday life.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For some buyers, that difference is decisive. They may admire the more iconic villages, yet feel more at ease in a setting where daily life appears more present and more stable. Cucuron can make particular sense for those who want the Luberon to feel inhabited as much as admired. That more settled rhythm is part of what gives the village its distinct appeal.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Bonnieux belongs to a more openly iconic reading of the Luberon. More than some other villages, it embodies the image many buyers already carry of Provence before they arrive: stone houses layered into the slope, panoramic views, light settling across the façades and a village silhouette deeply anchored in the landscape.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That is part of what gives Bonnieux its force. It speaks not only to everyday habitability, but also to the imagination. It tends to attract buyers who are drawn to elevation, architectural character and the strong presence of a village that asserts itself naturally in its surroundings. Ownership here often carries a more symbolic dimension, and for some buyers that is precisely part of the attraction.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Villages of this kind also remind us why beauty and fit must be considered together. A setting with this kind of presence often comes with a different relationship to access, visibility, seasonality and daily use. For some buyers, that is exactly the point. They are not looking for a softer or more residential expression of the Luberon, but for relief, authenticity and a village identity that leaves a more immediate impression. For others, what feels compelling at first glance may prove less aligned with the way they actually want to live in Provence.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That is why Bonnieux holds such an important place in a broader reading of the Luberon. It represents a form of ownership in which setting, relief and visual identity are central to the appeal, provided they align with the life a buyer genuinely wants to create there.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Saint-Saturnin-lès-Apt introduces a different kind of appeal. Where villages such as Bonnieux are often defined by image, presence and immediate recognisability, Saint-Saturnin-lès-Apt tends to speak through space, openness and a more expansive relationship to its surroundings. It introduces a quieter register and broadens the sense of what village life in the Luberon can be.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Not every buyer is looking for the most iconic expression of Provence. Some are drawn instead to altitude, calm, breadth of outlook and a stronger sense of distance from the more visible village circuit. Saint-Saturnin-lès-Apt can answer that desire particularly well. Its appeal lies less in symbolic prestige alone than in the feeling of air, horizon and a village life that remains closely tied to the surrounding terrain.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That difference matters. A village like this offers another way of inhabiting the Luberon: less centred on image, more centred on outlook; less about immediate impression, more about quiet depth and spatial ease. For buyers who want Provence to feel more open, more natural and slightly more removed, Saint-Saturnin-lès-Apt can offer a very convincing alternative.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The Luberon’s appeal is inseparable from a handful of villages that have come to shape its wider image. Gordes, Ménerbes and Roussillon still belong to the collective imagination of Provence. They help define the region’s prestige, its recognisability and much of the desire it inspires from abroad.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">But buying in the Luberon cannot rest on fame alone. A serious property reading of the region has to go further than reputation. The real question is not simply which villages are the most admired, but which ones correspond most naturally to the life a buyer wants to lead there.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That is where the Luberon becomes more interesting. Beyond its emblematic addresses, it offers several distinct ways of living in Provence: more social or more discreet, more iconic or more grounded, more panoramic or more immediately livable. The strongest purchase is rarely the one that follows image alone. It is the one where village, property and way of life come together with the most coherence.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The emotional appeal of the Luberon should never obscure the practical precision required when buying older village or rural property in France. In a market rich in village houses, mas, bastides, farmhouses and character homes, the due-diligence phase is not secondary. It is central to understanding what is really being acquired.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Condition matters. Energy performance matters. Risk information matters. The practical reality of access, land, vegetation and future works matters. Heritage context matters too, particularly in settings where the preservation of architectural character is part of the very reason the village feels so desirable.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">All of this is simply part of buying with clarity and confidence. The strongest purchases in the Luberon are rarely driven by image alone. They are the ones in which beauty, ownership realities, regulatory context and lifestyle fit have been considered together from the outset.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is especially important in villages or properties where the visual appeal is powerful. The more emotionally convincing a place feels, the more disciplined the buyer often needs to be. The question is never just whether a house is beautiful, but whether its reality matches the life the buyer wants to build around it.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In the end, the central question is not which village is most admired, but which one feels true to the life a buyer wants to inhabit.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For some, that will be Lourmarin, where elegance, movement and a more sociable rhythm come together. For others, it may be Vaugines or Cucuron, where the relationship to landscape feels quieter, more discreet and more grounded. For others still, Bonnieux or Saint-Saturnin-lès-Apt may feel more compelling because relief, views and topographic presence matter more than immediate ease.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That is what makes buying in the Luberon villages so singular. The region does not offer one idealised way of living in Provence, but several. The strongest purchase is rarely the one that follows reputation alone. It is the one where village, property and intended way of life align clearly enough to make ownership feel natural over time.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In a territory as differentiated and emotionally resonant as the Luberon, fit is often what turns a beautiful acquisition into a lasting one.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>This article is provided for general informational purposes only and does not constitute legal, tax, financial or real estate advice. Property regulations, purchase conditions, due diligence requirements and market conditions in France may change over time and should be verified with qualified professionals before making any decision. Buyers should seek independent advice from a notaire, tax adviser, legal adviser or relevant property professional before purchasing property in the Luberon or elsewhere in Provence.</em></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.destinationluberon.com/">Destination Luberon</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.destinationluberon.com/decouvrir/villes-et-villages/lourmarin">Destination Luberon, Lourmarin</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.destinationluberon.com/decouvrir/villes-et-villages/vaugines">Destination Luberon, Vaugines</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.parcduluberon.fr/en/institution-2/">Parc naturel régional du Luberon</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.insee.fr/fr/statistiques/1405599?geo=COM-84042">INSEE commune data: Cucuron</a>, <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.insee.fr/fr/statistiques/1405599?geo=COM-84140">Vaugines</a>, <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.insee.fr/fr/statistiques/1405599?geo=COM-84020">Bonnieux</a>, <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.insee.fr/fr/statistiques/1405599?geo=COM-84118">Saint-Saturnin-lès-Apt</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.service-public.gouv.fr/particuliers/vosdroits/N20591">French public guidance on property due diligence</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Live Inspired</h4>
+          <p class="newsletter-text">
+            Subscribe to receive our latest property selections and market insights.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Head Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Indian Ocean Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/properties/?region=mauritius">Mauritius</a></li>
+            <li><a href="../../../en/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../en/projects/">New Developments</a></li>
+            <li><a href="../../../en/news/">The Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Corporate</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/about/">About</a></li>
+            <li><a href="../../../en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../en/privacy/">Privacy Policy</a>
+          <a href="../../../en/terms/">Terms of Use</a>
+          <a href="../../../en/gdpr/">GDPR</a>
+          <a href="../../../en/cookies/">Cookies</a>
+          <a href="../../../en/legal/">Legal Notice</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

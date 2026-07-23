@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header header-transparent">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../en/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../fr/" class="lang-switch">FR</a>
+
+          <a class="btn-signin" href="../en/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Sign In</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Search properties (e.g. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Popular:</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Mauritius</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Luxury is in each detail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Close</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../en/properties/" class="sliding-menu-link"><span class="num">01</span><span>The Collection</span></a>
+            <a href="../en/projects/" class="sliding-menu-link"><span class="num">02</span><span>New Developments</span></a>
+            <a href="../en/about/" class="sliding-menu-link"><span class="num">03</span><span>The Firm</span></a>
+            <a href="../en/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Mauritius</span></a>
+            <a href="../en/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../en/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Valuations</span></a>
+            <a href="../en/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../en/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../en/privacy/">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+      <video autoplay muted loop playsinline preload="auto" class="hero-video-bg">
+        <source src="https://res.cloudinary.com/elementary-media/video/upload/f_auto,q_auto,vc_auto,w_1920/v1769763005/worlds_apart__one_standard_full_ick3gg.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="mb-8">
+          <p class="hero-eyebrow font-sans text-xs md:text-sm uppercase tracking-[0.4em]">Aurelia Luxury Estates</p>
+        </div>
+        <h1 class="hero-title">Live Exceptionally</h1>
+        <p class="hero-description mt-8 font-sans font-light text-lg md:text-xl text-stone-200 max-w-xl">Discover extraordinary residences, landmark estates, and investment opportunities curated for discerning buyers around the world.</p>
+        <div class="hero-ctas mt-10 flex flex-wrap gap-4 justify-center">
+          <a href="./properties/" class="hero-btn-primary">Explore Properties</a>
+          <a href="./contact/" class="hero-btn-secondary">Speak With an Advisor</a>
+        </div>
+      </div>
+      <div class="hero-discover-wrapper">
+        <a href="#intro-section" class="hero-discover-link flex flex-col items-center gap-2 animate-bounce opacity-60">
+          <span class="text-xs uppercase tracking-widest font-sans">Discover</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Intro section -->
+    <section class="intro-section" id="intro-section">
+      <div class="intro-container">
+        <h2 class="intro-lead">A Tale of Two Worlds</h2>
+        <div class="intro-divider"></div>
+        <p class="intro-text">Where architecture, craftsmanship, and lifestyle come together. Our carefully selected portfolio showcases residences that embody timeless design, remarkable locations, and enduring value. Every property is chosen to inspire confidence, elevate everyday living, and create meaningful long-term investments.</p>
+        <p class="intro-subtext">Curated properties. Delivered with precision.</p>
+      </div>
+    </section>
+
+    <!-- Signature Selection Grid (Horizontal scroll view) -->
+    <section class="signature-section">
+      <div class="container">
+        <div class="section-hdr">
+          <div>
+            <span class="section-subtitle">Curated Highlights</span>
+            <div class="section-title-divider"></div>
+            <h2 class="section-title">Featured Collection</h2>
+          </div>
+          <div class="scroll-indicator-wrapper hidden md:flex">
+            <span>Scroll</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right animate-pulse"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </div>
+        </div>
+      </div>
+      <div class="signature-scroll-wrapper">
+        <div class="signature-scroll-container">
+          
+      <a href="./properties/cmrkr4nyy09ow02mn5jbrh7wu/" class="signature-card group" data-search-info="Sole%20Agency%20%E2%80%93%20Puyloubier%2C%20at%20the%20foot%20of%20Mont%20Sainte%E2%80%91Victoire.%20Set%20amidst%20the%20iconic%20landscapes%20surrounding%20Mont%20Sainte%E2%80%91Victoire%2C%20Puyloubier%20is%20one%20of%20the%20most%20unspoilt%20villages%20to%20the%20east%20of%20Aix%E2%80%91en%E2%80%91Provence.%20Surrounded%20by%20vineyards%2C%20olive%20groves%20and%20pine%20forests%2C%20it%20offers%20an%20authentic%20Proven%C3%A7al%20lifestyle%20in%20an%20environment%20of%20remarkable%20natural%20beauty.%20Dominated%20by%20the%20celebrated%20mountain%20immortalised%20by%20C%C3%A9zanne%2C%20the%20village%20is%20prized%20for%20its%20tranquillity%2C%20exceptional%20light%20and%20easy%20access%20to%20Aix%E2%80%91en%E2%80%91Provence%2C%20reached%20in%20just%20twenty%20minutes.%20Occupying%20a%20commanding%20position%20within%20this%20outstanding%20setting%2C%20the%20property%20was%20designed%20in%201972%20by%20architect%20M.%20Massot%20and%20represents%20a%20striking%20example%20of%201970s%20architecture%20inspired%20by%20the%20principles%20of%20organic%20modernism.%20From%20the%20moment%20of%20arrival%2C%20the%20scale%20of%20the%20interiors%20is%20immediately%20apparent.%20Extending%20to%20approximately%20400%20sq%20m%20of%20living%20space%2C%20the%20house%20is%20organised%20around%20a%20central%20core%20that%20naturally%20guides%20circulation%20and%20creates%20a%20constant%20dialogue%20between%20the%20interior%20rooms%20and%20the%20surrounding%20terraces.%20Abundant%20natural%20light%2C%20flowing%20perspectives%20and%20a%20thoughtful%20integration%20into%20the%20landscape%20reflect%20an%20architectural%20approach%20in%20which%20quality%20of%20life%20becomes%20the%20true%20design%20intention.%20The%20accommodation%20includes%20six%20bedrooms%2C%20a%20flat%20roof%20terrace%2C%20a%20garage%2C%20an%20artist%E2%80%99s%20studio%2C%20several%20ancillary%20structures%20and%20two%20swimming%20pools%2C%20including%20a%20spectacular%2017%20x%208%20metre%20pool.%20A%20tennis%20court%20enjoying%20uninterrupted%20views%20towards%20Sainte%E2%80%91Victoire%20further%20enhances%20this%20distinctive%20estate%2C%20which%20is%20as%20remarkable%20for%20its%20setting%20as%20it%20is%20for%20the%20strength%20of%20its%20architectural%20identity.%20All%20around%2C%20the%20vineyards%20of%20the%20Sainte%E2%80%91Victoire%20appellation%20(AOC%20C%C3%B4tes%20de%20Provence)%20are%20cultivated%20organically%2C%20contributing%20to%20the%20peaceful%20and%20inspiring%20atmosphere%20that%20makes%20this%20area%20particularly%20sought%20after.%20What%20we%20love%3A%20the%20elevated%20position%2C%20the%20organic%20architecture%2C%20the%20uninterrupted%20Sainte%E2%80%91Victoire%20views%2C%20the%20preserved%20atmosphere%20and%20the%20absolute%20tranquillity.">
+        <div class="card-image-wrapper">
+          <img src="../images/property_puyloubier.png" class="card-img" alt="Puyloubier architect house">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Puyloubier, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Puyloubier architect house</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>6 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="2995000">€29,95,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./properties/cmrenyoea8lth02oc4yonku3o/" class="signature-card group" data-search-info="Marseille%207th%20%E2%80%93%20Les%20Catalans%2C%20where%20the%20city%20meets%20the%20Mediterranean.%20Just%20moments%20from%20the%20Old%20Port%2C%20Les%20Catalans%20is%20one%20of%20Marseille%26%2339%3Bs%20most%20sought-after%20and%20discreet%20residential%20addresses.%20Overlooking%20the%20city%26%2339%3Bs%20iconic%20beach%20and%20opening%20onto%20an%20endless%20Mediterranean%20horizon%2C%20this%20exclusive%20neighbourhood%20offers%20a%20rare%20balance%20between%20the%20vibrancy%20of%20the%20city%20centre%20and%20the%20relaxed%20rhythm%20of%20coastal%20living.%20Framed%20by%20the%20elegant%20residences%20of%20Le%20Pharo%2C%20the%20waterfront%20restaurants%20and%20the%20scenic%20Corniche%20Kennedy%2C%20Les%20Catalans%20appeals%20to%20those%20seeking%20an%20exceptional%20lifestyle%20where%20the%20sea%20becomes%20part%20of%20everyday%20life.%20Occupying%20the%20fourth%20floor%20of%20an%20iconic%20Art%20Deco%20building%20designed%20in%201931%20by%20architect%20%C3%89douard%20Dupoux%2C%20whose%20elegant%20silhouette%20recalls%20the%20great%20ocean%20liners%20of%20the%20early%20twentieth%20century%2C%20this%20remarkable%20140%20sq%20m%20apartment%20enjoys%20one%20of%20the%20finest%20panoramic%20views%20over%20the%20Mediterranean.%20Served%20by%20a%20lift%2C%20the%20apartment%20reveals%20from%20the%20moment%20you%20enter%20a%20sequence%20of%20beautifully%20proportioned%20living%20spaces%20filled%20with%20natural%20light%2C%20where%20every%20room%20is%20drawn%20towards%20the%20breathtaking%20seascape%20beyond.%20The%20generous%20reception%20room%2C%20enhanced%20by%20bespoke%20cabinetry%20and%20joinery%2C%20has%20been%20thoughtfully%20designed%20to%20make%20the%20most%20of%20this%20extraordinary%20setting.%20Recently%20renovated%20to%20an%20exceptional%20standard%2C%20the%20property%20combines%20the%20timeless%20character%20of%20its%20original%20architecture%20with%20the%20comfort%20and%20refinement%20of%20contemporary%20living.%20The%20principal%20suite%20enjoys%20its%20own%20private%20sea-facing%20balcony%20together%20with%20a%20beautifully%20appointed%20natural%20stone%20bathroom.%20Three%20additional%20bedrooms%2C%20one%20with%20an%20en-suite%20shower%20room%2C%20are%20complemented%20by%20a%20further%20shower%20room%2C%20a%20fully%20equipped%20utility%20room%20and%20an%20elegantly%20fitted%20kitchen%2C%20creating%20a%20layout%20that%20is%20both%20practical%20and%20perfectly%20balanced.%20Presented%20in%20immaculate%20condition%20throughout%2C%20the%20apartment%20is%20ready%20for%20immediate%20occupation.%20A%20private%20parking%20space%20within%20a%20neighbouring%20residence%20completes%20this%20rare%20opportunity%20to%20acquire%20an%20exceptional%20waterfront%20home%2C%20offering%20one%20of%20Marseille%26%2339%3Bs%20most%20spectacular%20Mediterranean%20outlooks%20from%20within%20one%20of%20the%20city%26%2339%3Bs%20landmark%20Art%20Deco%20buildings.">
+        <div class="card-image-wrapper">
+          <img src="../images/property_marseille.png" class="card-img" alt="Marseille sea view apartment Catalans beach">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Marseille, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Marseille sea view apartment Catalans beach</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1300000">€13,00,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./properties/cmr7hl8bv2gp202oc287xni58/" class="signature-card group" data-search-info="In%20the%20heart%20of%20the%20South%20Luberon%2C%20just%20a%20few%20minutes%20from%20the%20charming%20village%20of%20Cucuron%2C%20this%20delightful%20property%20captures%20the%20true%20essence%20of%20the%20Proven%C3%A7al%20lifestyle.%20Renowned%20for%20its%20authentic%20character%2C%20its%20iconic%20tree-lined%20village%20pond%20shaded%20by%20centuries-old%20plane%20trees%2C%20its%20winding%20historic%20streets%20and%20its%20celebrated%20restaurants%2C%20Cucuron%20is%20one%20of%20the%20South%20Luberon%26%2339%3Bs%20most%20sought-after%20villages.%20Vibrant%20throughout%20the%20year%2C%20it%20offers%20a%20rare%20balance%20of%20heritage%2C%20nature%20and%20the%20gentle%20pace%20of%20Proven%C3%A7al%20living%2C%20all%20within%20easy%20reach%20of%20Aix-en-Provence.%20Nestled%20in%20a%20peaceful%20setting%2C%20this%20charming%20partly%20stone-built%20farmhouse%20offers%20approximately%20160%20sqm%20of%20living%20space%2C%20surrounded%20by%20beautifully%20landscaped%20grounds%20of%20nearly%203%2C600%20sqm.%20From%20the%20very%20first%20moments%2C%20the%20property%20exudes%20warmth%20and%20authenticity.%20Majestic%20pine%20trees%2C%20open%20views%20across%20the%20surrounding%20countryside%20and%20complete%20tranquillity%20create%20an%20idyllic%20setting%20where%20time%20seems%20to%20slow%20down.%20At%20the%20heart%20of%20the%20home%2C%20a%20spacious%2C%20light-filled%20living%20room%20with%20its%20welcoming%20fireplace%20provides%20an%20elegant%20yet%20relaxed%20atmosphere%20for%20everyday%20living%20and%20entertaining%20alike.%20The%20open-plan%20kitchen%20flows%20naturally%20from%20the%20reception%20area%2C%20while%20upstairs%2C%20four%20bright%20bedrooms%20enjoy%20peaceful%20views%20over%20the%20surrounding%20landscape%2C%20offering%20comfort%20and%20privacy%20in%20equal%20measure.%20Outdoors%2C%20the%20landscaped%20garden%20unfolds%20around%20a%20beautifully%20shaped%20freeform%20swimming%20pool.%20Expanses%20of%20lawn%2C%20shaded%20terraces%20and%20Mediterranean%20vegetation%20combine%20to%20create%20an%20enchanting%20environment%20where%20every%20season%20invites%20outdoor%20living%20beneath%20the%20Proven%C3%A7al%20sun.%20The%20property%20also%20benefits%20from%20a%20garage%2C%20a%20cellar%2C%20a%20private%20borehole%20and%20access%20to%20the%20Canal%20de%20Provence%20water%20supply%2C%20a%20particularly%20valuable%20asset%20for%20maintaining%20the%20gardens%20throughout%20the%20year.%20Part%20of%20the%20grounds%20is%20currently%20bordered%20by%20mature%20landscaping%2C%20offering%20exciting%20opportunities%20to%20redesign%20the%20outdoor%20spaces%20and%20reveal%20the%20estate%26%2339%3Bs%20full%20potential.%20An%20olive%20grove%2C%20an%20orchard%20or%20a%20beautifully%20curated%20Mediterranean%20garden%20would%20blend%20naturally%20into%20this%20exceptional%20setting.%20In%20addition%2C%20the%20possibility%20of%20extending%20the%20house%20by%20approximately%2040%20sqm%20provides%20further%20scope%20to%20tailor%20the%20property%20to%20future%20owners%26%2339%3B%20aspirations.%20Whether%20envisioned%20as%20a%20refined%20primary%20residence%20or%20an%20elegant%20Proven%C3%A7al%20retreat%20for%20family%20and%20friends%2C%20this%20delightful%20property%20stands%20out%20for%20its%20authentic%20character%2C%20its%20privileged%20setting%20and%20its%20outstanding%20potential%20for%20enhancement.%20A%20rare%20opportunity%20to%20embrace%20the%20timeless%20charm%20of%20one%20of%20the%20South%20Luberon%26%2339%3Bs%20most%20desirable%20villages.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="../images/property_cucuron.png" class="card-img" alt="Cucuron charming country house">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Cucuron, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Cucuron charming country house</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="895000">€8,95,000</span>
+          </div>
+        </div>
+      </a>
+    
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase banner -->
+    <section class="showcase-banner">
+      <div class="showcase-banner-bg-wrapper">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1782233757/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpiufe7t00og02p6md73i0ab/Route%20de%20Villelaure_STONE%20INVESTMENT__MG_1835-HDR.jpg.jpg" class="showcase-banner-img" alt="Selling Distinction">
+        <div class="showcase-banner-overlay"></div>
+      </div>
+      <div class="showcase-banner-content text-center">
+        <h2 class="showcase-banner-title">Selling Distinction</h2>
+        <p class="showcase-banner-subtitle">Every successful sale begins with understanding the story behind a property. Our experienced advisors create tailored marketing strategies that connect exceptional homes with the right buyers.</p>
+        <div class="pt-8">
+          <a href="./contact/" class="showcase-banner-btn">Contact Our Agency</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section class="expertise-section" id="services">
+      <div class="container">
+        <div class="section-hdr">
+          <div>
+            <span class="section-subtitle">Our Expertise</span>
+            <h2 class="section-title">Our Expertise</h2>
+          </div>
+        </div>
+        
+        <div class="expertise-grid">
+          <!-- Card 01: Prestige Property Sales -->
+          <div class="expertise-item-dark">
+            <div class="expertise-item-top">
+              <span class="expertise-num-dark">01</span>
+              <div class="expertise-icon-circle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-crown" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path><path d="M5 21h14"></path></svg>
+              </div>
+            </div>
+            <div class="expertise-item-middle">
+              <span class="expertise-sub-num">01</span>
+              <h3 class="expertise-title-dark">Prestige Property Sales</h3>
+            </div>
+            <div class="expertise-item-bottom">
+              <p class="expertise-text-dark">Exclusive representation for luxury homes and estates.</p>
+            </div>
+          </div>
+
+          <!-- Card 02: Property Valuations -->
+          <div class="expertise-item-light">
+            <div class="expertise-item-top">
+              <span class="expertise-num-light">02</span>
+              <div class="expertise-icon-light">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m9 15 2 2 4-4"></path></svg>
+              </div>
+            </div>
+            <div class="expertise-item-content">
+              <h3 class="expertise-title-light">Investment Advisory</h3>
+              <p class="expertise-text-light">Helping investors identify high-potential opportunities.</p>
+            </div>
+          </div>
+
+          <!-- Card 03: Mauritius Investment -->
+          <div class="expertise-item-light">
+            <div class="expertise-item-top">
+              <span class="expertise-num-light">03</span>
+              <div class="expertise-icon-light">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+              </div>
+            </div>
+            <div class="expertise-item-content">
+              <h3 class="expertise-title-light">Market Intelligence</h3>
+              <p class="expertise-text-light">Data-driven insights and valuation expertise.</p>
+            </div>
+          </div>
+
+          <!-- Card 04: Architectural Properties -->
+          <div class="expertise-item-light">
+            <div class="expertise-item-top">
+              <span class="expertise-num-light">04</span>
+              <div class="expertise-icon-light">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-landmark" aria-hidden="true"><path d="M10 18v-7"></path><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"></path><path d="M14 18v-7"></path><path d="M18 18v-7"></path><path d="M3 22h18"></path><path d="M6 18v-7"></path></svg>
+              </div>
+            </div>
+            <div class="expertise-item-content">
+              <h3 class="expertise-title-light">Bespoke Property Search</h3>
+              <p class="expertise-text-light">A personalised search based on your lifestyle and goals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team section -->
+    <section class="team-section">
+      <div class="container max-w-7xl px-6 lg:px-12">
+        <div class="section-hdr" style="margin-bottom: 5rem;">
+          <div>
+            <span class="section-subtitle">Team</span>
+            <h2 class="section-title">Our Experts</h2>
+            <p class="section-lead-desc">Bringing together expertise in luxury real estate across two continents</p>
+          </div>
+        </div>
+        
+        <div class="team-grid">
+          <!-- Jonathan Parker -->
+          <div class="team-member-card">
+            <div class="team-member-inner-grid">
+              <div class="team-member-image-wrapper">
+                <img src="../images/team_pierre.png" alt="Jonathan Parker" class="team-member-image">
+              </div>
+              <div class="team-member-info">
+                <h3 class="team-member-name">Jonathan Parker</h3>
+                <p class="team-member-role">Senior Property Advisor</p>
+                <p class="team-member-bio">Combines local expertise with international market knowledge to deliver a seamless buying and selling experience.</p>
+                <div class="team-member-contacts">
+                  <a href="mailto:j.parker@aureliaestates.com">j.parker@aureliaestates.com</a>
+                  <a href="tel:+000000000000">+00 0000 000000</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sophia Laurent -->
+          <div class="team-member-card">
+            <div class="team-member-inner-grid">
+              <div class="team-member-image-wrapper">
+                <img src="../images/team_noel.png" alt="Sophia Laurent" class="team-member-image">
+              </div>
+              <div class="team-member-info">
+                <h3 class="team-member-name">Sophia Laurent</h3>
+                <p class="team-member-role">Senior Property Advisor</p>
+                <p class="team-member-bio">Combines local expertise with international market knowledge to deliver a seamless buying and selling experience.</p>
+                <div class="team-member-contacts">
+                  <a href="mailto:s.laurent@aureliaestates.com">s.laurent@aureliaestates.com</a>
+                  <a href="tel:+000000000000">+00 0000 000000</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daniel Mercer -->
+          <div class="team-member-card">
+            <div class="team-member-inner-grid">
+              <div class="team-member-image-wrapper">
+                <img src="../images/team_bertrand.png" alt="Daniel Mercer" class="team-member-image">
+              </div>
+              <div class="team-member-info">
+                <h3 class="team-member-name">Daniel Mercer</h3>
+                <p class="team-member-role">Senior Property Advisor</p>
+                <p class="team-member-bio">Combines local expertise with international market knowledge to deliver a seamless buying and selling experience.</p>
+                <div class="team-member-contacts">
+                  <a href="mailto:d.mercer@aureliaestates.com">d.mercer@aureliaestates.com</a>
+                  <a href="tel:+000000000000">+00 0000 000000</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation banner -->
+    <section class="consultation-section">
+      <div class="container max-w-4xl text-center">
+        <h2>Interested in Our Properties?</h2>
+        <p>Browse our curated collection or schedule a confidential consultation with our advisors.</p>
+        <div class="consultation-btns">
+          <a href="./contact/" class="btn-premium-dark">Speak With an Advisor</a>
+          <a href="./properties/" class="btn-premium-outline">Explore Properties</a>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Live Inspired</h4>
+          <p class="newsletter-text">
+            Subscribe to receive our latest property selections and market insights.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Head Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Indian Ocean Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../en/properties/?region=mauritius">Mauritius</a></li>
+            <li><a href="../en/properties/?region=provence">Provence</a></li>
+            <li><a href="../en/projects/">New Developments</a></li>
+            <li><a href="../en/news/">The Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Corporate</h4>
+          <ul class="footer-list">
+            <li><a href="../en/about/">About</a></li>
+            <li><a href="../en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../en/privacy/">Privacy Policy</a>
+          <a href="../en/terms/">Terms of Use</a>
+          <a href="../en/gdpr/">GDPR</a>
+          <a href="../en/cookies/">Cookies</a>
+          <a href="../en/legal/">Legal Notice</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

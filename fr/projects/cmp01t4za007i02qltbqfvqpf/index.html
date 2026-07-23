@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonie Golf &amp; Beach Estate | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../fr/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../en/projects/cmp01t4za007i02qltbqfvqpf/" class="lang-switch">EN</a>
+
+          <a class="btn-signin" href="../../../fr/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Connexion</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher des propriétés (ex. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Populaire :</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Maurice</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Le luxe est dans chaque détail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Fermer</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../fr/properties/" class="sliding-menu-link"><span class="num">01</span><span>La Collection</span></a>
+            <a href="../../../fr/projects/" class="sliding-menu-link"><span class="num">02</span><span>Programmes Neufs</span></a>
+            <a href="../../../fr/about/" class="sliding-menu-link"><span class="num">03</span><span>Le Cabinet</span></a>
+            <a href="../../../fr/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Maurice</span></a>
+            <a href="../../../fr/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../fr/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Estimations</span></a>
+            <a href="../../../fr/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../fr/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Retour aux programmes
+      </a>
+      
+      <div class="prop-detail-title-row">
+        <div>
+          <span class="card-location">Mauritius</span>
+          <h1 style="margin-top: 0.5rem; font-size: clamp(2rem, 4vw, 3rem);">Harmonie Golf &amp; Beach Estate</h1>
+        </div>
+        <div class="prop-detail-price">Sur Plan</div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="container" style="margin-bottom: 4rem;">
+      <div class="prop-detail-gallery-main"><img id="main-gallery-img" src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Harmonie Golf &amp; Beach Estate"></div>
+      <div class="prop-detail-gallery-thumbs">
+          <div class="thumb-item active" data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 1">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1774367707/AC-0016_agj635.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1774367707/AC-0016_agj635.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 2">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778470284/bertrand_Meunier_chauw2.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778470284/bertrand_Meunier_chauw2.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 3">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434518/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/GOLF%20VIEW%202%20.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434518/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/GOLF%20VIEW%202%20.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 4">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434572/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/20230217_L_HARMONIE---GOLF-VIEW-01---HR-gigapixel-hq-scale-4_00x.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434572/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/20230217_L_HARMONIE---GOLF-VIEW-01---HR-gigapixel-hq-scale-4_00x.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 5">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434572/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/Snorkeling.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434572/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/Snorkeling.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 6">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434542/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/20230301_L_HARMONIE%20%3D%20EXT%20CLUBHOUSE%20v03.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434542/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/20230301_L_HARMONIE%20%3D%20EXT%20CLUBHOUSE%20v03.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 7">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434541/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/GCH%20-%20EXTERIOR%20VIEW%20.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434541/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/GCH%20-%20EXTERIOR%20VIEW%20.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 8">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434539/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/SIDE%20VIEW%20VILLA%20.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434539/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/SIDE%20VIEW%20VILLA%20.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 9">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434526/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/Mountain%20hiking-%20Le%20morne%20.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434526/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/Mountain%20hiking-%20Le%20morne%20.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 10">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434524/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/NEW-%20AERIAL%20VIEW%20AV4.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434524/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/NEW-%20AERIAL%20VIEW%20AV4.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 11">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434524/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/NEW-%20AERIAL%20VIEW%20CV4.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434524/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/NEW-%20AERIAL%20VIEW%20CV4.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 12">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434506/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/GOLF%20VIEW%203.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434506/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/GOLF%20VIEW%203.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 13">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434500/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/Les%20Salines-%20Vue%20Aerienne.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434500/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/Les%20Salines-%20Vue%20Aerienne.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 14">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434495/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/Harmonie_Plan%20de%20Masse.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434495/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/Harmonie_Plan%20de%20Masse.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 15">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434480/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/Diving.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434480/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01t4za007i02qltbqfvqpf/Diving.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 16">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780580826/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzjrm8v03fb02qi2vyxxck0/NEW-%20EXTERIOR.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780580826/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzjrm8v03fb02qi2vyxxck0/NEW-%20EXTERIOR.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 17">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780580439/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzjj33w03el02qiqg69mg1c/NEW-MASTERBEDROOM-S.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780580439/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzjj33w03el02qiqg69mg1c/NEW-MASTERBEDROOM-S.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 18">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1780569831/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzd7sth02ur02qi547jp62d/NEW%20-%20OUTDOOR%20VIEW.jpg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780569831/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzd7sth02ur02qi547jp62d/NEW%20-%20OUTDOOR%20VIEW.jpg.jpg" alt="Harmonie Golf &amp; Beach Estate Thumbnail 19">
+          </div>
+        </div>
+    </section>
+
+    <!-- Content & Form Section -->
+    <section class="container grid-2" style="align-items: start; margin-bottom: 6rem; gap: 6rem;">
+      <div class="prop-detail-desc">
+        <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Description</h2>
+        <div style="font-family: var(--font-sans); color: #333;">
+          <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Au cœur des salines préservées de Rivière Noire, sur la côte ouest la plus prisée de l’île Maurice, Harmonie Golf &amp; Beach Estate incarne une nouvelle vision du luxe résidentiel, où nature, élégance et art de vivre se rencontrent dans un équilibre parfait.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Déployé sur plus de 73 hectares, ce domaine d’exception accueille 220 villas de prestige, harmonieusement intégrées autour d’un parcours de golf 18 trous d’envergure internationale. Pensé comme un véritable resort privé, le projet offre un cadre de vie exclusif, où chaque résidence s’inscrit dans un environnement paysager remarquable, entre lagon, montagnes et végétation tropicale.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le futur parcours Harmonie Beachcomber Golf, conçu pour se fondre naturellement dans le paysage, promet une expérience unique, donnant le sentiment d’un parcours intemporel, façonné par la nature elle-même.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Harmonie Golf &amp; Beach Estate s’inscrit dans un écosystème complet associant immobilier de prestige et hôtellerie haut de gamme, avec le développement du futur hôtel Harmonie Beachcomber Resort &amp; Spa. Les résidents bénéficieront ainsi d’un accès privilégié à des services exclusifs et à des conditions préférentielles, renforçant l’attractivité du projet tant sur le plan lifestyle qu’investissement.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Accessible aux acquéreurs étrangers dans le cadre du régime PDS, ce programme offre une opportunité rare d’acquérir une villa en pleine propriété dans un environnement sécurisé, structuré et à fort potentiel de valorisation.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Chaque villa offre une sélection de trois finitions intérieures pour répondre à vos préférences, vous permettant de personnaliser votre espace de vie. De plus, pour votre plus grand confort, un pack décoration complet est proposé en option, vous permettant de profiter de votre villa dès la livraison, entièrement meublée et équipée pour répondre à vos besoins.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Entre golf, mer et douceur de vivre mauricienne, Harmonie Golf &amp; Beach Estate s’impose comme une adresse d’exception, pensée pour une clientèle en quête d’exclusivité, de sérénité et de performance patrimoniale.</p>
+        </div>
+      </div>
+
+      <!-- Contact Panel -->
+      <div class="prop-detail-sidebar" style="background-color: #fcfbf9; padding: 3rem; border: 1px solid rgba(28, 25, 23, 0.06); position: sticky; top: 120px;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; color: #1c1917;">Intéressé par ce programme ?</h3>
+        <p style="font-family: var(--font-sans); font-size: 0.85rem; color: #666; margin-bottom: 2rem; line-height: 1.5;">Envoyez une demande pour recevoir la brochure, les plans et la grille de prix.</p>
+        
+        <form class="contact-form-premium" id="project-inquiry-form">
+          <input type="hidden" name="project_id" value="cmp01t4za007i02qltbqfvqpf">
+          <input type="hidden" name="project_name" value="Harmonie Golf &amp; Beach Estate">
+          
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <label style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #1c1917; font-weight: 500;">Nom Complet</label>
+              <input type="text" required style="width: 100%; padding: 0.6rem 0; border: none; border-bottom: 1px solid rgba(28, 25, 23, 0.2); background: transparent; font-family: inherit; font-size: 0.9rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#1c1917'" onblur="this.style.borderColor='rgba(28, 25, 23, 0.2)'">
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <label style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #1c1917; font-weight: 500;">Adresse Email</label>
+              <input type="email" required style="width: 100%; padding: 0.6rem 0; border: none; border-bottom: 1px solid rgba(28, 25, 23, 0.2); background: transparent; font-family: inherit; font-size: 0.9rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#1c1917'" onblur="this.style.borderColor='rgba(28, 25, 23, 0.2)'">
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <label style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #1c1917; font-weight: 500;">Numéro de Téléphone</label>
+              <input type="tel" required style="width: 100%; padding: 0.6rem 0; border: none; border-bottom: 1px solid rgba(28, 25, 23, 0.2); background: transparent; font-family: inherit; font-size: 0.9rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#1c1917'" onblur="this.style.borderColor='rgba(28, 25, 23, 0.2)'">
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <label style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #1c1917; font-weight: 500;">Votre Message</label>
+              <textarea rows="3" required style="width: 100%; padding: 0.6rem 0; border: none; border-bottom: 1px solid rgba(28, 25, 23, 0.2); background: transparent; font-family: inherit; font-size: 0.9rem; resize: none; transition: border-color 0.3s;" onfocus="this.style.borderColor='#1c1917'" onblur="this.style.borderColor='rgba(28, 25, 23, 0.2)'">Bonjour, je souhaiterais obtenir des informations concernant le programme Harmonie Golf &amp; Beach Estate.</textarea>
+            </div>
+            
+            <button type="submit" class="btn-premium" style="width: 100%; padding: 1rem; margin-top: 1rem; background-color: #1c1917; color: #fff; border: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; cursor: pointer; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+              Envoyer la Demande
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Vivez Inspiré</h4>
+          <p class="newsletter-text">
+            Inscrivez-vous pour recevoir notre sélection de biens et nos analyses de marché.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+            <input type="email" placeholder="Votre adresse e-mail" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Siège Social</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Bureau Océan Indien</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/properties/?region=mauritius">Maurice</a></li>
+            <li><a href="../../../fr/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../fr/projects/">Programmes Neufs</a></li>
+            <li><a href="../../../fr/news/">Le Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Entreprise</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/about/">À Propos</a></li>
+            <li><a href="../../../fr/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          <a href="../../../fr/terms/">Conditions d'Utilisation</a>
+          <a href="../../../fr/gdpr/">RGPD</a>
+          <a href="../../../fr/cookies/">Cookies</a>
+          <a href="../../../fr/legal/">Mentions Légales</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Marais Gât - Apartment | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const map = L.map('property-map', { scrollWheelZoom: false }).setView([-20.3407762, 57.3785973], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        L.marker([-20.3407762, 57.3785973]).addTo(map);
+      });
+    </script>
+  
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../en/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../fr/properties/cmqe7me6s0mf002odyptsnh9i/" class="lang-switch">FR</a>
+
+          <a class="btn-signin" href="../../../en/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Sign In</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Search properties (e.g. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Popular:</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Mauritius</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Luxury is in each detail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Close</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../en/properties/" class="sliding-menu-link"><span class="num">01</span><span>The Collection</span></a>
+            <a href="../../../en/projects/" class="sliding-menu-link"><span class="num">02</span><span>New Developments</span></a>
+            <a href="../../../en/about/" class="sliding-menu-link"><span class="num">03</span><span>The Firm</span></a>
+            <a href="../../../en/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Mauritius</span></a>
+            <a href="../../../en/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../en/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Valuations</span></a>
+            <a href="../../../en/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../en/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../en/privacy/">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to Collection
+      </a>
+      
+      <div class="prop-detail-title-row">
+        <div>
+          <span class="card-location">64, rue Sainte</span>
+          <h1 style="margin-top: 0.5rem; font-size: clamp(2rem, 4vw, 3rem);">Le Marais Gât - Apartment</h1>
+        </div>
+        <div class="prop-detail-price"><span class="price-val-converted" data-price-eur="445000">€4,45,000</span></div>
+      </div>
+    </section>
+
+    <!-- Specs Bar -->
+    <section class="container">
+      <div class="prop-specs-bar">
+        
+          <div class="spec-box">
+            <span class="spec-val">3</span>
+            <span class="spec-lbl">Bedrooms</span>
+          </div>
+        
+        
+          <div class="spec-box">
+            <span class="spec-val">155 m²</span>
+            <span class="spec-lbl">Floor Area</span>
+          </div>
+        
+        
+        <div class="spec-box">
+          <span class="spec-val" style="font-size: 1.25rem; font-family: var(--font-sans); margin-top: 0.6rem;">Mauritius</span>
+          <span class="spec-lbl" style="margin-top: 0.25rem;">Region</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="container gallery-container">
+      <div class="gallery-main relative group" data-images="%5B%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1781467503%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmqe7me6s0mf002odyptsnh9i%2F6.jpg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1781467502%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmqe7me6s0mf002odyptsnh9i%2F7.jpg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1781467503%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmqe7me6s0mf002odyptsnh9i%2F8.jpg.jpg%22%2C%22https%3A%2F%2Fres.cloudinary.com%2Felementary-media%2Fimage%2Fupload%2Fv1781467503%2Frouteroyal%2Forganisations%2Fflig032vqbk70a502bbb8on9%2Fproperties%2Fcmqe7me6s0mf002odyptsnh9i%2F5.jpg.jpg%22%5D" style="position: relative; overflow: hidden; cursor: pointer; display: flex; justify-content: center; align-items: center;">
+        
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781467503/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqe7me6s0mf002odyptsnh9i/6.jpg.jpg" id="main-gallery-img" alt="Le Marais Gât - Apartment">
+          <div class="gallery-expand-btn" style="position: absolute; top: 1.5rem; right: 1.5rem; width: 40px; height: 40px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 25; pointer-events: none; border: 1px solid rgba(255, 255, 255, 0.25); transition: background-color 0.3s;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize-2"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
+          </div>
+
+        
+      </div>
+      <div class="gallery-thumbs">
+        
+      <div class="thumb-item active" data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1781467503/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqe7me6s0mf002odyptsnh9i/6.jpg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781467503/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqe7me6s0mf002odyptsnh9i/6.jpg.jpg" alt="Thumbnail 1">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1781467502/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqe7me6s0mf002odyptsnh9i/7.jpg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781467502/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqe7me6s0mf002odyptsnh9i/7.jpg.jpg" alt="Thumbnail 2">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1781467503/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqe7me6s0mf002odyptsnh9i/8.jpg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781467503/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqe7me6s0mf002odyptsnh9i/8.jpg.jpg" alt="Thumbnail 3">
+      </div>
+    
+      <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1781467503/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqe7me6s0mf002odyptsnh9i/5.jpg.jpg">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781467503/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqe7me6s0mf002odyptsnh9i/5.jpg.jpg" alt="Thumbnail 4">
+      </div>
+    
+      </div>
+    </section>
+
+    <!-- Description & Contact -->
+    <section class="container section-padding" style="border-top: 1px solid hsl(var(--border));">
+      <div class="grid-2">
+        <div>
+          <h2 style="font-size: 2.2rem; margin-bottom: 2rem;">About This Property</h2>
+          <div class="markdown-content font-sans" style="line-height: 1.8; color: hsl(var(--muted-foreground));">
+            <p>From the moment you step inside, the living spaces captivate with their natural elegance and abundant light. Framed by expansive floor-to-ceiling windows, the living room flows seamlessly onto the terrace, revealing breathtaking views over the turquoise waters of the Indian Ocean. Generous proportions, enhanced by a refined palette of understated tones, create a warm and contemporary atmosphere, equally suited to moments of relaxation and sophisticated entertaining.</p><p>Designed as a true gathering space, the kitchen combines aesthetics and functionality with remarkable attention to detail. Featuring premium appliances and ample storage, it integrates effortlessly with the living area, encouraging a relaxed and convivial lifestyle for both everyday living and social occasions.</p><p>The principal suite has been conceived as a private sanctuary of comfort and tranquillity. Flooded with natural light through its expansive openings, it offers an atmosphere of understated luxury where refinement and serenity coexist harmoniously. Facing the ocean, this intimate retreat invites residents to unwind, disconnect and embrace the beauty of their surroundings.</p><p>Exceptional craftsmanship is reflected throughout in the quality of the finishes and the carefully curated selection of materials. Every detail has been thoughtfully considered to enhance the living experience, maximise ocean views and deliver absolute comfort. The contemporary architecture, perfectly integrated into its natural setting, gives these residences a timeless elegance within one of the most exclusive and secure addresses on Mauritius’ coveted <a href="https://www.stoneinvestment.fr/en/areas/tamarin">west coast</a>.</p>
+          </div>
+        </div>
+        
+        <div style="background-color: hsl(var(--secondary)); padding: 3rem; border: 1px solid hsl(var(--border));">
+          <h3 style="margin-bottom: 1.5rem;">Interested?</h3>
+          <p style="color: hsl(var(--muted-foreground)); margin-bottom: 2rem; font-family: var(--font-sans); line-height: 1.6;">Contact us for more information or to arrange a private viewing.</p>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <a href="mailto:p.monville@aureliaestates.com" class="btn-dark" style="text-align: center;">Email Us</a>
+            <a href="tel:+33488043807" class="btn-outline" style="text-align: center;">Call Us</a>
+          </div>
+          
+          <div style="margin-top: 2rem; font-family: var(--font-sans); font-size: 0.85rem; border-top: 1px solid hsl(var(--border)); padding-top: 1.5rem;">
+            <p style="margin-bottom: 0.5rem;"><strong>Email:</strong> p.monville@aureliaestates.com</p>
+            <p><strong>Tel:</strong> +33 4 88 04 38 07</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location map -->
+    
+      <section class="container section-padding" style="border-top: 1px solid hsl(var(--border));">
+        <h2>Location</h2>
+        <div class="map-container" id="property-map"></div>
+      </section>
+    
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Live Inspired</h4>
+          <p class="newsletter-text">
+            Subscribe to receive our latest property selections and market insights.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Head Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Indian Ocean Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/properties/?region=mauritius">Mauritius</a></li>
+            <li><a href="../../../en/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../en/projects/">New Developments</a></li>
+            <li><a href="../../../en/news/">The Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Corporate</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/about/">About</a></li>
+            <li><a href="../../../en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../en/privacy/">Privacy Policy</a>
+          <a href="../../../en/terms/">Terms of Use</a>
+          <a href="../../../en/gdpr/">GDPR</a>
+          <a href="../../../en/cookies/">Cookies</a>
+          <a href="../../../en/legal/">Legal Notice</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

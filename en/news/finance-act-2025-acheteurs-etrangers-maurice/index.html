@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Act 2025 pour les acheteurs étrangers à Maurice | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../en/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../fr/news/finance-act-2025-acheteurs-etrangers-maurice/" class="lang-switch">FR</a>
+
+          <a class="btn-signin" href="../../../en/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Sign In</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Search properties (e.g. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Popular:</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Mauritius</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Luxury is in each detail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Close</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../en/properties/" class="sliding-menu-link"><span class="num">01</span><span>The Collection</span></a>
+            <a href="../../../en/projects/" class="sliding-menu-link"><span class="num">02</span><span>New Developments</span></a>
+            <a href="../../../en/about/" class="sliding-menu-link"><span class="num">03</span><span>The Firm</span></a>
+            <a href="../../../en/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Mauritius</span></a>
+            <a href="../../../en/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../en/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Valuations</span></a>
+            <a href="../../../en/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../en/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../en/privacy/">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">Finance Act 2025 pour les acheteurs étrangers à Maurice</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Finance Act 2025 pour les acheteurs étrangers à Maurice" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le Finance Act 2025 a modifié plusieurs éléments que les acheteurs étrangers doivent anticiper avant un achat immobilier à Maurice. Depuis le 1er juillet 2026, certaines transactions résidentielles impliquant des non-citoyens peuvent être soumises à des droits et taxes plus élevés. Pour un acheteur, ces changements touchent le prix affiché, la date d’enregistrement de l’acte, le type de bien et la voie d’achat utilisée.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Les acheteurs internationaux peuvent toujours acheter à Maurice lorsque le bien est ouvert aux non-citoyens ou lorsque les approbations nécessaires sont obtenues. Ces projets demandent toutefois une préparation plus précise, surtout pour les programmes immobiliers approuvés, les appartements qualifiants et certaines reventes.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le Budget 2025-2026 a annoncé une hausse de certains coûts liés aux achats immobiliers par des non-citoyens. Le Finance Act 2025 a ensuite donné effet à plusieurs mesures, avec des dates et des conditions plus précises.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour un acheteur, cette distinction est importante. Une annonce budgétaire indique une orientation. Le texte adopté permet de savoir quelles transactions sont concernées, à partir de quelle date et selon quelles conditions.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Avant de poursuivre un achat, il faut donc vérifier plusieurs éléments ensemble : le statut de l’acheteur, le type de bien, la voie d’acquisition, la situation du vendeur et la date d’enregistrement de l’acte. Ces points permettent de mieux anticiper le coût réel de l’achat.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour situer ces coûts dans le marché mauricien, notre article sur le <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/news/marche-immobilier-ile-maurice">marché immobilier à l’île Maurice pour les investisseurs étrangers</a> apporte un contexte utile sur les régions, les types de biens et les critères à comparer.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’un des changements les plus importants concerne le droit d’enregistrement payé par certains acheteurs non-citoyens.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le Finance Act 2025 prévoit un droit d’enregistrement de 10 % pour les actes enregistrés le 1er juillet 2026 ou après cette date lorsque le transfert concerne un bien résidentiel acquis par un non-citoyen dans le cadre d’un EDB Property Scheme ou de la voie des appartements qualifiants prévue par la Non-Citizens (Property Restriction) Act.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">En pratique, cette règle peut concerner des achats dans des programmes immobiliers approuvés, comme le PDS, le Smart City Scheme, l’Invest Hotel Scheme ou certains cadres historiques comme l’IRS et le RES, ainsi que certains appartements qualifiants. La voie exacte doit toujours être confirmée, car le nom commercial d’un projet ne suffit pas à déterminer le traitement applicable.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour l’acheteur, la priorité est de sécuriser le budget. Si le budget a été préparé sur la base de droits plus faibles, il peut devoir être revu si l’acte a été, ou sera, enregistré le 1er juillet 2026 ou après cette date. Ce point est particulièrement important pour les achats sur plan, les réservations longues ou les transactions dont la finalisation intervient plusieurs mois après le premier engagement.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le Finance Act 2025 rend aussi la taxe de transfert immobilier plus importante dans certaines transactions impliquant des non-citoyens.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette taxe est en principe supportée par le vendeur. Elle peut toutefois influencer l’équilibre financier de la vente. Si le vendeur doit intégrer une charge fiscale plus élevée, cela peut avoir un effet sur le prix demandé, la marge de négociation ou les conditions de vente.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Depuis le 1er juillet 2026, une taxe de transfert immobilier de 10 % peut s’appliquer dans des cas définis, notamment lorsqu’un bien résidentiel est transféré à un non-citoyen dans les conditions prévues par la loi. Elle peut aussi être pertinente dans certaines reventes, lorsque le bien a d’abord été acquis dans une voie concernée par les nouvelles règles et que le vendeur est lui-même non-citoyen.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour un acheteur étranger, il est donc utile de tenir compte du contexte fiscal de la vente lorsqu’il analyse le prix affiché. Le droit d’enregistrement payé par l’acheteur compte, mais la situation du vendeur, l’historique du bien et la structure de l’acte peuvent aussi peser dans la négociation.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Depuis le 1er juillet 2026, la date d’enregistrement de l’acte est devenue un point clé à vérifier avant un achat immobilier à Maurice.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La date de réservation ou la signature d’une promesse de vente ne suffit pas toujours à déterminer le traitement applicable. Dans un achat sur plan ou dans un projet résidentiel en développement, plusieurs mois peuvent passer entre la réservation et l’acte final.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Avant de signer, un acheteur étranger devrait clarifier :</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la date prévue de signature de l’acte ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la date prévue d’enregistrement ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la possibilité que l’acte ait été, ou soit, enregistré le 1er juillet 2026 ou après cette date ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la manière dont les droits ont été intégrés dans le budget présenté ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la répartition exacte des coûts entre les parties.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Ces vérifications permettent d’évaluer le coût réel du projet avant la signature et de mieux anticiper les ajustements éventuels.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Les changements du Finance Act 2025 s’ajoutent aux règles déjà applicables aux non-citoyens. Avant d’analyser les droits et taxes, il faut d’abord vérifier si le bien est accessible à un acheteur étranger. Pour les étapes générales d’une acquisition, notre article sur <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/news/achat-immobilier-ile-maurice-etrangers">l’achat immobilier à l’île Maurice en tant qu’étranger</a> détaille les principales voies d’achat, les conditions d’accès et les points à vérifier avant de s’engager.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">À Maurice, un achat résidentiel par un non-citoyen doit entrer dans une voie d’acquisition autorisée ou obtenir l’approbation nécessaire. Les programmes immobiliers approuvés, les appartements qualifiants et les autres voies d’achat autorisées peuvent chacun répondre à des conditions différentes.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Il faut aussi distinguer le droit d’acheter et le droit de résider. Dans certains programmes, l’achat d’un bien résidentiel au-dessus du seuil applicable peut permettre au non-citoyen de demander un permis de résidence, si les conditions sont remplies. D’autres achats peuvent être autorisés sans produire les mêmes effets en matière de résidence.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour mieux comprendre ce point, notre article sur <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/news/vivre-ile-maurice-etranger">vivre à l’île Maurice en tant qu’étranger</a> explique comment l’achat immobilier peut s’inscrire dans un projet de vie sur place.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Avant de signer, l’acheteur devrait vérifier :</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la voie d’achat exacte ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">le statut du bien, neuf, sur plan, achevé ou en revente ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><span>l</span>a date probable d’enregistrement de l’acte ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">l’effet éventuel sur un projet de résidence ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">les droits, taxes, frais notariés et conditions de financement ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">le statut du vendeur ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la valorisation séparée des meubles ou équipements, lorsqu’elle est prévue.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Ces points permettent de comprendre ce que l’acheteur devra réellement prévoir avant de s’engager. Ils aident aussi à comparer plusieurs biens sur des bases plus fiables.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Depuis les changements de 2025, les acheteurs étrangers conservent l’accès au marché immobilier mauricien, à condition de préparer leur projet avec plus de précision. Les biens accessibles aux non-citoyens restent disponibles, mais chaque projet doit être préparé avec une estimation précise du coût total.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Un acheteur bien préparé compare le prix affiché, la date d’enregistrement, les droits applicables, la situation du vendeur et les effets possibles sur un projet de résidence ou d’investissement. Cette approche permet de comparer les biens avec plus de méthode et de réduire le risque de découvrir un coût ou une contrainte trop tard.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Aurelia Luxury Estates accompagne les acheteurs internationaux dans leur recherche à Maurice, depuis l’identification de biens accessibles aux non-citoyens jusqu’aux vérifications utiles avant la signature.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/properties?region=MAURITIUS">Découvrir nos biens à Maurice</a> | <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/contact">Contactez-nous</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.mra.mu/download/FinanceAct2025.pdf">Mauritius Revenue Authority, Finance Act 2025</a> (anglais)</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://lawsofmauritius.govmu.org/portal/viewlegislationdocument/web/?docnumber=&amp;doctitle=UmVnaXN0cmF0aW9uIER1dHkgQWN0&amp;doctype=act">Laws of Mauritius, Registration Duty Act</a> (anglais)</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://lawsofmauritius.govmu.org/portal/viewlegislationdocument/web/?docnumber=&amp;doctitle=TGFuZCAoRHV0aWVzIGFuZCBUYXhlcykgQWN0&amp;doctype=act">Laws of Mauritius, Land (Duties and Taxes) Act</a> (anglais)</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://edbmauritius.org/real-estate-hospitality">Economic Development Board, Real Estate &amp; Hospitality</a> (anglais)</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://assets.kpmg.com/content/dam/kpmg/za/pdf/2025/tax-alert%2095-changes-to-residency-and-property-ownership-rules-post-the-finance-act-2025.pdf">KPMG Mauritius, Changes to residency and property ownership rules post Finance Act 2025</a> (anglais)</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>Les informations contenues dans cet article sont fournies à titre d’information générale. Les règles juridiques, fiscales, réglementaires, les conditions de résidence, les procédures, les frais et les pratiques de marché peuvent évoluer. Avant toute décision d’achat, de vente ou d’investissement, il est recommandé de vérifier les informations importantes auprès de professionnels qualifiés et des autorités compétentes.</em></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Live Inspired</h4>
+          <p class="newsletter-text">
+            Subscribe to receive our latest property selections and market insights.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Head Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Indian Ocean Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/properties/?region=mauritius">Mauritius</a></li>
+            <li><a href="../../../en/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../en/projects/">New Developments</a></li>
+            <li><a href="../../../en/news/">The Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Corporate</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/about/">About</a></li>
+            <li><a href="../../../en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../en/privacy/">Privacy Policy</a>
+          <a href="../../../en/terms/">Terms of Use</a>
+          <a href="../../../en/gdpr/">GDPR</a>
+          <a href="../../../en/cookies/">Cookies</a>
+          <a href="../../../en/legal/">Legal Notice</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

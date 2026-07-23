@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How the French property purchase process works | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../fr/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../en/news/french-property-purchase-process/" class="lang-switch">EN</a>
+
+          <a class="btn-signin" href="../../../fr/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Connexion</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher des propriétés (ex. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Populaire :</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Maurice</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Le luxe est dans chaque détail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Fermer</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../fr/properties/" class="sliding-menu-link"><span class="num">01</span><span>La Collection</span></a>
+            <a href="../../../fr/projects/" class="sliding-menu-link"><span class="num">02</span><span>Programmes Neufs</span></a>
+            <a href="../../../fr/about/" class="sliding-menu-link"><span class="num">03</span><span>Le Cabinet</span></a>
+            <a href="../../../fr/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Maurice</span></a>
+            <a href="../../../fr/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../fr/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Estimations</span></a>
+            <a href="../../../fr/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../fr/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Retour au Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">How the French property purchase process works</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="How the French property purchase process works" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Buying property in France follows a structured legal rhythm. For an international buyer, this can feel reassuring, but only when each stage is understood before commitments are made.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The French property purchase process is not simply a sequence of signatures. It is a framework designed to clarify the property, the buyer’s position, the seller’s obligations and the legal conditions attached to the sale. In Provence, where homes may involve character architecture, land, renovation potential, co-ownership rules or protected settings, this preparation matters as much as the choice of the property itself.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For a broader view of the lifestyle, location and ownership decisions that sit around the transaction, our article on <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/en/news">buying property in Provence</a> can be read alongside this more practical overview.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In France, the notaire plays a central role in the sale. The notaire is a public officer who secures the transaction, verifies legal information, prepares or supervises key documents and ensures the sale can be published with the land registry.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This does not mean the buyer should remain passive. The notaire secures the legal framework of the transaction, but the buyer must still clarify their personal, financial and ownership position before the purchase becomes binding. This is especially important for buyers acquiring from abroad, buyers purchasing as a couple or family, and buyers considering a long-term holding structure.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">If the property is being acquired through a family structure, for succession planning or for shared ownership, our article on <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/en/news">buying property via an SCI in France</a> is a useful next reading step before the preliminary contract is signed.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The first stage is not legal. It is strategic.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Before making an offer, the buyer should understand the property beyond its presentation. In Provence, this may include access, land boundaries, easements, renovation permissions, energy performance, septic systems, co-ownership documents, local planning rules or heritage constraints.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A strong offer should be based on more than price. It should also reflect the intended use of the property, whether as a second home, primary residence, rental asset, family estate or long-term patrimonial purchase. Financing should also be clear at this stage, especially when the purchase depends on a mortgage, foreign currency transfers or the sale of another asset.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For premium properties, it is often preferable to clarify these points early rather than renegotiate them under pressure once the seller has accepted the offer.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Once the offer is accepted, the transaction usually moves towards a preliminary contract. This may take the form of a compromis de vente or a promesse de vente, depending on the structure of the sale.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This document is far more than a formality. It identifies the parties, describes the property, states the price, sets the expected completion date and records the conditions under which the sale may proceed. These may include financing conditions, planning matters, title checks, pre-emption rights or other points specific to the property.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The preliminary contract is also where the buyer should ensure that the essential assumptions behind the purchase are properly reflected. If financing is needed, the loan condition must be coherent. If renovation is central to the project, relevant planning and technical points should be reviewed before signing. If the buyer cannot travel easily, the signature process and any power of attorney should be anticipated.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For a non-professional buyer purchasing residential property, French law provides a 10-day withdrawal period after notification of the preliminary contract. During this period, the buyer may withdraw without having to justify the decision.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This protection should not be misunderstood. It is not a substitute for proper preparation. Once the withdrawal period has expired and the conditions in the preliminary contract are satisfied, the buyer’s commitment becomes significantly stronger.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In practice, the cooling-off period gives time to reconsider. It should not be the first moment at which the buyer truly studies the file.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">After the preliminary contract, the notaire carries out a series of checks before the final deed can be signed. These checks may cover the seller’s title, mortgage registrations, easements, planning rules, pre-emption rights, property diagnostics and other legal or administrative elements.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For non-resident buyers, additional attention may be required around identity documents, marital status, matrimonial regime, source of funds, bank transfers and the tax consequences of ownership. The property is located in France, so French real estate law governs the transaction, but the buyer’s personal situation may still influence the most suitable ownership route.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The notarial process is therefore not only administrative. It is where the legal reality of the property is aligned with the transaction the buyer believes they are entering into.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The final signature takes place through the acte authentique de vente. This is the authentic deed of sale signed before the notaire.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">At this stage, the balance of the price and acquisition costs must be available. Once the deed is signed, ownership transfers to the buyer, the seller is paid and the keys are usually handed over. The notaire then completes the publication formalities with the land registry.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The buyer will not usually receive the final registered title immediately. The notaire provides the required confirmations, and the formal title documentation follows once publication has been completed.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The legal process is broadly the same across France, but the points requiring attention vary according to the property.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A village house may raise questions about party walls, access, co-ownership or renovation constraints. A country estate may require closer review of land boundaries, agricultural status, water access, septic compliance, outbuildings or rights of way. A villa near the coast or in a protected environment may involve planning sensitivities. A property intended for seasonal rental may require a separate review of local rules and practical management.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is where a Provence purchase should be approached with both legal discipline and local understanding. The process secures the transaction, but the quality of the decision depends on the questions asked before signing.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">An international buyer should prepare the practical file early. This usually includes identity documents, proof of address, proof of funds, banking details, financing evidence, marital information and any documents required for a power of attorney.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Currency transfers should also be timed carefully. Acquisition costs, deposit payments and the final balance do not always fall neatly into the buyer’s home banking schedule. Delays in international transfers can create unnecessary pressure near completion.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">It is also sensible to take advice on ownership structure, inheritance considerations, tax residence and future resale before the acquisition is finalised. These points do not need to complicate the purchase, but they should not be discovered after completion.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A well-managed purchase in France is not about rushing from offer to signature. It is about choosing the right property, structuring the acquisition carefully and allowing the legal process to do its work.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/en/properties?region=provence">Discover our Provence properties</a> | <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/en/contact">Contact us</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.notaires.fr/en/housing-tax-system/buying-and-selling-various-stages/french-property-contracts-sales-agreement">Notaires de France, The promise to sell and the sales agreement</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.notaires.fr/en/housing-tax-system/buying-and-selling-various-stages/notaires-property-specialists">Notaires de France, French notary, a real-estate expert</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="http://Service-Public.fr">Service-Public.fr</a><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.service-public.fr/particuliers/vosdroits/F10798">, Mandatory property diagnostics for the sale of a dwelling</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.notaires.fr/fr/article/avant-contrat-et-acte-authentique-la-signature-des-actes-de-vente-immobiliere">Notaires de France, Signature of preliminary contracts and authentic deeds of sale</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.notaires.fr/en/housing-tax-system/financing/cost-buying-house-conveyancing-fees">Notaires de France, Property purchase acquisition costs</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.notaires.fr/en/housing-tax-system/buying-and-selling-special-cases/purchase-france-non-residents">Notaires de France, Purchase in France by a non-resident</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>This article is provided for general guidance only. The French property purchase process, notarial practice, acquisition costs, planning rules, tax treatment and conditions applicable to non-resident buyers may change or vary according to the property and the buyer’s personal situation. Buyers should verify their position with a notaire, qualified legal and tax professionals, and the relevant authorities before making a decision.</em></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Vivez Inspiré</h4>
+          <p class="newsletter-text">
+            Inscrivez-vous pour recevoir notre sélection de biens et nos analyses de marché.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+            <input type="email" placeholder="Votre adresse e-mail" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Siège Social</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Bureau Océan Indien</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/properties/?region=mauritius">Maurice</a></li>
+            <li><a href="../../../fr/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../fr/projects/">Programmes Neufs</a></li>
+            <li><a href="../../../fr/news/">Le Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Entreprise</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/about/">À Propos</a></li>
+            <li><a href="../../../fr/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          <a href="../../../fr/terms/">Conditions d'Utilisation</a>
+          <a href="../../../fr/gdpr/">RGPD</a>
+          <a href="../../../fr/cookies/">Cookies</a>
+          <a href="../../../fr/legal/">Mentions Légales</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buying Beachfront Property in Mauritius | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../fr/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../en/news/buying-beachfront-property-in-mauritius/" class="lang-switch">EN</a>
+
+          <a class="btn-signin" href="../../../fr/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Connexion</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher des propriétés (ex. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Populaire :</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Maurice</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Le luxe est dans chaque détail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Fermer</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../fr/properties/" class="sliding-menu-link"><span class="num">01</span><span>La Collection</span></a>
+            <a href="../../../fr/projects/" class="sliding-menu-link"><span class="num">02</span><span>Programmes Neufs</span></a>
+            <a href="../../../fr/about/" class="sliding-menu-link"><span class="num">03</span><span>Le Cabinet</span></a>
+            <a href="../../../fr/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Maurice</span></a>
+            <a href="../../../fr/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../fr/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Estimations</span></a>
+            <a href="../../../fr/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../fr/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Retour au Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">Buying Beachfront Property in Mauritius</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Buying Beachfront Property in Mauritius" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Buying beachfront property in Mauritius means choosing a certain way of living, and that experience looks different depending on the type of property. Some open directly onto the beach, others look out over the lagoon, sit within a marina, form part of a golf estate or come with the full services of a resort.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Behind this diversity, the right choice depends mainly on the intended use. A property for regular stays will not be selected in the same way as a family base, a rental-led investment or a longer-term presence on the island. Privacy, services, maintenance and service charges then help refine the decision.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For international buyers, Mauritius offers a clear setting for this type of project. Its high-end property market is well established, and foreign buyer access is clearly defined when the property falls within an eligible framework.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The key question is therefore to identify which type of property will best serve the buyer’s project in Mauritius.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Coastal property has always carried strong appeal in Mauritius. On an island where the sea is central to the country’s international image, properties close to the water naturally attract buyers seeking a second home, a long-term residence, a retirement base or a property investment with personal use.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The strength of this segment lies partly in scarcity. High-quality coastal property is limited, especially when it combines direct access, strong views, privacy, professional management and eligibility for foreign buyers. This gives well-positioned beachfront and waterfront assets a distinct investment profile.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Demand is also supported by the international nature of the Mauritian property market. Foreign buyers are often looking for more than a home. They are looking for a secure asset in a destination that offers year-round usability, established services, political stability and a structured acquisition framework.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Rental potential may also contribute to the appeal, particularly when the property is part of a managed residence, resort-linked environment, marina development or coastal estate. The strength of this potential depends on the property type, management model, residence rules and target rental audience.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The most attractive beachfront and waterfront investments are those where setting, legal eligibility, asset quality, services and long-term market appeal work together.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For a foreign buyer, the first point to check is the legal status of the property. A beachfront, waterfront or coastal residence must fall within an authorised acquisition framework.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Depending on the case, this may include apartments, penthouses, duplexes, villas or other residences within approved developments. This framework helps clarify what can be purchased, under which conditions and with which approvals.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Relevant frameworks may include the Property Development Scheme (PDS), existing IRS or RES developments, Invest Hotel Scheme (IHS) properties, Smart City projects or qualifying apartments in buildings of at least two floors above ground floor level (G+2). The purpose here is not to compare these frameworks in detail, but to underline that the property’s status should be checked before any decision.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For certain purchases meeting the required threshold, acquisition may also support residence permit eligibility. This can strengthen the appeal of Mauritius for buyers considering a regular or longer-term presence on the island.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Buyers should therefore confirm the property’s eligibility, the applicable conditions and the transaction structure with qualified professionals early in the process.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Beachfront properties accessible to foreign buyers can take several forms. Each category serves a different purpose, whether for regular stays, family use, rental use or a more regular presence on the island.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Beachfront apartments and penthouses often suit buyers looking for simplicity. They offer proximity to the beach with a form of ownership that is generally easier to manage than a large standalone house.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In a well-managed residence, this type of property can work well for regular stays. It may also be easier to rent out and maintain from abroad.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Before purchasing, buyers should review several practical points, including privacy, beach access, security, parking spaces, service charges, residence rules and rental conditions.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Villas offered to foreign buyers are generally found within approved developments. They tend to suit buyers looking for space, privacy and a more residential lifestyle.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">They may work well for families, couples or buyers considering Mauritius as a second home or long-term base. The quality of the estate, security, maintenance and available services all shape the ownership experience.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Estate management, available services, maintenance and service charges should all be reviewed carefully. A villa is strongest when it combines a good location, a clear acquisition framework and a level of overall quality that can hold over time.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Marina properties offer a different way to live close to the water. They are usually part of places organised around a body of water or nautical access, with a more organised residential setting.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Depending on the development, a marina may also include nearby services, restaurants, shops, shared spaces or leisure facilities. Buyers should always check what is actually included in each project.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The quality of the wider development remains essential. Services, security, maintenance of common areas, mooring arrangements where relevant and the long-term appeal of the marina as a place to live should be assessed before purchase.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Resort-led residences can appeal to buyers looking for a coastal home within a service-oriented environment. They may include villas, apartments, penthouses or suites connected to hotel or resort infrastructure.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Depending on the development, owners may have access to restaurants, spas, beach clubs, clubhouses, sports facilities or organised rental management. This type of environment can work for regular stays as well as a more settled life on the island, especially for buyers who value services close at hand.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The rules should be clear from the start. Owner-use periods, management fees, service charges, rental conditions, usage rights and resale conditions should all be understood before purchase.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Golf estates offer a broader form of coastal living. Buyers may benefit from a residential setting, landscaped areas, security, leisure facilities and, depending on the development, certain services available on site.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This type of property can bring together several strengths, including estate identity, maintained infrastructure, green surroundings, sports or coastal facilities and the appeal of a recognised golf environment.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">It may suit families, long-stay owners and retirees. It can also appeal to buyers looking for a complete residential setting with space, services and a stable living environment.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A beachfront property should be reviewed carefully before purchase. The goal is simple: to confirm that the property truly matches the buyer’s project.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Buyers should first confirm whether the property is genuinely beachfront, waterfront, lagoon-facing or located near the coast. These distinctions affect value, privacy and market positioning.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Access should also be reviewed. Direct access to the beach can be a major advantage, provided it is understood in the context of local rules, estate boundaries, public access and the practical use of the shoreline.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The budget should also reflect the practical demands of coastal property, including regular upkeep, service charges and long-term maintenance planning.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Buyers should also consider environmental and planning factors. Coastal property can be affected by erosion, exposure, drainage, vegetation management and development controls. These issues should be reviewed with the relevant professionals before acquisition.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For resort-linked, marina or estate properties, buyers should understand the management model carefully. Service charges, rental rules, maintenance obligations, common area management, usage rights and owner conditions can all influence the long-term value and practical enjoyment of the property.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Finally, the legal acquisition route should be confirmed early. A property’s investment strength is clearer when the buyer understands whether it is accessible to non-citizens, which scheme or approval applies, and what conditions are attached to the transaction.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Explore a selection of beachfront properties for sale in Mauritius, accessible to foreign buyers. Each offers a different way to experience the Mauritian coastline, from beach access and marina living to lagoon views, resort services and golf estate environments.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/immobilier-luxe-prestige/ile-maurice/manta-cove-res-ile-maurice-appartements-penthouses-front-mer?utm_source=chatgpt.com"><strong>Manta Cove</strong></a><br>Front-sea apartments and penthouses with direct beach access.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/immobilier-luxe-prestige/ile-maurice/waterclub-appartements-riviere-noire-ile-maurice-pds?utm_source=chatgpt.com"><strong>The WaterClub</strong></a><br>Waterfront apartments and penthouses in a marina environment.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/immobilier-luxe-prestige/ile-maurice/appartements-la-balise-marina-irs-riviere-noire-ile-maurice?utm_source=chatgpt.com"><strong>La Balise Marina</strong></a><br>Villas, duplexes and apartments within a residential marina.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/immobilier-luxe-prestige/ile-maurice/cap-marina-ile-maurice-villas-marina?utm_source=chatgpt.com"><strong>Cap Marina Villas Marina</strong></a><br>Canal-side villas in a structured marina setting.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/immobilier-luxe-prestige/ile-maurice/cap-marina-ile-maurice-villas-du-parc?utm_source=chatgpt.com"><strong>Cap Marina Villas du Parc</strong></a><br>Villas connected to a canal-side waterfront environment.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/immobilier-luxe-prestige/ile-maurice/villas-premium-anahita-irs-ile-maurice?utm_source=chatgpt.com"><strong>Villas Premium Anahita</strong></a><br>Lagoon-facing villas within a premium estate.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/immobilier-luxe-prestige/ile-maurice/residence-anahita-amalthea-ile-maurice?utm_source=chatgpt.com"><strong>Anahita Amalthea</strong></a><br>Resort-linked villa living with beach and estate amenities.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/immobilier-luxe-prestige/ile-maurice/ile-maurice-villas-pds-harmonie-golf-beach-estate?utm_source=chatgpt.com"><strong>Harmonie Golf &amp; Beach Estate</strong></a><br>Golf and beach estate villas within a managed PDS environment.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Vivez Inspiré</h4>
+          <p class="newsletter-text">
+            Inscrivez-vous pour recevoir notre sélection de biens et nos analyses de marché.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+            <input type="email" placeholder="Votre adresse e-mail" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Siège Social</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Bureau Océan Indien</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/properties/?region=mauritius">Maurice</a></li>
+            <li><a href="../../../fr/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../fr/projects/">Programmes Neufs</a></li>
+            <li><a href="../../../fr/news/">Le Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Entreprise</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/about/">À Propos</a></li>
+            <li><a href="../../../fr/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          <a href="../../../fr/terms/">Conditions d'Utilisation</a>
+          <a href="../../../fr/gdpr/">RGPD</a>
+          <a href="../../../fr/cookies/">Cookies</a>
+          <a href="../../../fr/legal/">Mentions Légales</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

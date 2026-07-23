@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La taxe de transfert foncier à Maurice est passée à 10 % | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../fr/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../en/news/taxe-transfert-foncier-maurice/" class="lang-switch">EN</a>
+
+          <a class="btn-signin" href="../../../fr/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Connexion</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher des propriétés (ex. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Populaire :</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Maurice</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Le luxe est dans chaque détail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Fermer</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../fr/properties/" class="sliding-menu-link"><span class="num">01</span><span>La Collection</span></a>
+            <a href="../../../fr/projects/" class="sliding-menu-link"><span class="num">02</span><span>Programmes Neufs</span></a>
+            <a href="../../../fr/about/" class="sliding-menu-link"><span class="num">03</span><span>Le Cabinet</span></a>
+            <a href="../../../fr/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Maurice</span></a>
+            <a href="../../../fr/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../fr/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Estimations</span></a>
+            <a href="../../../fr/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../fr/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Retour au Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">La taxe de transfert foncier à Maurice est passée à 10 %</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="La taxe de transfert foncier à Maurice est passée à 10 %" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Depuis le 1er juillet 2026, la taxe de transfert foncier à Maurice s’applique à certaines transactions immobilières impliquant des acheteurs non-citoyens.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Souvent appelée <em>land transfer tax</em> en anglais, cette taxe est liée au transfert du bien. Elle est différente des droits d’enregistrement, qui concernent généralement l’achat et sont supportés par l’acheteur. En pratique, la taxe de transfert foncier est plutôt un coût côté vendeur, promoteur ou cédant, selon la transaction.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour un acheteur étranger, ce point mérite d’être compris dès le départ. Il peut influencer le prix demandé, la négociation, le calendrier de signature et les conditions d’une future revente.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour mieux comprendre le parcours d’achat, notre article sur <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/news/achat-immobilier-ile-maurice-etrangers">l’achat immobilier à l’île Maurice en tant qu’étranger</a> présente les principales voies d’acquisition, les conditions d’accès et les étapes à prévoir avant de s’engager.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Ce qui a changé le 1er juillet 2026</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La Finance Act 2025 a modifié la fiscalité de certaines transactions immobilières à Maurice. Depuis le 1er juillet 2026, une taxe de transfert foncier de 10 % peut s’appliquer lorsqu’un bien concerné est transféré à un non-citoyen.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La mesure concerne notamment certains biens résidentiels acquis dans le cadre d’un EDB Property Scheme ou sous l’article 3(3)(c)(v) de la Non-Citizens (Property Restriction) Act. Elle peut aussi s’appliquer lors d’une revente, lorsque le bien a d’abord été acquis par cette voie et que le cédant est lui-même non-citoyen.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Toutes les ventes immobilières à Maurice ne sont donc pas concernées. L’application de la taxe dépend du cadre d’achat initial, du statut de l’acheteur, du statut du vendeur et de l’historique du bien.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Avant une vente ou une revente, il faut donc vérifier dans quel cadre le bien a été acquis. Une annonce peut indiquer qu’un bien est “accessible aux étrangers”, “approuvé” ou “éligible”, mais ces mentions restent commerciales. Le notaire ou les conseillers de la transaction doivent confirmer la position applicable au dossier.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Une taxe côté vendeur, différente des droits d’enregistrement</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La taxe de transfert foncier et les droits d’enregistrement sont parfois confondus. Ils peuvent intervenir dans la même transaction, mais ils ne sont pas supportés par la même partie.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Les droits d’enregistrement sont généralement liés à l’achat du bien et à l’enregistrement de l’acte. Ils font donc partie du budget de l’acheteur.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La taxe de transfert foncier, elle, est liée au transfert du bien. Elle est normalement supportée par le cédant, c’est-à-dire le vendeur ou le promoteur selon le cas.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette distinction compte d’autant plus depuis la Finance Act 2025, car les droits d’enregistrement applicables à certains acheteurs non-citoyens ont aussi évolué. Une même transaction peut donc soulever deux questions distinctes :</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">le montant à prévoir par l’acheteur au titre des droits d’enregistrement ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">le montant à prévoir par le vendeur ou le cédant au titre de la taxe de transfert foncier.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour l’acheteur étranger, les droits d’enregistrement peuvent modifier le budget d’acquisition. Pour le vendeur, la taxe de transfert foncier peut changer le produit net de la vente. Les deux parties ont donc intérêt à vérifier ces coûts avant la signature.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Les biens à vérifier avant une vente ou une revente</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La première vérification concerne l’achat initial du bien. Certains biens achetés dans un programme immobilier approuvé, ou par une voie ouverte aux non-citoyens, peuvent être soumis à un traitement fiscal particulier lors d’une revente.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Avant de mettre un bien sur le marché ou de signer une offre, plusieurs points doivent être confirmés avec le notaire ou les conseillers :</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la voie d’acquisition initiale du bien ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">l’éventuelle inclusion dans un EDB Property Scheme ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">l’application possible de l’article 3(3)(c)(v) de la Non-Citizens (Property Restriction) Act ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">le statut de l’acheteur ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">le statut du vendeur ou du cédant ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la date du transfert et de l’enregistrement de l’acte.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette vérification est particulièrement utile lorsque le bien a déjà été acheté par un non-citoyen. Même si l’achat initial remonte à plusieurs années, son historique peut encore influencer la fiscalité applicable lors de la revente.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La localisation et le type de bien restent aussi importants. Pour un propriétaire qui pense déjà à la revente, il est utile d’évaluer la demande dans la région, la facilité de gestion du bien et son attractivité pour de futurs acheteurs. Notre article sur <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/news/ou-acheter-bien-immobilier-ile-maurice">où acheter un bien immobilier à l’île Maurice</a> peut aussi aider à comparer les régions, les types de biens et les critères de choix.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Pourquoi l’historique du bien compte lors d’une revente</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La taxe de transfert foncier à 10 % peut aussi entrer en jeu lors d’une revente. Elle ne concerne donc pas seulement les ventes réalisées par des promoteurs.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour un propriétaire étranger, ce point doit être vérifié avant de mettre le bien sur le marché. Le prix affiché ne correspond pas toujours au montant réellement récupéré après la vente. Il faut aussi tenir compte des frais, de la fiscalité applicable, du calendrier et du produit net attendu.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette question mérite d’être anticipée dès l’achat. Un acheteur qui souhaite conserver le bien plusieurs années, le louer ponctuellement ou le revendre plus tard doit comprendre les coûts possibles au moment de la revente.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour l’acheteur, la taxe peut aussi avoir un effet indirect. Un vendeur exposé à un coût de transfert plus élevé peut avoir moins de marge sur le prix. Deux biens comparables peuvent donc offrir une négociation différente selon leur historique et leur traitement fiscal.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Le calendrier juridique reste déterminant</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La Finance Act applique cette règle aux transferts réalisés depuis le 1er juillet 2026 lorsqu’ils concernent des non-citoyens. En pratique, il faut donc distinguer les échanges commerciaux de la date juridique du transfert.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Une prise de contact, une offre, une réservation ou un accord de principe ne suffisent pas toujours à déterminer la taxe applicable. Pour un achat sur plan, une revente déjà discutée ou une transaction négociée longtemps avant la signature, la date de l’acte et de son enregistrement peut changer l’analyse.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le plus sûr est de demander au notaire de confirmer la date retenue et le traitement fiscal applicable avant de valider les coûts de la transaction.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette vérification doit intervenir tôt. Elle permet au vendeur d’estimer plus justement son produit net et à l’acheteur de mieux comprendre l’effet possible de la taxe sur la négociation.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Les points à vérifier avant de signer</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Avant de s’engager, les parties doivent confirmer comment la taxe s’applique à la transaction. Cette vérification permet d’éviter les mauvaises estimations et de sécuriser les coûts avant la signature.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le notaire ou les conseillers doivent notamment confirmer :</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la catégorie juridique du bien ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">le statut de l’acheteur ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">le statut du vendeur ou du cédant ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">le traitement applicable en cas de première vente ou de revente ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la date retenue pour le transfert et l’enregistrement ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la base de valeur utilisée pour le calcul ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la valorisation éventuelle des biens mobiliers dans l’acte ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">l’existence éventuelle de droits d’enregistrement côté acheteur.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour un acheteur étranger, ces points aident à mieux comprendre le coût total de l’acquisition. Pour un vendeur, ils permettent d’estimer plus justement le montant récupéré après la vente. Dans les deux cas, mieux vaut vérifier ces éléments avant la finalisation de l’acte.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Mieux anticiper les coûts avant une transaction à Maurice</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La taxe de transfert foncier à Maurice fait partie des changements introduits par la Finance Act 2025. Pour les acheteurs internationaux comme pour les vendeurs, elle renforce l’importance de vérifier le cadre d’achat, l’historique du bien et les coûts applicables avant la signature.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Avant d’acheter ou de revendre un bien immobilier à l’île Maurice, mieux vaut confirmer la position applicable avec le notaire et les conseillers de la transaction.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/properties?region=mauritius">Découvrir nos biens à Maurice</a> | <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/contact">Contactez-nous</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Sources</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.mra.mu/download/FinanceAct2025.pdf">Mauritius Revenue Authority, Finance Act 2025</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://mof.govmu.org/Documents/Legislations/2025/Land%20%28Duties%20and%20Taxes%29%20Act.pdf">Ministry of Finance, Land (Duties and Taxes) Act</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.pwc.com/mu/en/events/budget-2025/taxation.html">PwC Mauritius, National Budget 2025-2026 Taxation</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://taxsummaries.pwc.com/mauritius/corporate/other-taxes">PwC Mauritius, Corporate other taxes</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>Cet article est fourni à titre informatif uniquement. La taxe de transfert foncier, les droits d’enregistrement, les conditions d’acquisition, les règles de revente et leur interprétation peuvent varier selon le bien, la transaction et la situation des parties. Avant toute décision d’achat ou de revente, il est recommandé de vérifier la position applicable avec un notaire, un conseiller fiscal, un conseiller juridique et les autorités mauriciennes compétentes.</em></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Vivez Inspiré</h4>
+          <p class="newsletter-text">
+            Inscrivez-vous pour recevoir notre sélection de biens et nos analyses de marché.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+            <input type="email" placeholder="Votre adresse e-mail" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Siège Social</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Bureau Océan Indien</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/properties/?region=mauritius">Maurice</a></li>
+            <li><a href="../../../fr/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../fr/projects/">Programmes Neufs</a></li>
+            <li><a href="../../../fr/news/">Le Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Entreprise</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/about/">À Propos</a></li>
+            <li><a href="../../../fr/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          <a href="../../../fr/terms/">Conditions d'Utilisation</a>
+          <a href="../../../fr/gdpr/">RGPD</a>
+          <a href="../../../fr/cookies/">Cookies</a>
+          <a href="../../../fr/legal/">Mentions Légales</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

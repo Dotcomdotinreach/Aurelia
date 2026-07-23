@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living in Mauritius as a Foreigner | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../en/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../fr/news/living-in-mauritius-as-a-foreigner/" class="lang-switch">FR</a>
+
+          <a class="btn-signin" href="../../../en/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Sign In</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Search properties (e.g. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Popular:</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Mauritius</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Luxury is in each detail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Close</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../en/properties/" class="sliding-menu-link"><span class="num">01</span><span>The Collection</span></a>
+            <a href="../../../en/projects/" class="sliding-menu-link"><span class="num">02</span><span>New Developments</span></a>
+            <a href="../../../en/about/" class="sliding-menu-link"><span class="num">03</span><span>The Firm</span></a>
+            <a href="../../../en/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Mauritius</span></a>
+            <a href="../../../en/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../en/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Valuations</span></a>
+            <a href="../../../en/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../en/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../en/privacy/">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">Living in Mauritius as a Foreigner</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Living in Mauritius as a Foreigner" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For many international buyers, living in Mauritius begins with a property decision. The question is not simply whether life on the island is appealing, but what kind of residence, setting and daily rhythm would allow them to enjoy it fully over time.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That is what gives Mauritius its particular appeal. The island offers more than scenery or climate alone. It brings together refined coastal living, strong lifestyle infrastructure, international accessibility and residential environments that can feel both elegant and easy to inhabit. For buyers who are not looking for another address in the abstract, but for a place they can genuinely return to and enjoy, Mauritius offers a rare sense of coherence.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Some arrive with the idea of a second home. Others are thinking about longer stays, a more permanent base or a property that allows them to divide life more fluidly between different parts of the world. In each case, the real question is not only whether Mauritius is attractive, but how to choose a property and location that support that way of living convincingly.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Mauritius has long attracted international property buyers, but its appeal goes deeper than reputation alone. What makes the island so compelling is the way practical advantages and lifestyle quality come together in the same place.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The climate supports outdoor living for much of the year. The landscape offers exceptional variety within a relatively small territory, from lagoons and beaches to mountain backdrops, golf environments and protected natural scenery. Daily life can feel calmer and more breathable than in many international cities, while still offering the comfort, services and connectivity that many buyers expect.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Mauritius is also valued for its political stability, its established international profile and the reassuring sense of order found in the right residential settings. Yet for many buyers, the attraction is ultimately more personal. It lies in the quality of life the island can make possible: more space, more light, more ease and a rhythm that feels less compressed.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">At a certain stage of life, the value of a property is measured not only by how it looks, but by what it allows. A home in Mauritius can make family time feel more natural, entertaining more effortless and everyday life less dense than elsewhere. That is why the island appeals not only as a destination, but as a serious residential choice.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For foreign buyers, living in Mauritius is not one single model. It can take several forms, and the strongest decisions usually begin with that distinction.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For some, the objective is a second home that can be enjoyed several times a year with ease. For others, it is a residence suited to long seasonal stays, semi-permanent living or a longer-term residential plan. Some are looking for a secure lock-and-leave property. Others want more space, more privacy or an environment that can support family life across generations.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">What shapes that experience is rarely the property alone. It is the relationship between the residence, its setting and the wider residential environment around it. A buyer may be drawn to a lively coastal address, a quieter beachfront atmosphere, a golf estate, a marina-led setting or a more integrated residential environment.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For foreign buyers, that residential experience may be accessed through different approved ownership routes, depending on the type of property and setting sought. In practice, this can include PDS developments, Smart City environments, qualifying G+2 apartments and legacy IRS or RES opportunities. At this stage, however, the more useful question is often not which scheme sounds most familiar, but which type of residence and which part of the island best support the way the buyer actually wants to live.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That is where the property decision becomes meaningful. The issue is not simply how to own in Mauritius, but how to choose a setting that aligns with the buyer’s priorities over time.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A second-home buyer may prioritise ease of arrival, proximity to lifestyle amenities, strong management standards and an environment that feels immediately enjoyable throughout the year. In that case, the surrounding ecosystem can matter as much as the home itself.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A buyer considering longer stays or a more permanent residential base may look at the island differently. Everyday convenience becomes more important, along with the quality of the surrounding environment, access to services and the ability of the setting to work well over time.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Some buyers are also guided by a more specific residential preference. Some are drawn to golf-centred living, where landscape, leisure and calm come together in a structured setting. Others prefer marinas, where life is organised more naturally around the sea and navigation. Others look for a more contemporary, more organised and more integrated setting. Others again are less interested in a defined residential concept than in space, privacy and the quality of the place itself.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Seen through that lens, Mauritius becomes easier to read. The real question is no longer simply where to buy, but which region and which type of residential setting best match the way one wants to live on the island.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">One of the strongest aspects of Mauritius is that it offers several distinct ways of living. The island is not defined by a single residential identity, and that is precisely what allows foreign buyers to choose with more precision.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The north remains one of the most established and sought-after parts of the island for international buyers. It is appreciated for its combination of coastal lifestyle, accessibility and everyday ease. Restaurants, leisure, beach culture, shops and a lively social scene are more immediately part of daily life here, which makes the region naturally attractive for buyers who want a residence that is both easy to inhabit and easy to enjoy.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For many, the north suits second-home ownership particularly well because it offers a strong sense of immediate usability. It tends to appeal to buyers who value a connected rhythm, a strong level of services and a lifestyle that feels active without becoming overwhelming.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The east offers a calmer and more serene way of living in Mauritius. Its appeal lies in the atmosphere, the quality of the coastline and a more measured residential rhythm. Wide lagoons, more open landscapes and lower density give this part of the island a character of its own.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For international buyers, the east becomes especially attractive when privacy, calm and a sense of retreat matter more than proximity to a livelier social scene. It also offers several golf courses, wellness facilities, high-end resort-style services and a setting that lends itself to a gentler pace of life.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The west has a very distinctive residential identity and continues to attract buyers looking for a setting that feels both authentic and genuinely pleasant to live in. With its sea-and-mountain landscapes, its outdoor culture and the place leisure holds there, it often appeals to those seeking a daily life that feels freer, more open and more connected to the outdoors.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This part of the island naturally brings to mind sunsets, boating, golf, nature and the ease with which indoor life extends outward. For many foreign buyers, the west offers a particularly convincing balance: a setting with real character, a lifestyle shaped by outdoor living and leisure, and a practicality that works for both regular stays and a longer presence on the island.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The south speaks to a more specific buyer profile. Here, the appeal lies less in animation than in atmosphere, landscape and a certain distance from the rhythms of the island’s more active regions. Often associated with a wilder image of Mauritius, the south appeals through its more preserved character, its broad open spaces and the stronger presence of nature.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For buyers who place great importance on privacy, the south can be especially attractive. Its appeal often rests on the quality of the setting itself: a more present natural environment, a stronger sense of space and a more discreet form of luxury. It also offers several golf courses, wellness facilities, high-end hospitality and residences set within large estates, all within a setting that feels more preserved, more confidential and better suited to a quieter pace of life.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Once the right region has been identified, another question becomes essential: which type of property best supports the way the buyer wants to live in Mauritius. Not all properties answer the same residential logic, and the environment in which they are set often matters as much as the property itself.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For some buyers, the villa remains the most natural choice, particularly within PDS developments or projects derived from the former IRS and RES frameworks. It responds to a desire for space, privacy and a more rooted residential experience. Others may instead favour an apartment, whether within a Smart City setting or a qualifying G+2 development, with a model that feels simpler to use, easier to manage and often better suited to a more flexible presence on the island.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The decision may also be shaped by the wider living environment. A property in a marina setting will appeal more to those who want to live close to the sea and boating life, while a home on a golf estate answers a different preference: one defined by order, landscaped surroundings, calm and lower density. In the end, the strongest choice depends less on any ideal format than on the coherence between the property, its environment and the way the buyer intends to live in Mauritius.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">At this level of the market, buyers are rarely choosing on size alone. What matters more is the quality of the overall residential experience.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Privacy and security remain central, but buyers also look for properties that feel coherent in how they are positioned, designed and supported. A residence should not only be visually appealing. It should also remain enjoyable over time and well aligned with the life it is meant to serve.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That can mean generous indoor-outdoor living, refined architecture, thoughtful landscaping, strong management standards and an environment that continues to feel well run beyond the first impression. For buyers using the property regularly, the surrounding ecosystem also matters, including access to healthcare, schools, retail and dining where relevant.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The strongest purchases are usually the ones in which everything holds together: the property, the address and the way that setting can genuinely support everyday life.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Living in Mauritius as a foreigner</strong> can answer very different expectations. For some, the right choice will be the north, for its balance of coastal living, services and everyday ease. For others, it will be the serenity of the east, the authenticity of the west or the more preserved character of the south.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The property itself will matter just as much. Some buyers will look for a villa, others for an apartment, a marina setting, a golf estate or a more integrated development. In the end, the right choice is always the one that brings together the property, its environment and the way one truly wants to live in Mauritius.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That is when the purchase becomes more than an acquisition. It becomes the choice of a setting one is genuinely happy to return to, settle into and enjoy over time.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">—</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>This article is provided for general information only and does not constitute legal, tax, immigration or investment advice. Property acquisition rules, eligibility criteria and administrative procedures in Mauritius may change, and buyers should seek professional advice based on their personal situation before making a purchase decision.</em></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Live Inspired</h4>
+          <p class="newsletter-text">
+            Subscribe to receive our latest property selections and market insights.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Head Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Indian Ocean Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/properties/?region=mauritius">Mauritius</a></li>
+            <li><a href="../../../en/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../en/projects/">New Developments</a></li>
+            <li><a href="../../../en/news/">The Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Corporate</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/about/">About</a></li>
+            <li><a href="../../../en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../en/privacy/">Privacy Policy</a>
+          <a href="../../../en/terms/">Terms of Use</a>
+          <a href="../../../en/gdpr/">GDPR</a>
+          <a href="../../../en/cookies/">Cookies</a>
+          <a href="../../../en/legal/">Legal Notice</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

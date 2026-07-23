@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quelles sont les étapes d’un achat immobilier en France ? | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../en/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../fr/news/etapes-achat-immobilier-france/" class="lang-switch">FR</a>
+
+          <a class="btn-signin" href="../../../en/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Sign In</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Search properties (e.g. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Popular:</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Mauritius</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Luxury is in each detail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Close</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../en/properties/" class="sliding-menu-link"><span class="num">01</span><span>The Collection</span></a>
+            <a href="../../../en/projects/" class="sliding-menu-link"><span class="num">02</span><span>New Developments</span></a>
+            <a href="../../../en/about/" class="sliding-menu-link"><span class="num">03</span><span>The Firm</span></a>
+            <a href="../../../en/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Mauritius</span></a>
+            <a href="../../../en/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../en/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Valuations</span></a>
+            <a href="../../../en/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../en/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../en/privacy/">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">Quelles sont les étapes d’un achat immobilier en France ?</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Quelles sont les étapes d’un achat immobilier en France ?" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Comprendre les étapes d’un achat immobilier en France permet d’avancer plus sereinement, surtout lorsqu’on achète depuis l’étranger.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le parcours va de l’offre à la signature de l’acte authentique, en passant par l’avant-contrat et les vérifications du notaire. Chaque étape permet de valider la situation du bien, les conditions de la vente et les points pratiques nécessaires pour signer.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">En Provence, cette approche est particulièrement utile. Une maison de village, un mas, une villa ou une propriété avec terrain peuvent soulever des questions différentes : accès, servitudes, travaux, urbanisme, diagnostics, copropriété ou environnement protégé. Notre article sur <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/news/acheter-propriete-provence">l’achat d’une propriété en Provence</a> complète cette lecture sur les spécificités locales.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">En France, le notaire joue un rôle central dans la vente immobilière. Il prépare ou vérifie les actes, contrôle les éléments juridiques essentiels et accomplit les formalités de publication après la vente.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Son rôle est de sécuriser la transaction. L’acheteur, de son côté, doit fournir les documents nécessaires et s’assurer que son projet est clair : financement, situation personnelle, mode d’acquisition et, si besoin, procuration.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Ces points sont encore plus importants lorsque l’acheteur réside à l’étranger, achète en couple ou prépare un achat familial. Si l’achat implique une famille, plusieurs acquéreurs ou une réflexion patrimoniale, notre article sur <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/news/acheter-via-sci-france">l’achat via une SCI en France</a> aide à mieux situer le sujet avant d’échanger avec un notaire.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">À ce stade, il faut regarder la propriété dans son ensemble. L’emplacement, le style et l’apparence comptent, mais la décision doit aussi s’appuyer sur des vérifications concrètes.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Certains points méritent une attention particulière :</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">l’accès à la propriété ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">les limites du terrain ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">les servitudes éventuelles ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">les règles d’urbanisme ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">les diagnostics immobiliers ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la performance énergétique ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">les autorisations de travaux ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">la conformité de l’assainissement ;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">les règles de copropriété, si le bien est concerné.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Ces éléments aident à savoir si le bien correspond vraiment au projet. Une résidence secondaire, une maison familiale, un bien locatif ou un achat patrimonial ne répondent pas aux mêmes logiques.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le financement doit aussi être abordé dès cette étape. Si l’achat dépend d’un prêt, d’un virement international ou de la vente d’un autre bien, le calendrier doit être anticipé dès le départ.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Lorsque l’offre est acceptée, la vente avance vers un avant-contrat. Il peut s’agir d’un compromis de vente ou d’une promesse de vente.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Ce document précise l’identité des parties, décrit le bien, fixe le prix, indique la date prévue pour la signature finale et détaille les conditions de la vente. Ces conditions peuvent concerner le financement, les vérifications de titre, les droits de préemption, les diagnostics, l’urbanisme ou d’autres points propres au bien.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’avant-contrat doit refléter le projet réel de l’acheteur. Si un prêt est nécessaire, la condition de financement doit être adaptée. Si des travaux sont prévus, les points techniques et administratifs doivent être examinés avant la signature. Si l’acheteur ne peut pas se déplacer, la procuration et les modalités de signature doivent être organisées à l’avance.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour un acheteur non professionnel qui achète un logement, la loi française prévoit un délai de rétractation de dix jours après la notification de l’avant-contrat. Pendant ce délai, l’acheteur peut renoncer à l’achat sans justificatif ni pénalité.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Une fois ce délai passé, l’acheteur ne peut plus se retirer librement, sauf si une condition prévue dans l’avant-contrat le permet. C’est pourquoi les points essentiels doivent être compris avant la signature du compromis ou de la promesse.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Après l’avant-contrat, le notaire effectue les contrôles nécessaires avant la signature définitive. Ils peuvent porter sur le titre de propriété, les hypothèques, les servitudes, les diagnostics, les droits de préemption, l’urbanisme et d’autres éléments administratifs liés au bien.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour un acheteur non résident, le dossier peut inclure des pièces complémentaires : documents d’identité, justificatif de domicile, informations bancaires, preuve de fonds, situation matrimoniale ou documents nécessaires à une procuration.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Certains choix personnels peuvent aussi influencer la manière d’acheter, notamment le mode de détention, la transmission, la fiscalité ou une future revente. Ces sujets ne relèvent pas directement de la vente, mais ils touchent à la préparation du dossier.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le notaire encadre la transaction sur le plan juridique. L’acheteur doit, de son côté, s’assurer que les informations communiquées correspondent bien à sa situation et à son projet.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La dernière étape est la signature de l’acte authentique de vente devant notaire.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">À ce moment, le solde du prix et les frais d’acquisition doivent être disponibles sur le compte du notaire. Une fois l’acte signé, la propriété est transférée à l’acheteur. Le vendeur est payé et les clés sont généralement remises.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le notaire se charge ensuite des formalités de publication. L’acheteur ne reçoit pas immédiatement le titre de propriété définitif. Les documents officiels sont envoyés une fois les démarches terminées.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour un acheteur international, les virements, les documents bancaires et les éventuelles procurations doivent donc être prêts avant cette étape finale.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le processus d’achat est le même dans toute la France, mais les questions à poser varient selon le type de bien.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Une maison de village demande une attention particulière sur les murs mitoyens, les droits de passage, l’accès ou les travaux possibles. Une propriété de campagne peut soulever des questions sur les limites du terrain, l’eau, l’assainissement, les dépendances ou les parcelles agricoles.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Une villa proche du littoral ou située dans un environnement protégé peut être concernée par des règles d’urbanisme plus strictes. Un bien destiné à la location saisonnière doit aussi être analysé selon les règles locales et l’usage prévu.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Acheter en Provence demande donc une lecture à la fois juridique et locale. Le processus sécurise la vente, mais la solidité du projet dépend aussi des questions posées au bon moment.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Un achat immobilier bien préparé en France demande surtout d’avancer dans le bon ordre, avec un dossier cohérent et une compréhension claire du bien.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">En Provence, cette approche permet de mieux évaluer la propriété, son usage, ses contraintes et son intérêt pour l’acheteur. Cette préparation simple, mais sérieuse, aide à rendre la transaction plus fluide jusqu’à la signature finale.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/properties?region=provence">Découvrir nos biens en Provence</a> | <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/fr/contact">Contactez-nous</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.notaires.fr/fr/immobilier-fiscalite/achat-et-vente-les-etapes/la-promesse-de-vente-et-le-compromis-de-vente">Notaires de France, La promesse de vente et le compromis de vente</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.notaires.fr/fr/article/avant-contrat-et-acte-authentique-la-signature-des-actes-de-vente-immobiliere">Notaires de France, Avant-contrat et acte authentique, la signature des actes de vente immobilière</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="http://Service-Public.fr">Service-Public.fr</a><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.service-public.fr/particuliers/vosdroits/F2965">, Promesse de vente d’un logement existant</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="http://Service-Public.fr">Service-Public.fr</a><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.service-public.fr/particuliers/vosdroits/F2962">, Acte de vente d’un logement existant</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="http://Service-Public.fr">Service-Public.fr</a><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.service-public.fr/particuliers/vosdroits/F10798">, Diagnostics immobiliers à fournir en cas de vente</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.notaires.fr/fr/immobilier-fiscalite/achat-et-vente-cas-particuliers/l%E2%80%99achat-en-france-par-un-non-resident">Notaires de France, L’achat immobilier en France par un non-résident</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>Cet article est fourni à titre informatif. Les étapes d’un achat immobilier en France, les vérifications notariales, les diagnostics, les règles d’urbanisme, les frais et les conséquences fiscales peuvent varier selon le bien, la commune et la situation personnelle de l’acheteur. Avant toute décision, il est recommandé de vérifier le dossier avec un notaire et les professionnels compétents.</em></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Live Inspired</h4>
+          <p class="newsletter-text">
+            Subscribe to receive our latest property selections and market insights.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Head Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Indian Ocean Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/properties/?region=mauritius">Mauritius</a></li>
+            <li><a href="../../../en/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../en/projects/">New Developments</a></li>
+            <li><a href="../../../en/news/">The Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Corporate</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/about/">About</a></li>
+            <li><a href="../../../en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../en/privacy/">Privacy Policy</a>
+          <a href="../../../en/terms/">Terms of Use</a>
+          <a href="../../../en/gdpr/">GDPR</a>
+          <a href="../../../en/cookies/">Cookies</a>
+          <a href="../../../en/legal/">Legal Notice</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

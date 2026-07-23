@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mauritius property changes from 1 July 2026 | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../fr/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../en/news/mauritius-property-changes-from-1-july-2026/" class="lang-switch">EN</a>
+
+          <a class="btn-signin" href="../../../fr/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Connexion</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher des propriétés (ex. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Populaire :</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Maurice</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Le luxe est dans chaque détail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Fermer</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../fr/properties/" class="sliding-menu-link"><span class="num">01</span><span>La Collection</span></a>
+            <a href="../../../fr/projects/" class="sliding-menu-link"><span class="num">02</span><span>Programmes Neufs</span></a>
+            <a href="../../../fr/about/" class="sliding-menu-link"><span class="num">03</span><span>Le Cabinet</span></a>
+            <a href="../../../fr/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Maurice</span></a>
+            <a href="../../../fr/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../fr/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Estimations</span></a>
+            <a href="../../../fr/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../fr/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Retour au Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">Mauritius property changes from 1 July 2026</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Mauritius property changes from 1 July 2026" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For foreign buyers considering a property purchase in Mauritius, the Mauritius property changes from 1 July 2026 are now part of the transaction budget. The issue is not whether buyers should rush because of a new tax date, but how the cost of buying, holding and later reselling certain residential properties should be understood now that the new tax framework applies.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The change mainly concerns registration duty for non-citizen buyers and land transfer tax on relevant transfers of residential property. It sits within a wider legal framework for foreign ownership in Mauritius, where access to property depends on approved acquisition routes, buyer status and the nature of the property.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For readers who are still clarifying the wider purchase framework, our article on <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/en/news/buying-property-in-mauritius-as-a-foreign-investor">buying property in Mauritius as a foreign investor</a> explains the main authorised routes, approval logic and transaction stages.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>What changes from 1 July 2026</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">From 1 July 2026, registration duty rises to 10% for certain residential property transfers to non-citizens. The measure applies to covered properties under an EDB Property Scheme or under section 3(3)(c)(v) of the Non-Citizens (Property Restriction) Act.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The same reform also affects land transfer tax on relevant transfers. In practical terms, the change means that both sides of a qualifying transaction may need to plan around a higher tax environment than before.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The main point for buyers is simple: a non-citizen acquiring a covered residential property should now expect the 10% registration duty framework to be part of the acquisition budget once the new date applies. The seller’s land transfer tax position may also matter to buyers indirectly, especially where pricing, resale planning or negotiation is being considered.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is not a general statement about every property in Mauritius. The treatment depends on the property, the route through which it can be acquired, the buyer’s status and the timing of the deed. A notary should confirm the exact position for each file.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Which properties are most relevant</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The reform is especially relevant for residential property acquired through approved or recognised routes for non-citizens. These may include properties connected to schemes and frameworks such as PDS, IRS, RES, Smart City Scheme, Invest Hotel Scheme and qualifying apartment acquisitions, subject to the exact legal route and title history.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A buyer should avoid treating all foreign buyer purchases as identical. Two properties may look similar commercially, but the tax and approval treatment may differ if the legal route is different.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Before committing, the transaction file should confirm:</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the legal route under which the property can be acquired;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">whether the purchaser is treated as a non-citizen;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">whether the property falls under an EDB Property Scheme;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">whether the property is covered by section 3(3)(c)(v) of the Non-Citizens (Property Restriction) Act;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">whether the property was first acquired under one of the covered routes;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">whether the deed timing brings the transaction within the post 1 July 2026 framework;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">whether movable items are separately valued where relevant.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">These checks are not only administrative. They affect the total amount required at completion and may influence the buyer’s wider investment planning.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The move from a 5% to a 10% rate can be significant in a premium transaction. On a high value acquisition, the difference may affect cash planning, foreign exchange timing, financing needs and the funds available for furnishing, service charges or future works.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Buyers should therefore review the full acquisition budget before negotiations become advanced. The purchase price is only one part of the commitment. The final budget may also need to include registration duty, notarial costs, bank charges, foreign exchange considerations, due diligence costs and any scheme specific or ownership related expenses.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The key is to avoid discovering the higher cost too late in the transaction. Once a buyer has emotionally committed to a property, cost surprises can create pressure. A clearer budget from the beginning allows the buyer to compare properties more calmly.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For a broader view of how property type, location and long term positioning affect buyer decisions, our article on the <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/en/news/mauritius-property-market-for-foreign-investors">Mauritius property market for foreign investors</a> gives useful context.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A common question concerns transactions already discussed or reserved before 1 July 2026. This is where buyers should be careful. A reservation agreement or promise of sale signed before the date may not, by itself, be enough to preserve the previous tax treatment.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The relevant question is how the deed and its registration are treated under the applicable law and official practice. Professional advice should be obtained where a buyer has signed preliminary documentation before 1 July but expects the deed to be completed after that date.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For this reason, buyers should not rely on informal assumptions. The notary should confirm whether the transaction falls within the new rate and whether any transitional point applies to the specific file.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In practical terms, buyers who are close to completion should request written clarity on:</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the expected deed signature date;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the likely registration timing;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the applicable registration duty calculation;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">any seller side land transfer tax point affecting the transaction;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the treatment of preliminary agreements signed before 1 July;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the documents still required before completion.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The goal is not to accelerate the purchase at any cost. It is to know which tax environment applies before the buyer proceeds.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A tax change can make timing feel important, but it should not weaken due diligence. Foreign property ownership in Mauritius remains structured. The buyer still needs to confirm property eligibility, title, approvals, payment structure and buyer status.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is particularly important where the property forms part of an approved development or where the buyer is also considering residence planning. The tax rule, the acquisition route and any residence related implications should be reviewed together, but they should not be confused.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A sound review should cover:</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the property’s eligibility for non-citizen acquisition;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the developer or seller’s right to sell;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the status of any EDB or authority approval;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the purchase price and payment schedule;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the buyer’s source of funds file;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the currency and banking arrangements;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the deed timetable;</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">the buyer’s intended use of the property.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Where one of these points remains unclear, the better decision may be to pause, clarify and proceed under the correct cost framework rather than accept avoidable uncertainty.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">From 1 July 2026, some buyers may adjust their search criteria. A higher acquisition cost can influence the target price, the preferred property type or the choice between a ready property and a development project.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In premium real estate, this does not necessarily reduce demand. It often makes preparation more important. Buyers may become more selective, compare total cost more carefully and pay closer attention to liquidity, services, management and resale perspective.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The strongest decisions will still be based on the fundamentals: location, legal clarity, lifestyle fit, ownership structure and long term suitability. If the tax environment changes, those fundamentals become more important, not less.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For buyers still comparing areas, our article on <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/en/news/where-to-buy-property-in-mauritius">where to buy property in Mauritius</a> can help frame the location side of the decision.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For advisors, developers and sellers, the change should be explained with precision. Buyers do not only need to hear that taxes are increasing. They need to understand whether the rule applies to the property they are considering, what date is relevant and how the revised cost affects the purchase plan.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This is particularly important for international buyers who may be comparing Mauritius with other destinations. A clear cost explanation helps preserve confidence. A vague or overly optimistic explanation can create uncertainty later in the process.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The strongest advisory approach is to separate three points: the legal eligibility of the property, the tax cost of the transaction and the buyer’s long term reason for buying. When these points are handled separately, the decision becomes easier to assess.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The most useful response to the change is preparation. Before signing or making a firm commitment, foreign buyers should ask their advisor and notary to confirm how the rule applies to the specific property.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The buyer should also review whether the full budget remains comfortable once the 10% registration duty is included. If the higher cost changes the purchase strategy, it is better to know early.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A practical review should answer four questions:</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Is the property within the scope of the new rule?</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Is the buyer correctly classified for the transaction?</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">What total acquisition cost should be expected after 1 July 2026?</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Does the property still fit the buyer’s long term plan at that cost level?</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">This creates a clearer framework for decision making. It also helps avoid reducing a complex property purchase to a single tax date.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">From 1 July 2026, foreign buyers should treat the new tax position as part of the normal acquisition framework for covered residential properties. The right approach is not to rush, but to verify the acquisition route, confirm the budget and proceed with a clear legal file.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/en/properties">Discover our properties</a> | <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.stoneinvestment.fr/en/contact">Contact us</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>Sources</strong></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.mra.mu/download/FinanceAct2025.pdf">Mauritius Revenue Authority - Finance Act 2025</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://lawsofmauritius.govmu.org/portal/viewlegislationdocument/web/?docnumber=&amp;doctitle=UmVnaXN0cmF0aW9uIER1dHkgQWN0&amp;doctype=act">Laws of Mauritius - Registration Duty Act</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://edbmauritius.org/real-estate-hospitality">Economic Development Board Mauritius - Real Estate and Hospitality</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://assets.kpmg.com/content/dam/kpmg/za/pdf/2025/tax-alert%2095-changes-to-residency-and-property-ownership-rules-post-the-finance-act-2025.pdf">KPMG Mauritius - Changes to residency and property ownership rules post Finance Act 2025</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>This article is provided for general information only. Property acquisition rules, tax treatment, registration timing, residence conditions and official interpretations may change or vary according to the transaction. Foreign buyers should obtain advice from a Mauritian notary, tax advisor, bank and relevant authorities before making a purchase decision.</em></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Vivez Inspiré</h4>
+          <p class="newsletter-text">
+            Inscrivez-vous pour recevoir notre sélection de biens et nos analyses de marché.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+            <input type="email" placeholder="Votre adresse e-mail" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Siège Social</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Bureau Océan Indien</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/properties/?region=mauritius">Maurice</a></li>
+            <li><a href="../../../fr/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../fr/projects/">Programmes Neufs</a></li>
+            <li><a href="../../../fr/news/">Le Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Entreprise</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/about/">À Propos</a></li>
+            <li><a href="../../../fr/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          <a href="../../../fr/terms/">Conditions d'Utilisation</a>
+          <a href="../../../fr/gdpr/">RGPD</a>
+          <a href="../../../fr/cookies/">Cookies</a>
+          <a href="../../../fr/legal/">Mentions Légales</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

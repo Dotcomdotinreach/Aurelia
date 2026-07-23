@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mas, Bastide or Villa in Provence | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../en/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../fr/news/mas-bastide-villa-provence/" class="lang-switch">FR</a>
+
+          <a class="btn-signin" href="../../../en/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Sign In</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Search properties (e.g. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Popular:</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Mauritius</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Luxury is in each detail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Close</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../en/properties/" class="sliding-menu-link"><span class="num">01</span><span>The Collection</span></a>
+            <a href="../../../en/projects/" class="sliding-menu-link"><span class="num">02</span><span>New Developments</span></a>
+            <a href="../../../en/about/" class="sliding-menu-link"><span class="num">03</span><span>The Firm</span></a>
+            <a href="../../../en/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Mauritius</span></a>
+            <a href="../../../en/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../en/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Valuations</span></a>
+            <a href="../../../en/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../en/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../en/privacy/">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">Mas, Bastide or Villa in Provence</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Mas, Bastide or Villa in Provence" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The beauty of a home in Provence lies not only in its architecture, but in the way it belongs to its setting. A mas, a bastide and a villa each give that relationship a different form, shaped by distinct histories and ways of living in the South of France.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In Provence, these homes are not interchangeable. All three may share stone, shutters, terraces and Mediterranean gardens, but they do not carry the same architectural logic or express Provence in the same way. In the premium market, those distinctions remain important. Luxury in Provence is rarely a question of appearance alone. It comes from coherence between house and setting, architecture and atmosphere, heritage and ease. A mas, a bastide and a villa may all be deeply desirable, but they do not derive their appeal or long-term value from the same qualities.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">These house types matter because they were shaped by different uses long before they were admired for their beauty. The mas began as a rural dwelling tied to fields, orchards, olive groves and agricultural life. The bastide came out of a different tradition, still rooted in land and estate life, but shaped for a more composed rhythm of retreat, reception and seasonal living. The villa, by contrast, is not a traditional typology in the same sense. It is a broader category that often reworks Provençal materials and atmosphere through the lens of contemporary comfort, openness and lifestyle.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Stone, render, Roman tiles, shutters and planted grounds may appear across many homes in Provence, but they do not mean the same thing each time. In one case, they belong to a house shaped by agricultural life, permanence and protection from the elements. In another, they frame a more ordered relationship between house, grounds and estate. Elsewhere, they are reinterpreted through larger openings, easier indoor-outdoor living and a more contemporary way of inhabiting the South. What these homes share is a recognisably Provençal character. What distinguishes them is the use, rhythm and architectural intention from which they first took shape.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">A mas is rooted in one of Provence’s oldest rural traditions. Over time, it became the centre of an agricultural world that often brought together the family home, working buildings and cultivated land in a single, self-sufficient whole. Long before it was admired for its beauty, the mas was shaped by use, by climate and by the practical intelligence of rural life.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Traditionally tied to fields, orchards, olive groves and farming life, the mas was built to endure rather than to impress. Local stone gave it strength. More modest openings helped regulate heat in summer, retain warmth in winter and protect the house from the mistral. Its relationship to the land was direct, functional and deeply rooted. A mas was not conceived as a decorative object, but as a place of work, shelter and continuity.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That origin still matters today. Even when beautifully restored, the finest mas retain the feeling of a home that belongs to its setting, shaped first by necessity, yet capable of becoming profoundly atmospheric without losing its truth. The mas has a density that is hard to imitate. It tends to feel tactile, sheltered and close to the seasons. Old stone, irregular volumes, modest openings, gravel courts, terraces beneath plane trees and the scent of herbs near a kitchen door all give it a sensory and unforced presence. What feels luxurious here is rarely theatrical. It is the quiet authority of age, material and place. A beautiful mas does not merely show Provence. It seems to have absorbed it.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Daily life in a mas often feels more textured and grounded. Thick walls help keep interiors cooler in summer. The spaces tend to unfold gradually, giving the house a more layered rhythm. Outdoor life often gathers around a terrace near the kitchen, a courtyard, a pergola or a gravelled approach rather than around uninterrupted glazing. Even where the house is generous, it often retains a sheltered, inward character. For many buyers, that is exactly the appeal. A mas does not reveal itself all at once. It comes into its own more slowly.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For a mas, lasting value often lies in authenticity, material depth, patina, land and the sense that the house remains true to its rural identity even when brought to a high level of comfort. Its character is often most compelling when atmosphere and material richness are preserved with care, without losing the simplicity that gives the house its truth. It tends to speak most powerfully to buyers who are drawn to a more rooted and tactile form of beauty, where luxury lies in authenticity, material depth and a close relationship to the landscape.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The bastide belongs to a different story, but not to a different landscape. Unlike the mas, it was not conceived first as a working farmhouse, even though it remained closely tied to estate life and often stood at the heart of cultivated land, vineyards, olive groves or structured grounds. From the seventeenth century onward, and even more so in the eighteenth, bastides became elegant country residences shaped for retreat, reception and summer life. They did not emerge from agricultural necessity in the same immediate way as a mas, but neither were they detached from the land. Instead, they gave rural Provence a more composed, more ordered and more consciously cultivated expression.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">That balance between rootedness and refinement is what gives the bastide its distinctive place in the Provençal imagination. It speaks not only of the countryside, but of a more graceful and structured way of living within it. Symmetry, proportion, gardens and the measured relationship between the house and its grounds all help define its identity. Its elegance remains deeply tied to place, shaped as much by landscape and garden life as by architectural order. The bastide carries a calm, composed presence, and its grace comes from the way architectural balance meets the living presence of gardens, light and climate.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Daily life in a bastide often feels balanced, composed and naturally hospitable. The arrangement of space usually feels deliberate, with a graceful progression from the entrance to the main living spaces and a composed relationship between the façade, the garden and the allée. That gives the house an ease that feels both elegant and welcoming. A bastide is often especially well suited to family life, gatherings and entertaining, all held within a strong sense of proportion.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For a bastide, lasting value often lies in proportion, façade composition, garden structure, volume, refinement and the quiet prestige attached to estate life. Its grace is most fully expressed when those proportions, that hierarchy and the relationship between the house and its grounds are preserved with care. What makes the best bastides so compelling is their sense of composure. They appeal to buyers who value proportion, grace and a more cultivated art of living, where architecture, gardens and daily life unfold with greater clarity and balance.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The villa is a broader and less fixed category than either the mas or the bastide. In Provence, it is usually understood not as a traditional typology, but as a residential form shaped around contemporary living. Many villas draw on familiar Provençal features such as stone façades, pale render, Roman tiles, shutters and shaded terraces, but they reinterpret those references more freely.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Villas in Provence do not depend on the same inherited rural logic as a mas, or on the same architectural order as a bastide. Instead, they reinterpret regional atmosphere through a more contemporary architectural vocabulary. Larger openings, generous volumes and a close relationship between house and garden often place light, privacy and outdoor living at the centre of the design. Villas may be clearly contemporary, softly neo-Provençal, or quietly modernised in spirit, but what matters is their sense of alignment with place. When materials and proportions sit naturally within their setting, the villa becomes a contemporary expression of Provence in its own right.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The villa supports a way of living shaped by openness, light and ease between interior and exterior spaces. Indoor and outdoor life connect naturally, while terraces, gardens and pools become part of the daily rhythm of the house. Comfort matters, but so do privacy, shade and a convincing relationship with the landscape. In Provence, the villas that feel most at home are often those that allow contemporary living to unfold with ease while remaining fully grounded in their setting.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For a villa, lasting value often lies in the quality of the architecture, the strength of the site, privacy, views, light and the way contemporary living is translated into a region with such a strong identity. A villa can gain in quality and value when elegance is brought out through simplicity, well-judged proportions, and a thoughtful use of materials and finishes. In Provence, many of the most convincing villas are the ones where contemporary comfort feels fully aligned with light, refinement and the landscape around them. They belong to a more open and contemporary Provence, one shaped by fluidity, privacy, comfort and the ease with which interior and exterior life come together.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In Provence, the choice is rarely only between a mas, a bastide and a villa. It also involves understanding the condition of the property, the quality of any past restoration and the nature of the work that may still lie ahead. Some homes have already been carefully restored, others have been partially updated, while some still offer clear renovation potential. Renovation therefore often shapes the decision as much as the typology itself, especially when a buyer is weighing not only style and setting, but also the level of intervention a property may require.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">The most successful renovations in Provence are usually the ones that recognise what a house already is and bring that identity forward with intelligence. A mas gains depth when its material richness, rural identity and sense of shelter are preserved. A bastide becomes more convincing when proportion, hierarchy and the relationship between the house and its grounds are carefully respected. A villa gains in quality when comfort, light, privacy and the connection between interior and exterior spaces are handled with precision and ease. In each case, what matters is not only the standard of the work, but the way it reinforces the character of the house and its relationship to place.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">For some properties, renovation is not only an aesthetic or technical matter. It is also shaped by the wider setting in which the house sits. In parts of Provence, heritage sensitivity, protected surroundings and planning constraints can influence what may be altered, how works are approached and how far a project can go without weakening the integrity of the property. This is particularly relevant for older homes with strong architectural identity, where preservation and adaptation need to remain carefully balanced. In certain cases, these same constraints can also shape how a property is planned and held over time.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>For buyers drawn to authenticity and land.</strong> A mas speaks to those who value a more rooted and tactile form of beauty, where luxury lies in authenticity, material depth and a close relationship to the landscape.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>For buyers drawn to proportion and estate elegance.</strong> A bastide appeals to those who value grace, structure and a more cultivated art of living, where architecture, gardens and daily life unfold with composure.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><strong>For buyers drawn to openness and contemporary ease.</strong> A villa suits those who value light, privacy, comfort and the ease with which interior and exterior life come together.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">In the end, the difference between a mas, a bastide and a villa is not simply a matter of age, style or category. Each reflects a different balance between architecture, setting and daily life. What matters is which one feels most true to the way a buyer wants to live in Provence and, often, which one also aligns with the level of restoration and long-term stewardship they are prepared to embrace. The most desirable homes are rarely the ones that try hardest to impress. They are usually the ones where architecture, setting and daily life speak the same language.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">To see how different Proven��al property styles translate into real homes, browse a selection of mas, bastides, character houses and contemporary villas from Aurelia Luxury Estates’s Provence portfolio.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmoqskrdb00lv02r3l86ppxby">Cheval-Blanc, renovated stone mas in the Luberon</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmoqqbuvl00ky02r3cn48atww">Cucuron, historic property in the Luberon</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmordbv3z002m02s9onef3tpi">Vaugines, character home near Lourmarin</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmn5icspa01yqp602npwa7ftv">Vaugines, charming cottage house in the heart of the Luberon</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmn4zj1sq004hp602setqc3m1">Sorgues, 17th-century Provençal stone house near Mont Ventoux</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmor7cbhi00qm02r310moue16">Le Puy-Sainte-Réparade, contemporary villa near Aix-en-Provence</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_new" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/en/properties/cmor7sls2000902s98omf3sty">Rochefort-du-Gard, contemporary villa near Avignon</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>This article is provided for general informational purposes only. The characteristics described for mas, bastides and villas in Provence may vary depending on the property, its location, age, condition, renovation history and planning context. Any purchase, renovation or investment decision should be reviewed with qualified real estate, legal, tax and technical professionals before proceeding.</em></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Live Inspired</h4>
+          <p class="newsletter-text">
+            Subscribe to receive our latest property selections and market insights.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Head Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Indian Ocean Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/properties/?region=mauritius">Mauritius</a></li>
+            <li><a href="../../../en/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../en/projects/">New Developments</a></li>
+            <li><a href="../../../en/news/">The Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Corporate</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/about/">About</a></li>
+            <li><a href="../../../en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../en/privacy/">Privacy Policy</a>
+          <a href="../../../en/terms/">Terms of Use</a>
+          <a href="../../../en/gdpr/">GDPR</a>
+          <a href="../../../en/cookies/">Cookies</a>
+          <a href="../../../en/legal/">Legal Notice</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

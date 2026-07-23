@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekô Savannah | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../fr/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../en/projects/cmp01n2zu006l02ql43ozxf7c/" class="lang-switch">EN</a>
+
+          <a class="btn-signin" href="../../../fr/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Connexion</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher des propriétés (ex. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Populaire :</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Maurice</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Le luxe est dans chaque détail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Fermer</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../fr/properties/" class="sliding-menu-link"><span class="num">01</span><span>La Collection</span></a>
+            <a href="../../../fr/projects/" class="sliding-menu-link"><span class="num">02</span><span>Programmes Neufs</span></a>
+            <a href="../../../fr/about/" class="sliding-menu-link"><span class="num">03</span><span>Le Cabinet</span></a>
+            <a href="../../../fr/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Maurice</span></a>
+            <a href="../../../fr/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../fr/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Estimations</span></a>
+            <a href="../../../fr/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../fr/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Retour aux programmes
+      </a>
+      
+      <div class="prop-detail-title-row">
+        <div>
+          <span class="card-location">Mauritius</span>
+          <h1 style="margin-top: 0.5rem; font-size: clamp(2rem, 4vw, 3rem);">Ekô Savannah</h1>
+        </div>
+        <div class="prop-detail-price">Sur Plan</div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="container" style="margin-bottom: 4rem;">
+      <div class="prop-detail-gallery-main"><img id="main-gallery-img" src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Ekô Savannah"></div>
+      <div class="prop-detail-gallery-thumbs">
+          <div class="thumb-item active" data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Ekô Savannah Thumbnail 1">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1774367707/AC-0016_agj635.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1774367707/AC-0016_agj635.jpg" alt="Ekô Savannah Thumbnail 2">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778470284/bertrand_Meunier_chauw2.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778470284/bertrand_Meunier_chauw2.jpg" alt="Ekô Savannah Thumbnail 3">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434069/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Club_House_by_night_02.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434069/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Club_House_by_night_02.jpeg.jpg" alt="Ekô Savannah Thumbnail 4">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434090/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Environnement_du_projet_1.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434090/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Environnement_du_projet_1.jpeg.jpg" alt="Ekô Savannah Thumbnail 5">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434085/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Club_House_entree.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434085/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Club_House_entree.jpeg.jpg" alt="Ekô Savannah Thumbnail 6">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434083/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Environnement_du_projet_4.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434083/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Environnement_du_projet_4.jpeg.jpg" alt="Ekô Savannah Thumbnail 7">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434074/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Environnement_du_projet_2.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434074/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Environnement_du_projet_2.jpeg.jpg" alt="Ekô Savannah Thumbnail 8">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434071/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Club_House_HR.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434071/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Club_House_HR.jpeg.jpg" alt="Ekô Savannah Thumbnail 9">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434071/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Club_House_de_nuit.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434071/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Club_House_de_nuit.jpeg.jpg" alt="Ekô Savannah Thumbnail 10">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434070/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Gate.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434070/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Gate.jpeg.jpg" alt="Ekô Savannah Thumbnail 11">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434069/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Cartographie_Eko_Savannah_Nov_2022.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434069/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Cartographie_Eko_Savannah_Nov_2022.jpeg.jpg" alt="Ekô Savannah Thumbnail 12">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434067/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Allees.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434067/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Allees.jpeg.jpg" alt="Ekô Savannah Thumbnail 13">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434060/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Eko_Savannah_Master_Plan_Phase_1_et_2_27_10_2025_01.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434060/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Eko_Savannah_Master_Plan_Phase_1_et_2_27_10_2025_01.jpeg.jpg" alt="Ekô Savannah Thumbnail 14">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1778434052/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Environnement_du_projet_3.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778434052/routeroyal/organisations/flig032vqbk70a502bbb8on9/developments/cmp01n2zu006l02ql43ozxf7c/Environnement_du_projet_3.jpeg.jpg" alt="Ekô Savannah Thumbnail 15">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1781153053/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmq90hclk01hv02leikjlpe3f/Vacoa_terrasse.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781153053/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmq90hclk01hv02leikjlpe3f/Vacoa_terrasse.jpeg.jpg" alt="Ekô Savannah Thumbnail 16">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1781152769/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmq90aep901h302lebb92j625/Villa_Flamboyant_01.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781152769/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmq90aep901h302lebb92j625/Villa_Flamboyant_01.jpeg.jpg" alt="Ekô Savannah Thumbnail 17">
+          </div>
+        
+          <div class="thumb-item " data-full-src="https://res.cloudinary.com/elementary-media/image/upload/v1781152269/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmq9002co01bn02leffghuqtv/Clusia.jpeg.jpg">
+            <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781152269/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmq9002co01bn02leffghuqtv/Clusia.jpeg.jpg" alt="Ekô Savannah Thumbnail 18">
+          </div>
+        </div>
+    </section>
+
+    <!-- Content & Form Section -->
+    <section class="container grid-2" style="align-items: start; margin-bottom: 6rem; gap: 6rem;">
+      <div class="prop-detail-desc">
+        <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Description</h2>
+        <div style="font-family: var(--font-sans); color: #333;">
+          <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">À Tamarin, sur la côte ouest préservée de l’Ile Maurice, la plaine de Yémen déploie ses nuances chaleureuses, entre or, ocre et caramel, au pied de la majestueuse montagne de la Tourelle. C’est dans ce décor naturel d’exception qu’est né Ekô Savannah, un resort privé confidentiel où luxe, nature et durabilité s’unissent avec élégance.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Composé de 46 villas de prestige nichées au cœur d’un domaine de 8 hectares, Ekô Savannah offre à ses résidents une expérience de vie rare, alliant intimité absolue et prestations hôtelières haut de gamme. Chaque propriété dispose d’une piscine privative, d’un vaste jardin paysager et d’espaces de vie ouverts, pensés pour s’intégrer harmonieusement à l’environnement naturel.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Véritable lieu de vie, le resort s’articule autour d’un clubhouse raffiné proposant une offre complète de services : restaurant bistronomique, lounge bar, piscine de nage de 120 m², espace fitness, spa et conciergerie disponible 7j/7. Un business center entièrement équipé, dédié aux voyageurs d’affaires et aux digital nomads, complète cet ensemble, offrant un cadre de travail élégant et connecté.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Ekô Savannah bénéficie d’un modèle unique associant promotion et exploitation hôtelière, garantissant une gestion locative optimisée et une valorisation durable du patrimoine.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Profondément engagé dans une démarche responsable, le projet intègre une vision éco-consciente à travers ses quatre piliers Ekô-friendly : éco-conception, gestion optimisée des ressources, jardins durables et conciergerie éthique.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">À quelques minutes de la plage de Tamarin, du Tamarina Golf Club et des meilleures infrastructures de l’ouest, Ekô Savannah incarne un art de vivre exclusif, entre nature sauvage, confort contemporain et investissement pérenne.</p>
+        </div>
+      </div>
+
+      <!-- Contact Panel -->
+      <div class="prop-detail-sidebar" style="background-color: #fcfbf9; padding: 3rem; border: 1px solid rgba(28, 25, 23, 0.06); position: sticky; top: 120px;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; color: #1c1917;">Intéressé par ce programme ?</h3>
+        <p style="font-family: var(--font-sans); font-size: 0.85rem; color: #666; margin-bottom: 2rem; line-height: 1.5;">Envoyez une demande pour recevoir la brochure, les plans et la grille de prix.</p>
+        
+        <form class="contact-form-premium" id="project-inquiry-form">
+          <input type="hidden" name="project_id" value="cmp01n2zu006l02ql43ozxf7c">
+          <input type="hidden" name="project_name" value="Ekô Savannah">
+          
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <label style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #1c1917; font-weight: 500;">Nom Complet</label>
+              <input type="text" required style="width: 100%; padding: 0.6rem 0; border: none; border-bottom: 1px solid rgba(28, 25, 23, 0.2); background: transparent; font-family: inherit; font-size: 0.9rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#1c1917'" onblur="this.style.borderColor='rgba(28, 25, 23, 0.2)'">
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <label style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #1c1917; font-weight: 500;">Adresse Email</label>
+              <input type="email" required style="width: 100%; padding: 0.6rem 0; border: none; border-bottom: 1px solid rgba(28, 25, 23, 0.2); background: transparent; font-family: inherit; font-size: 0.9rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#1c1917'" onblur="this.style.borderColor='rgba(28, 25, 23, 0.2)'">
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <label style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #1c1917; font-weight: 500;">Numéro de Téléphone</label>
+              <input type="tel" required style="width: 100%; padding: 0.6rem 0; border: none; border-bottom: 1px solid rgba(28, 25, 23, 0.2); background: transparent; font-family: inherit; font-size: 0.9rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#1c1917'" onblur="this.style.borderColor='rgba(28, 25, 23, 0.2)'">
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <label style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #1c1917; font-weight: 500;">Votre Message</label>
+              <textarea rows="3" required style="width: 100%; padding: 0.6rem 0; border: none; border-bottom: 1px solid rgba(28, 25, 23, 0.2); background: transparent; font-family: inherit; font-size: 0.9rem; resize: none; transition: border-color 0.3s;" onfocus="this.style.borderColor='#1c1917'" onblur="this.style.borderColor='rgba(28, 25, 23, 0.2)'">Bonjour, je souhaiterais obtenir des informations concernant le programme Ekô Savannah.</textarea>
+            </div>
+            
+            <button type="submit" class="btn-premium" style="width: 100%; padding: 1rem; margin-top: 1rem; background-color: #1c1917; color: #fff; border: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; cursor: pointer; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+              Envoyer la Demande
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Vivez Inspiré</h4>
+          <p class="newsletter-text">
+            Inscrivez-vous pour recevoir notre sélection de biens et nos analyses de marché.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+            <input type="email" placeholder="Votre adresse e-mail" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Siège Social</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Bureau Océan Indien</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Votre Ville, Pays</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/properties/?region=mauritius">Maurice</a></li>
+            <li><a href="../../../fr/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../fr/projects/">Programmes Neufs</a></li>
+            <li><a href="../../../fr/news/">Le Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Entreprise</h4>
+          <ul class="footer-list">
+            <li><a href="../../../fr/about/">À Propos</a></li>
+            <li><a href="../../../fr/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../fr/privacy/">Politique de Confidentialité</a>
+          <a href="../../../fr/terms/">Conditions d'Utilisation</a>
+          <a href="../../../fr/gdpr/">RGPD</a>
+          <a href="../../../fr/cookies/">Cookies</a>
+          <a href="../../../fr/legal/">Mentions Légales</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

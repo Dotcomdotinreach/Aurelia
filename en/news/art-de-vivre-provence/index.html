@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L’art de vivre en Provence | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../en/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../fr/news/art-de-vivre-provence/" class="lang-switch">FR</a>
+
+          <a class="btn-signin" href="../../../en/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Sign In</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Search properties (e.g. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Popular:</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Mauritius</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Luxury is in each detail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Close</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../en/properties/" class="sliding-menu-link"><span class="num">01</span><span>The Collection</span></a>
+            <a href="../../../en/projects/" class="sliding-menu-link"><span class="num">02</span><span>New Developments</span></a>
+            <a href="../../../en/about/" class="sliding-menu-link"><span class="num">03</span><span>The Firm</span></a>
+            <a href="../../../en/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Mauritius</span></a>
+            <a href="../../../en/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../en/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Valuations</span></a>
+            <a href="../../../en/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../en/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../en/privacy/">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">L’art de vivre en Provence</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="L’art de vivre en Provence" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’art de vivre en Provence ne se résume pas à un décor. Il se reconnaît dans un rythme, une lumière, des villages, des marchés, des maisons ouvertes sur les saisons et une manière simple de profiter du lieu.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La Provence s’habite de plusieurs façons. Certains recherchent la proximité d’une ville élégante, avec ses restaurants, ses marchés et sa vie culturelle. D’autres préfèrent un village plus calme, une propriété entourée de vignes, un mas dans la campagne ou une adresse ouverte sur les collines. Chaque lieu propose un équilibre différent.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">C’est cette diversité qui donne toute sa force à l’art de vivre en Provence. Le charme de la région tient à l’accord entre beauté, confort, patrimoine, vie locale et plaisir de recevoir. Pour un acheteur, l’enjeu est de comprendre quelle Provence correspond vraiment à sa manière de vivre.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">En Provence, les lieux finissent souvent par devenir des repères. Une ruelle que l’on emprunte régulièrement, une place où l’on revient, un marché que l’on connaît, une terrasse où l’on prend ses habitudes. Peu à peu, le paysage entre dans la vie de tous les jours.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La pierre ancienne, les toits en tuiles, les volets clairs, les cyprès, les oliveraies, les vignes et les chemins de campagne donnent à la Provence une présence immédiatement reconnaissable. Cette beauté garde tout son sens parce qu’elle reste liée à la vie sur place. Une terrasse prolonge la maison. Une place devient un point de passage. Un chemin devient familier.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour choisir une maison en Provence, il faut aussi regarder ce que le lieu rend possible au quotidien. Déjeuner dehors, recevoir facilement, rejoindre un village, profiter d’un jardin, s’abriter de la chaleur ou retrouver une vie locale hors saison font partie de l’expérience réelle du bien.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">En Provence, les villages donnent souvent son rythme à la vie quotidienne. Leur attrait ne tient pas seulement à leur beauté, mais aussi à la proximité qu’ils créent : une boulangerie, un café, un marché hebdomadaire, une fontaine, une place et quelques rues où l’on se croise encore.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Certains villages sont animés, avec des terrasses, des galeries, des commerces et des marchés très fréquentés. D’autres sont plus calmes, plus retirés, avec une vie plus discrète en dehors de la haute saison. Certains s’entourent de vignes, d’autres de collines, d’oliveraies ou d’horizons plus ouverts.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette variété compte pour ceux qui envisagent de s’installer ou d’acheter en Provence. Un village vivant toute l’année, une ville élégante, une propriété plus retirée ou une maison au calme n’offrent pas la même expérience. L’atmosphère du lieu compte alors autant que le charme du bien lui-même.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La lumière fait partie de l’identité provençale. Elle change la couleur des façades, marque les reliefs, adoucit les fins de journée et transforme l’ambiance d’un village selon l’heure.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette identité se retrouve aussi dans des sensations plus discrètes. Les odeurs d’herbes sèches, la pierre chaude, les cigales en été, l’air du matin ou l’ombre d’une terrasse composent une atmosphère immédiatement reconnaissable.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Les saisons participent elles aussi à cette identité. Elles influencent les marchés, les repas, les paysages, les terrasses et le confort d’une maison. Le printemps ouvre la vie vers l’extérieur. L’été installe les journées dehors. L’automne donne plus de profondeur aux paysages et aux tables. L’hiver révèle une Provence plus calme, plus locale, où les intérieurs, les commerces de proximité et la vie de village prennent plus d’importance.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour ceux qui souhaitent vivre en Provence ou y revenir régulièrement, cette relation aux saisons compte. Une maison agréable doit permettre de profiter de la lumière et de l’extérieur, tout en restant confortable tout au long de l’année.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">En Provence, la cuisine commence souvent au marché. Légumes de saison, fruits mûrs, huile d’olive, herbes, poisson, fromages ou truffes composent une table simple et généreuse. La force de cette cuisine tient à la qualité des produits et à la manière de les laisser parler.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Une tomate mûre, un fromage de chèvre, un peu de tapenade, du poisson grillé, des figues ou des abricots en fin de repas suffisent parfois à donner le ton. La table provençale privilégie la fraîcheur, la mesure et le bon moment, plus que l’abondance.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Les marchés sont plus que des lieux où faire ses courses. On y retrouve des habitudes, on échange quelques mots, on suit les saisons et l’on garde un lien avec la vie du village. Les étals changent au fil de l’année et ce passage au marché fait souvent partie du plaisir de vivre en Provence.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">En Provence, les vignes font partie du paysage autant que de la table. Elles bordent les routes, entourent certains villages et donnent au territoire son caractère.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le rosé reste l’image la plus connue de la région, mais la culture du vin va plus loin. Elle relie la terre, le climat, les repas et l’art de recevoir. Un verre accompagne un déjeuner, un apéritif, une rencontre, une conversation. Il s’inscrit dans une manière simple de partager.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Les vignobles donnent aussi du relief aux lieux. Ils façonnent les vues, soutiennent la vie locale et changent avec l’année. Vivre près des vignes, dans un village viticole ou dans une maison ouverte sur les coteaux, crée une relation différente au paysage et aux saisons.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La Provence est aussi une région de terrasses, de places et de moments partagés. Le café du matin, l’apéritif, le déjeuner au village, la promenade du soir ou l’échange à la boulangerie donnent au quotidien une chaleur simple et naturelle.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette convivialité naît souvent de gestes très simples. On s’arrête quelques minutes sur une place, on retrouve une terrasse après le marché, on échange avec un commerçant, on prolonge un repas dehors. Dans certains villages et certaines villes, ces échanges font partie du plaisir de la vie sur place.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour beaucoup d’acheteurs, cet aspect compte autant que la beauté d’une propriété. Une adresse proche d’un centre animé, d’une place agréable ou de commerces accessibles offrira une expérience différente d’une propriété plus retirée. L’essentiel est de choisir un endroit qui offre le bon équilibre entre calme, lien social et facilité au quotidien.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’art de vivre provençal se lit aussi dans les matières et dans la manière dont les maisons s’ouvrent sur leur environnement. La pierre, la chaux, le bois, la terre cuite, les tissus naturels, la céramique, les paniers, les savons et les couleurs sobres créent une esthétique reconnaissable, attachée aux matières et aux choses faites pour durer.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’artisanat garde ici une présence vivante. On le retrouve dans les ateliers, les boutiques, les objets du quotidien et la décoration intérieure. Il apporte aux intérieurs une chaleur particulière, sans chercher à impressionner.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Dans une maison provençale, le confort vient souvent du lien entre intérieur et extérieur. Une cour protégée, un jardin, une cuisine tournée vers dehors et des pièces pensées pour l’ombre, la lumière et la fraîcheur rendent le quotidien plus agréable.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">C’est pourquoi une belle maison en Provence s’évalue aussi à travers ses volumes, son orientation, ses matériaux, ses extérieurs et son niveau d’entretien. Le charme se perçoit au premier regard. Le confort se vérifie à l’usage.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La Provence associe villages, campagne et villes de caractère. Ses cités historiques, ses festivals, ses musées, ses marchés, ses restaurants et son architecture enrichissent la vie régionale.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Aix-en-Provence, Avignon, Arles, Saint-Rémy-de-Provence ou L’Isle-sur-la-Sorgue offrent chacune une atmosphère différente. Certaines sont plus animées et tournées vers la culture. D’autres gardent une échelle plus intime, avec des rues anciennes, des commerces, des antiquaires, des restaurants et une vie locale bien présente.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cet équilibre fait partie de l’attrait de la région. On peut rechercher le calme tout en gardant un accès aux expositions, aux restaurants et aux grands rendez-vous culturels. Pour une résidence principale comme pour une maison de séjour, cette proximité peut rendre la vie plus simple et plus riche au fil de l’année.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La Provence doit aussi beaucoup à son patrimoine. La pierre ancienne, les traces romaines, les places, les hôtels particuliers et les ruelles historiques donnent aux villes un caractère qui inspire depuis longtemps les artistes, les écrivains et les voyageurs. Cette richesse culturelle donne aux villes provençales une profondeur particulière, avec des lieux, des sorties et des rendez-vous accessibles tout au long de l’année.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La Provence ne se vit pas de la même façon partout. Certains recherchent le calme d’un village perché, avec la campagne proche et des journées plus douces. D’autres préfèrent une ville élégante, avec ses marchés, ses restaurants, ses galeries et ses services ouverts toute l’année. D’autres encore sont attirés par les paysages de vignes, les grands horizons ou une propriété plus isolée.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Ces différences comptent lorsqu’on envisage d’y acheter une maison. Une résidence principale demande souvent de tenir compte des services, des distances et de la vie hors saison. Pour une maison de vacances, les extérieurs, la vue, la capacité à recevoir ou la facilité d’entretien peuvent prendre plus de place. Une maison où l’on revient régulièrement doit rester facile à rejoindre, simple à gérer et agréable à retrouver plusieurs fois par an.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le bon choix dépend donc autant de l’ambiance du lieu que du bien lui-même. La proximité d’un village, l’accès aux commerces, le calme, l’entretien et la facilité d’usage changent concrètement ce que l’on vit sur place.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’art de vivre en Provence naît de cette combinaison simple et rare. Un village, une maison, un marché, une terrasse, une lumière, une table et des saisons que l’on ressent davantage.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La région séduit d’abord par sa beauté. Ce qu’elle permet de vivre jour après jour donne ensuite envie d’y revenir, d’y rester ou d’y construire un projet plus durable. Elle peut offrir le calme, la convivialité, la culture, les paysages ouverts, la vie de village ou le confort d’une ville élégante. Tout dépend du lieu choisi et de la façon dont on souhaite l’habiter.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour ceux qui envisagent de s’y installer, d’y revenir souvent ou d’y acheter une maison, la question devient très concrète. Quelle Provence restera agréable dans le temps ? Quelle adresse offrira le bon équilibre entre charme, confort et simplicité ? Et surtout, quelle manière de vivre souhaitez-vous y trouver ?</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour prolonger cette immersion dans l’art de vivre en Provence, découvrez une sélection de maisons de caractère, propriétés en pierre et villas contemporaines issues de la collection Provence de Aurelia Luxury Estates.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/fr/properties/cmordbv3z002m02s9onef3tpi">Vaugines, maison de caractère près de Lourmarin</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/fr/properties/cmoqskrdb00lv02r3l86ppxby">Cheval-Blanc, mas en pierre rénové dans le Luberon</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/fr/properties/cmoqqbuvl00ky02r3cn48atww">Cucuron, propriété historique dans le Luberon</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/fr/properties/cmn5j7rou021vp602g69t7z0s">Sorgues, propriété provençale du XVIIe siècle près du Mont Ventoux</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://stoneinvestment.fr/fr/properties/cmn5jp3er029op6026r150cug">Le Puy-Sainte-Réparade, villa contemporaine près d’Aix-en-Provence</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>Cet article est fourni à titre général, informatif et éditorial uniquement. Il vise à décrire le style de vie, l’atmosphère et l’attrait culturel de la Provence, et ne constitue pas un conseil juridique, fiscal, financier, immobilier ou en investissement.</em></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Live Inspired</h4>
+          <p class="newsletter-text">
+            Subscribe to receive our latest property selections and market insights.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Head Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Indian Ocean Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/properties/?region=mauritius">Mauritius</a></li>
+            <li><a href="../../../en/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../en/projects/">New Developments</a></li>
+            <li><a href="../../../en/news/">The Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Corporate</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/about/">About</a></li>
+            <li><a href="../../../en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../en/privacy/">Privacy Policy</a>
+          <a href="../../../en/terms/">Terms of Use</a>
+          <a href="../../../en/gdpr/">GDPR</a>
+          <a href="../../../en/cookies/">Cookies</a>
+          <a href="../../../en/legal/">Legal Notice</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

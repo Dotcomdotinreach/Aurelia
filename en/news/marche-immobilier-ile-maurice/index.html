@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marché immobilier à l’île Maurice pour les investisseurs étrangers | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../../en/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../../fr/news/marche-immobilier-ile-maurice/" class="lang-switch">FR</a>
+
+          <a class="btn-signin" href="../../../en/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Sign In</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Search properties (e.g. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Popular:</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Mauritius</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Luxury is in each detail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Close</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../../en/properties/" class="sliding-menu-link"><span class="num">01</span><span>The Collection</span></a>
+            <a href="../../../en/projects/" class="sliding-menu-link"><span class="num">02</span><span>New Developments</span></a>
+            <a href="../../../en/about/" class="sliding-menu-link"><span class="num">03</span><span>The Firm</span></a>
+            <a href="../../../en/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Mauritius</span></a>
+            <a href="../../../en/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../../en/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Valuations</span></a>
+            <a href="../../../en/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../../en/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../../en/privacy/">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="container prop-detail-header" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+      <a href="../" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to Journal
+      </a>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1rem; margin-bottom: 2rem;">Marché immobilier à l’île Maurice pour les investisseurs étrangers</h1>
+    </section>
+
+    
+      <section class="container" style="max-width: 800px; margin-bottom: 3rem;">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1769757358/pierre-2-mini_wwdcpn.jpg" alt="Marché immobilier à l’île Maurice pour les investisseurs étrangers" style="width: 100%; aspect-ratio: 16/10; object-fit: cover;">
+      </section>
+    
+
+    <section class="container" style="max-width: 800px; margin-bottom: 8rem; font-family: var(--font-sans); color: hsl(var(--foreground));">
+      <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le marché immobilier à l’île Maurice continue d’attirer les investisseurs étrangers, mais il ne se comprend pas uniquement à travers l’image générale de l’île. Pour faire un choix solide, il faut regarder la structure du marché, les régions premium, les types de biens accessibles aux non-citoyens et les évolutions récentes du cadre d’acquisition.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">D’une région à l’autre, les profils de marché varient nettement. Le Nord, l’Ouest, l’Est et le Sud ne répondent pas aux mêmes attentes, ne proposent pas les mêmes environnements et ne portent pas la valeur de la même manière. Pour un investisseur étranger, la vraie question n’est donc pas seulement d’acheter à l’île Maurice, mais de comprendre quel marché, quel type de bien et quel cadre d’achat correspondent réellement à son projet.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Les acquisitions résidentielles qualifiantes restent accessibles aux non-citoyens à travers des cadres approuvés, et le seuil de 375 000 USD continue de jouer un rôle important dans la perception internationale du marché. Dans le même temps, les changements entrés en vigueur depuis le 13 décembre 2024, ainsi que les mesures fiscales applicables à certaines transactions à partir du 1er juillet 2026, rendent une lecture précise du marché plus importante qu’auparavant.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’intérêt du marché mauricien ne disparaît pas. Il devient simplement plus nuancé. Pour les investisseurs étrangers, les meilleures décisions reposent désormais moins sur l’attrait général de l’île que sur une bonne compréhension des régions, du type de bien, du cadre d’achat et de la valeur à long terme.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’île Maurice réunit plusieurs qualités recherchées par les acheteurs internationaux. L’île offre une belle qualité de vie, un marché immobilier structuré, des adresses côtières reconnues et une offre haut de gamme bien établie.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour certains, l’achat répond à un projet de résidence secondaire. Pour d’autres, il s’agit d’une base de long séjour, d’un futur lieu de retraite, d’un bien familial ou d’un investissement patrimonial.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette diversité reflète bien la nature du marché mauricien. Certains acheteurs recherchent un appartement simple à gérer, d’autres une villa plus spacieuse, un domaine avec services ou une adresse plus discrète. Ce qui compte dans tous les cas, c’est de trouver une propriété qui reste agréable à utiliser et pertinente dans le temps.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le permis de résidence lié à certains achats renforce aussi l’attrait du marché. Mais ce n’est pas le seul argument. Ce qui fait la force de l’île Maurice, c’est l’équilibre entre cadre de vie, sécurité d’achat et potentiel immobilier.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Aujourd’hui, les acheteurs ne se demandent plus seulement s’il faut acheter à l’île Maurice. Ils cherchent surtout à savoir où acheter, quel type de propriété choisir et comment structurer leur projet dans les meilleures conditions.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le marché immobilier mauricien n’est pas uniforme. Le Nord, l’Ouest, l’Est et le Sud ne répondent pas aux mêmes attentes. Chaque partie de l’île attire des profils différents.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Certaines zones sont plus animées et plus faciles à comprendre pour un acheteur étranger. D’autres sont plus discrètes, plus résidentielles ou plus tournées vers le paysage et la tranquillité.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette approche par région permet d’éviter les comparaisons trop rapides. Le bon choix ne dépend pas seulement du niveau de prix ou de la distance à la plage. Il dépend aussi du rythme recherché, de l’accès aux services, du type de propriété disponible et de la facilité avec laquelle elle pourra être utilisée au fil des années.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour un acheteur étranger, le Nord est souvent l’une des parties de l’île les plus faciles à comprendre. On y trouve des adresses bien établies, une offre immobilière variée, des services accessibles et une vie côtière déjà bien installée.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette clarté rassure. Un acheteur qui découvre l’île Maurice depuis l’étranger comprend rapidement ce que le Nord peut offrir. Il dispose de repères plus nombreux pour comparer les propriétés, les emplacements et les niveaux de prix.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le marché haut de gamme du Nord s’est aussi élargi. Il ne se limite plus aux lieux les plus connus. Certaines adresses du Nord-Est renforcent aujourd’hui l’identité haut de gamme de cette partie de l’île et lui donnent davantage de profondeur.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette profondeur d’offre en fait souvent un point d’entrée naturel pour les acheteurs qui veulent comprendre rapidement le marché avant d’affiner leur recherche.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’Ouest s’est imposé comme l’un des marchés résidentiels les plus solides de l’île Maurice. Il attire les acheteurs qui veulent une propriété agréable à vivre, facile à utiliser et cohérente dans le temps.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">La région associe nature, vie résidentielle, climat agréable et offre immobilière diversifiée. Villas, appartements, domaines résidentiels et propriétés avec vue peuvent répondre à des projets très différents.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour beaucoup d’acheteurs, l’Ouest offre un bon équilibre. Il permet de profiter de l’île Maurice au quotidien, sans perdre en confort, en services ou en qualité de vie.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">C’est aussi une partie de l’île où l’usage résidentiel paraît très concret. On y projette facilement un rythme de vie, des habitudes, des séjours réguliers ou une installation plus durable.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’Est est plus sélectif. Le marché y est moins large que dans le Nord ou l’Ouest, mais certaines adresses y sont parmi les plus recherchées de l’île.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’intérêt de l’Est tient souvent à l’espace, au calme, aux grands domaines et à la qualité du paysage. C’est une partie de l’île qui parle aux acheteurs recherchant une expérience plus posée, moins dense, plus tournée vers le cadre naturel.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’Est n’est pas la première région citée par les acheteurs étrangers. Mais lorsque l’adresse est juste, que la propriété tient ses promesses et que les services suivent, il peut offrir quelque chose de difficile à trouver ailleurs.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Sa force tient justement à cette sélection. L’Est ne cherche pas à offrir le choix le plus large, mais il peut proposer des cadres de vie très aboutis lorsque le projet correspond au lieu.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le Sud est plus confidentiel. Son attrait repose sur les paysages, l’espace, les domaines établis et une forme de rareté que l’on trouve peu ailleurs.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Cette partie de l’île convient aux acheteurs qui recherchent une propriété plus calme, plus ouverte et plus liée à son environnement naturel.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Bel Ombre illustre bien ce que le Sud peut offrir. Ses domaines, ses services et son atmosphère préservée montrent que la région peut répondre à une demande exigeante, dans un registre plus calme et plus paysager.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Ce positionnement plus discret peut être un avantage pour les acheteurs qui recherchent une propriété moins exposée, dans un environnement où le paysage et la tranquillité jouent un rôle central.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">À l’île Maurice, les non-citoyens n’achètent pas dans un marché totalement ouvert. L’accès à la propriété passe par des programmes approuvés, ce qui influence les types de biens disponibles.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’offre peut prendre plusieurs formes. Programmes résidentiels, domaines, développements mixtes, appartements autorisés ou résidences liées à l’hôtellerie peuvent répondre à des projets différents. Chaque format implique une manière différente de vivre, de gérer ou de louer sa propriété.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Les biens accessibles aux acheteurs étrangers se trouvent généralement dans des environnements pensés pour l’achat international, avec des services, une gestion et un cadre juridique adaptés. Ces éléments donnent des repères clairs pour orienter le choix.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">C’est pourquoi deux propriétés haut de gamme ne se comparent pas seulement par leur prix, leur surface ou leur vue. Un appartement dans le Nord, une villa dans l’Ouest, une adresse plus sélective à l’Est ou un domaine dans le Sud peuvent répondre à des projets très différents.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le bon choix dépend du lieu, du type de propriété, des services disponibles et de la manière dont l’acheteur souhaite l’utiliser.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le cadre immobilier mauricien a évolué ces dernières années, avec des changements qui concernent directement les acheteurs étrangers.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Depuis le 13 décembre 2024, certains achats réalisés par des non-citoyens dans les régimes concernés doivent respecter une nouvelle règle de paiement. Une part de 85 % du prix doit être payée en roupies mauriciennes, après transfert des fonds à l’île Maurice depuis l’étranger en devise convertible. Le solde peut être payé en devise étrangère ou en roupies mauriciennes.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Ce point est technique, mais il a des conséquences pratiques. Il peut influencer la préparation du financement, le calendrier de l’achat et les échanges avec la banque ou le notaire.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">D’autres changements sont prévus à partir du 1er juillet 2026 pour certaines transactions. Les droits d’enregistrement applicables aux acquisitions concernées par des non-citoyens passent de 5 % à 10 %. Certaines reventes à des non-citoyens sont aussi concernées par une taxe sur le transfert de propriété de 10 %.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’île Maurice garde tout son intérêt, mais le calendrier et la précision des informations comptent aujourd’hui davantage qu’avant.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Dans le haut de gamme, la valeur d’un bien ne tient pas seulement à son prix, à sa vue ou à sa surface. L’adresse, la qualité de la propriété, la gestion, la rareté et la facilité d’usage comptent tout autant.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">L’emplacement exact compte autant que la région. Deux propriétés situées dans la même partie de l’île peuvent offrir des expériences très différentes. L’accès, la densité autour du bien, les services, la qualité du domaine et l’atmosphère du lieu font souvent toute la différence.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">À ce niveau, la valeur se construit souvent dans les détails. Une bonne propriété doit rester agréable à vivre une fois l’effet de découverte passé. Elle doit être bien située, facile à gérer et cohérente avec les attentes de futurs acheteurs. À l’île Maurice, le lieu, le climat, les services et l’environnement immédiat jouent un rôle important dans cette expérience, pour un usage personnel comme pour un projet locatif ou une future revente.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Un acheteur pourra préférer un appartement dans une adresse établie du Nord. Un autre choisira une villa dans l’Ouest, un domaine à l’Est ou une propriété plus rare dans le Sud. Le bon bien est celui qui correspond clairement au projet.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Pour un acheteur étranger, le point de départ n’est pas une liste de biens. C’est le rôle que le bien doit jouer.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">S’agit-il d’une résidence secondaire, d’un lieu de séjour régulier, d’un projet familial, d’un futur lieu de retraite, d’un investissement locatif ou d’un bien patrimonial dans une adresse côtière reconnue ?</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Une fois cette intention clarifiée, les choix deviennent plus faciles à comparer. Le Nord reste la zone la plus simple à appréhender. L’Ouest se distingue par sa force résidentielle. L’Est offre une approche plus sélective et très convaincante. Le Sud propose une expérience plus rare, plus paysagère et plus confidentielle.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">Le marché immobilier à l’île Maurice garde un réel intérêt pour les acheteurs étrangers. Les meilleurs choix viennent rarement d’une impression générale. Ils viennent d’une meilleure compréhension du lieu, du type de propriété, du cadre d’achat et de la facilité d’usage dans le temps.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">C’est ce qui transforme une belle propriété en choix solide et bien pensé.</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;">—</p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><em>Cet article est fourni à titre d’information générale uniquement et ne constitue pas un conseil juridique, fiscal, financier, patrimonial ou en matière d’investissement. Les règles d’acquisition immobilière, les critères d’éligibilité, le traitement fiscal, les procédures administratives et les conditions du marché à l’île Maurice peuvent évoluer. Tout investisseur étranger doit solliciter un accompagnement professionnel adapté à sa situation personnelle, à son projet et au bien envisagé avant toute décision d’achat ou d’investissement.</em></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://edbmauritius.org/fr/real-estate-hospitality">EDB Mauritius, Immobilier et hôtellerie (français)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://edbmauritius.org/fr/newsroom/highlights-of-property-markets-in-mauritius">EDB Mauritius, Points saillants du marché immobilier à Maurice (français)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://edbmauritius.org/fr/newsroom/amendments-to-irs-res-ihs-pds-and-scs-regulations">EDB Mauritius, Amendements aux règlements IRS, RES, IHS, PDS et SCS (français)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://edbmauritius.org/wp-content/uploads/2025/03/FAQ-Amendments-to-Property-Regulations.pdf">EDB Mauritius, FAQ sur les amendements à la réglementation immobilière (anglais)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.mra.mu/download/FinanceAct2025.pdf">Mauritius Revenue Authority, The Finance Act 2025 (anglais)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://statsmauritius.govmu.org/Documents/Statistics/By_Subject/Indices/RPPI/RPPI_%204Qtr%202025_270326.pdf">Statistics Mauritius, Residential Property Price Index, Q4 2025 (anglais)</a></p><p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem;"></p>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Live Inspired</h4>
+          <p class="newsletter-text">
+            Subscribe to receive our latest property selections and market insights.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Head Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Indian Ocean Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/properties/?region=mauritius">Mauritius</a></li>
+            <li><a href="../../../en/properties/?region=provence">Provence</a></li>
+            <li><a href="../../../en/projects/">New Developments</a></li>
+            <li><a href="../../../en/news/">The Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Corporate</h4>
+          <ul class="footer-list">
+            <li><a href="../../../en/about/">About</a></li>
+            <li><a href="../../../en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../../en/privacy/">Privacy Policy</a>
+          <a href="../../../en/terms/">Terms of Use</a>
+          <a href="../../../en/gdpr/">GDPR</a>
+          <a href="../../../en/cookies/">Cookies</a>
+          <a href="../../../en/legal/">Legal Notice</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>

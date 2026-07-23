@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Collection | Aurelia Luxury Estates</title>
+    <meta name="description" content="Welcome to Aurelia Luxury Estates — luxury real estate in Mauritius and Provence.">
+    <link rel="stylesheet" href="../../css/main.css?v=1.2.5">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/elementary-media/image/upload/v1775209565/routeroyal/organisations/flig032vqbk70a502bbb8on9/Branding/Logo/assets/favicon/favicon_32x32.png">
+    
+  
+</head>
+<body>
+  
+    <header class="site-header">
+      <div class="container header-container">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <span class="menu-btn-text">Menu</span>
+        </button>
+
+        <a href="../../en/" class="site-logo">
+          <svg class="site-logo-svg" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+            <text x="50%" y="26" font-family="'DM Serif Display', 'Playfair Display', serif" font-size="22" font-style="normal" font-weight="400" fill="currentColor" text-anchor="middle" letter-spacing="0.12em">AURELIA</text>
+            <text x="50%" y="40" font-family="'Inter', sans-serif" font-size="8" font-weight="300" fill="currentColor" text-anchor="middle" letter-spacing="0.32em" opacity="0.8">LUXURY ESTATES</text>
+          </svg>
+        </a>
+
+        <div class="header-actions">
+          <div class="currency-selector" id="currency-selector" aria-label="EUR - Select currency">
+            <span id="currency-current">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            <div class="currency-dropdown" id="currency-dropdown">
+              <div class="currency-dropdown-item" data-currency="EUR">EUR (€)</div>
+              <div class="currency-dropdown-item" data-currency="USD">USD ($)</div>
+              <div class="currency-dropdown-item" data-currency="GBP">GBP (£)</div>
+            </div>
+          </div>
+
+          <a href="../../fr/properties/" class="lang-switch">FR</a>
+
+          <a class="btn-signin" href="../../en/login/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="hidden md:inline">Sign In</span>
+          </a>
+
+          <button class="search-btn" id="search-btn-header" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Overlay Panel -->
+      <div class="search-overlay" id="search-overlay">
+        <button class="close-search-btn" id="close-search-btn" aria-label="Close Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+        <div class="search-container">
+          <form class="search-form" id="search-form">
+            <input type="text" id="search-input" class="search-input" placeholder="Search properties (e.g. Villa, Provence)..." autocomplete="off">
+            <button type="submit" class="search-submit-btn" aria-label="Submit Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggestion-title">Popular:</span>
+            <span class="suggestion-tag" data-query="Provence">Provence</span>
+            <span class="suggestion-tag" data-query="Mauritius">Mauritius</span>
+            <span class="suggestion-tag" data-query="Villa">Villa</span>
+            <span class="suggestion-tag" data-query="Mas">Mas</span>
+            <span class="suggestion-tag" data-query="Marseille">Marseille</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sliding Menu Overlay -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+      <!-- Sliding Menu Panel -->
+      <div class="sliding-menu" id="sliding-menu">
+        <div class="menu-aesthetic-panel">
+          <img src="../../images/menu_aesthetic.png" alt="Menu Aesthetic">
+          <div class="menu-aesthetic-quote">
+            <p class="quote-text">"Luxury is in each detail."</p>
+            <p class="quote-author">Hubert de Givenchy</p>
+          </div>
+        </div>
+        <div class="menu-links-panel">
+          <button class="close-menu-btn" id="close-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+            <span>Close</span>
+          </button>
+          <nav class="sliding-menu-nav">
+            <a href="../../en/properties/" class="sliding-menu-link"><span class="num">01</span><span>The Collection</span></a>
+            <a href="../../en/projects/" class="sliding-menu-link"><span class="num">02</span><span>New Developments</span></a>
+            <a href="../../en/about/" class="sliding-menu-link"><span class="num">03</span><span>The Firm</span></a>
+            <a href="../../en/properties/?region=mauritius" class="sliding-menu-link"><span class="num">04</span><span>Mauritius</span></a>
+            <a href="../../en/properties/?region=provence" class="sliding-menu-link"><span class="num">05</span><span>Provence</span></a>
+            <a href="../../en/valuations/" class="sliding-menu-link"><span class="num">06</span><span>Valuations</span></a>
+            <a href="../../en/news/" class="sliding-menu-link"><span class="num">07</span><span>Journal</span></a>
+            <a href="../../en/contact/" class="sliding-menu-link"><span class="num">08</span><span>Contact</span></a>
+          </nav>
+          <div class="sliding-menu-footer">
+            <p>© 2026 Aurelia Luxury Estates</p>
+            <a href="../../en/privacy/">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  
+  <main>
+    
+    <section class="subpage-header">
+      <span class="subpage-subtitle">Portfolio</span>
+      <h1 class="subpage-title">The Collection</h1>
+      <p class="subpage-lead">
+        Browse a curated selection of luxury homes, villas, apartments, and investment residences.
+      </p>
+    </section>
+
+    <section class="container" style="margin-bottom: 6rem;">
+      <!-- Filter controls -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label class="filter-label">Region</label>
+          <select id="filter-region" class="filter-select">
+            <option value="all">All Regions</option>
+            <option value="provence">Provence, France</option>
+            <option value="mauritius">Mauritius</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Bedrooms</label>
+          <select id="filter-beds" class="filter-select">
+            <option value="all">All Bedrooms</option>
+            <option value="3">3 Bedrooms</option>
+            <option value="4">4 Bedrooms</option>
+            <option value="5">5 Bedrooms</option>
+            <option value="6">6+ Bedrooms</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Properties Grid -->
+      <div class="card-grid" id="properties-container">
+        
+      <a href="./cmrkr4nyy09ow02mn5jbrh7wu/" class="property-card-link signature-card group" data-region="provence" data-beds="6" data-search-info="Sole%20Agency%20%E2%80%93%20Puyloubier%2C%20at%20the%20foot%20of%20Mont%20Sainte%E2%80%91Victoire.%20Set%20amidst%20the%20iconic%20landscapes%20surrounding%20Mont%20Sainte%E2%80%91Victoire%2C%20Puyloubier%20is%20one%20of%20the%20most%20unspoilt%20villages%20to%20the%20east%20of%20Aix%E2%80%91en%E2%80%91Provence.%20Surrounded%20by%20vineyards%2C%20olive%20groves%20and%20pine%20forests%2C%20it%20offers%20an%20authentic%20Proven%C3%A7al%20lifestyle%20in%20an%20environment%20of%20remarkable%20natural%20beauty.%20Dominated%20by%20the%20celebrated%20mountain%20immortalised%20by%20C%C3%A9zanne%2C%20the%20village%20is%20prized%20for%20its%20tranquillity%2C%20exceptional%20light%20and%20easy%20access%20to%20Aix%E2%80%91en%E2%80%91Provence%2C%20reached%20in%20just%20twenty%20minutes.%20Occupying%20a%20commanding%20position%20within%20this%20outstanding%20setting%2C%20the%20property%20was%20designed%20in%201972%20by%20architect%20M.%20Massot%20and%20represents%20a%20striking%20example%20of%201970s%20architecture%20inspired%20by%20the%20principles%20of%20organic%20modernism.%20From%20the%20moment%20of%20arrival%2C%20the%20scale%20of%20the%20interiors%20is%20immediately%20apparent.%20Extending%20to%20approximately%20400%20sq%20m%20of%20living%20space%2C%20the%20house%20is%20organised%20around%20a%20central%20core%20that%20naturally%20guides%20circulation%20and%20creates%20a%20constant%20dialogue%20between%20the%20interior%20rooms%20and%20the%20surrounding%20terraces.%20Abundant%20natural%20light%2C%20flowing%20perspectives%20and%20a%20thoughtful%20integration%20into%20the%20landscape%20reflect%20an%20architectural%20approach%20in%20which%20quality%20of%20life%20becomes%20the%20true%20design%20intention.%20The%20accommodation%20includes%20six%20bedrooms%2C%20a%20flat%20roof%20terrace%2C%20a%20garage%2C%20an%20artist%E2%80%99s%20studio%2C%20several%20ancillary%20structures%20and%20two%20swimming%20pools%2C%20including%20a%20spectacular%2017%20x%208%20metre%20pool.%20A%20tennis%20court%20enjoying%20uninterrupted%20views%20towards%20Sainte%E2%80%91Victoire%20further%20enhances%20this%20distinctive%20estate%2C%20which%20is%20as%20remarkable%20for%20its%20setting%20as%20it%20is%20for%20the%20strength%20of%20its%20architectural%20identity.%20All%20around%2C%20the%20vineyards%20of%20the%20Sainte%E2%80%91Victoire%20appellation%20(AOC%20C%C3%B4tes%20de%20Provence)%20are%20cultivated%20organically%2C%20contributing%20to%20the%20peaceful%20and%20inspiring%20atmosphere%20that%20makes%20this%20area%20particularly%20sought%20after.%20What%20we%20love%3A%20the%20elevated%20position%2C%20the%20organic%20architecture%2C%20the%20uninterrupted%20Sainte%E2%80%91Victoire%20views%2C%20the%20preserved%20atmosphere%20and%20the%20absolute%20tranquillity.">
+        <div class="card-image-wrapper">
+          <img src="../../images/property_puyloubier.png" class="card-img" alt="Puyloubier architect house">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Puyloubier, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Puyloubier architect house</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>6 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="2995000">€29,95,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmrenyoea8lth02oc4yonku3o/" class="property-card-link signature-card group" data-region="provence" data-beds="4" data-search-info="Marseille%207th%20%E2%80%93%20Les%20Catalans%2C%20where%20the%20city%20meets%20the%20Mediterranean.%20Just%20moments%20from%20the%20Old%20Port%2C%20Les%20Catalans%20is%20one%20of%20Marseille%26%2339%3Bs%20most%20sought-after%20and%20discreet%20residential%20addresses.%20Overlooking%20the%20city%26%2339%3Bs%20iconic%20beach%20and%20opening%20onto%20an%20endless%20Mediterranean%20horizon%2C%20this%20exclusive%20neighbourhood%20offers%20a%20rare%20balance%20between%20the%20vibrancy%20of%20the%20city%20centre%20and%20the%20relaxed%20rhythm%20of%20coastal%20living.%20Framed%20by%20the%20elegant%20residences%20of%20Le%20Pharo%2C%20the%20waterfront%20restaurants%20and%20the%20scenic%20Corniche%20Kennedy%2C%20Les%20Catalans%20appeals%20to%20those%20seeking%20an%20exceptional%20lifestyle%20where%20the%20sea%20becomes%20part%20of%20everyday%20life.%20Occupying%20the%20fourth%20floor%20of%20an%20iconic%20Art%20Deco%20building%20designed%20in%201931%20by%20architect%20%C3%89douard%20Dupoux%2C%20whose%20elegant%20silhouette%20recalls%20the%20great%20ocean%20liners%20of%20the%20early%20twentieth%20century%2C%20this%20remarkable%20140%20sq%20m%20apartment%20enjoys%20one%20of%20the%20finest%20panoramic%20views%20over%20the%20Mediterranean.%20Served%20by%20a%20lift%2C%20the%20apartment%20reveals%20from%20the%20moment%20you%20enter%20a%20sequence%20of%20beautifully%20proportioned%20living%20spaces%20filled%20with%20natural%20light%2C%20where%20every%20room%20is%20drawn%20towards%20the%20breathtaking%20seascape%20beyond.%20The%20generous%20reception%20room%2C%20enhanced%20by%20bespoke%20cabinetry%20and%20joinery%2C%20has%20been%20thoughtfully%20designed%20to%20make%20the%20most%20of%20this%20extraordinary%20setting.%20Recently%20renovated%20to%20an%20exceptional%20standard%2C%20the%20property%20combines%20the%20timeless%20character%20of%20its%20original%20architecture%20with%20the%20comfort%20and%20refinement%20of%20contemporary%20living.%20The%20principal%20suite%20enjoys%20its%20own%20private%20sea-facing%20balcony%20together%20with%20a%20beautifully%20appointed%20natural%20stone%20bathroom.%20Three%20additional%20bedrooms%2C%20one%20with%20an%20en-suite%20shower%20room%2C%20are%20complemented%20by%20a%20further%20shower%20room%2C%20a%20fully%20equipped%20utility%20room%20and%20an%20elegantly%20fitted%20kitchen%2C%20creating%20a%20layout%20that%20is%20both%20practical%20and%20perfectly%20balanced.%20Presented%20in%20immaculate%20condition%20throughout%2C%20the%20apartment%20is%20ready%20for%20immediate%20occupation.%20A%20private%20parking%20space%20within%20a%20neighbouring%20residence%20completes%20this%20rare%20opportunity%20to%20acquire%20an%20exceptional%20waterfront%20home%2C%20offering%20one%20of%20Marseille%26%2339%3Bs%20most%20spectacular%20Mediterranean%20outlooks%20from%20within%20one%20of%20the%20city%26%2339%3Bs%20landmark%20Art%20Deco%20buildings.">
+        <div class="card-image-wrapper">
+          <img src="../../images/property_marseille.png" class="card-img" alt="Marseille sea view apartment Catalans beach">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Marseille, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Marseille sea view apartment Catalans beach</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1300000">€13,00,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmr7hl8bv2gp202oc287xni58/" class="property-card-link signature-card group" data-region="provence" data-beds="4" data-search-info="In%20the%20heart%20of%20the%20South%20Luberon%2C%20just%20a%20few%20minutes%20from%20the%20charming%20village%20of%20Cucuron%2C%20this%20delightful%20property%20captures%20the%20true%20essence%20of%20the%20Proven%C3%A7al%20lifestyle.%20Renowned%20for%20its%20authentic%20character%2C%20its%20iconic%20tree-lined%20village%20pond%20shaded%20by%20centuries-old%20plane%20trees%2C%20its%20winding%20historic%20streets%20and%20its%20celebrated%20restaurants%2C%20Cucuron%20is%20one%20of%20the%20South%20Luberon%26%2339%3Bs%20most%20sought-after%20villages.%20Vibrant%20throughout%20the%20year%2C%20it%20offers%20a%20rare%20balance%20of%20heritage%2C%20nature%20and%20the%20gentle%20pace%20of%20Proven%C3%A7al%20living%2C%20all%20within%20easy%20reach%20of%20Aix-en-Provence.%20Nestled%20in%20a%20peaceful%20setting%2C%20this%20charming%20partly%20stone-built%20farmhouse%20offers%20approximately%20160%20sqm%20of%20living%20space%2C%20surrounded%20by%20beautifully%20landscaped%20grounds%20of%20nearly%203%2C600%20sqm.%20From%20the%20very%20first%20moments%2C%20the%20property%20exudes%20warmth%20and%20authenticity.%20Majestic%20pine%20trees%2C%20open%20views%20across%20the%20surrounding%20countryside%20and%20complete%20tranquillity%20create%20an%20idyllic%20setting%20where%20time%20seems%20to%20slow%20down.%20At%20the%20heart%20of%20the%20home%2C%20a%20spacious%2C%20light-filled%20living%20room%20with%20its%20welcoming%20fireplace%20provides%20an%20elegant%20yet%20relaxed%20atmosphere%20for%20everyday%20living%20and%20entertaining%20alike.%20The%20open-plan%20kitchen%20flows%20naturally%20from%20the%20reception%20area%2C%20while%20upstairs%2C%20four%20bright%20bedrooms%20enjoy%20peaceful%20views%20over%20the%20surrounding%20landscape%2C%20offering%20comfort%20and%20privacy%20in%20equal%20measure.%20Outdoors%2C%20the%20landscaped%20garden%20unfolds%20around%20a%20beautifully%20shaped%20freeform%20swimming%20pool.%20Expanses%20of%20lawn%2C%20shaded%20terraces%20and%20Mediterranean%20vegetation%20combine%20to%20create%20an%20enchanting%20environment%20where%20every%20season%20invites%20outdoor%20living%20beneath%20the%20Proven%C3%A7al%20sun.%20The%20property%20also%20benefits%20from%20a%20garage%2C%20a%20cellar%2C%20a%20private%20borehole%20and%20access%20to%20the%20Canal%20de%20Provence%20water%20supply%2C%20a%20particularly%20valuable%20asset%20for%20maintaining%20the%20gardens%20throughout%20the%20year.%20Part%20of%20the%20grounds%20is%20currently%20bordered%20by%20mature%20landscaping%2C%20offering%20exciting%20opportunities%20to%20redesign%20the%20outdoor%20spaces%20and%20reveal%20the%20estate%26%2339%3Bs%20full%20potential.%20An%20olive%20grove%2C%20an%20orchard%20or%20a%20beautifully%20curated%20Mediterranean%20garden%20would%20blend%20naturally%20into%20this%20exceptional%20setting.%20In%20addition%2C%20the%20possibility%20of%20extending%20the%20house%20by%20approximately%2040%20sqm%20provides%20further%20scope%20to%20tailor%20the%20property%20to%20future%20owners%26%2339%3B%20aspirations.%20Whether%20envisioned%20as%20a%20refined%20primary%20residence%20or%20an%20elegant%20Proven%C3%A7al%20retreat%20for%20family%20and%20friends%2C%20this%20delightful%20property%20stands%20out%20for%20its%20authentic%20character%2C%20its%20privileged%20setting%20and%20its%20outstanding%20potential%20for%20enhancement.%20A%20rare%20opportunity%20to%20embrace%20the%20timeless%20charm%20of%20one%20of%20the%20South%20Luberon%26%2339%3Bs%20most%20desirable%20villages.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="../../images/property_cucuron.png" class="card-img" alt="Cucuron charming country house">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Cucuron, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Cucuron charming country house</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="895000">€8,95,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmr6t1hmu1m0w02ocl84nv574/" class="property-card-link signature-card group" data-region="provence" data-beds="11" data-search-info="Just%20fifteen%20minutes%20from%20the%20historic%20heart%20of%20Aix-en-Provence%2C%20within%20the%20unspoilt%20surroundings%20of%20the%20prestigious%20Puyricard%20plateau%2C%20lies%20an%20exceptional%20estate%20whose%20story%20began%20in%20the%20early%2017th%20century.%20Built%20more%20than%20four%20hundred%20years%20ago%2C%20this%20remarkable%20Proven%C3%A7al%20bastide%20has%20gracefully%20withstood%20the%20passage%20of%20time%2C%20preserving%20its%20soul%20while%20being%20meticulously%20reimagined%20for%20modern%20living.%20Today%2C%20timeless%20architecture%20and%20contemporary%20refinement%20coexist%20in%20perfect%20harmony%2C%20creating%20a%20residence%20of%20rare%20character%20and%20elegance.%20Offering%20approximately%20620%20sqm%20of%20living%20space%2C%20the%20estate%20is%20nestled%20within%20one%20hectare%20of%20beautifully%20landscaped%20grounds.%20A%20majestic%20cedar%20tree%2C%20centuries-old%20specimens%2C%20olive%20groves%2C%20fragrant%20pine%20woodland%20and%20Mediterranean%20gardens%20create%20an%20atmosphere%20of%20complete%20serenity%2C%20where%20every%20view%20celebrates%20the%20beauty%20of%20the%20surrounding%20landscape.%20Two%20swimming%20pools%2C%20one%20complemented%20by%20an%20elegant%20pool%20house%2C%20enhance%20the%20estate%26%2339%3Bs%20refined%20outdoor%20lifestyle.%20From%20the%20moment%20you%20step%20inside%2C%20the%20scale%20of%20the%20interiors%20is%20immediately%20striking.%20Impressive%20ceiling%20heights%2C%20beautifully%20preserved%20period%20features%2C%20abundant%20natural%20light%20and%20generous%20reception%20rooms%20evoke%20the%20grandeur%20of%20Provence%26%2339%3Bs%20finest%20historic%20residences.%20The%20main%20bastide%20offers%20six%20beautifully%20appointed%20suites%2C%20each%20designed%20to%20provide%20exceptional%20comfort%2C%20privacy%20and%20effortless%20elegance.%20Extending%20beyond%20the%20principal%20residence%2C%20five%20independent%20apartments%20provide%20remarkable%20versatility.%20Whether%20envisioned%20as%20an%20exclusive%20guest%20house%2C%20a%20luxury%20rental%20investment%20or%20a%20private%20family%20estate%20where%20several%20generations%20can%20gather%20while%20enjoying%20complete%20independence%2C%20the%20possibilities%20are%20both%20elegant%20and%20enduring.%20Steeped%20in%20more%20than%20four%20centuries%20of%20history%2C%20surrounded%20by%20outstanding%20natural%20beauty%20and%20meticulously%20restored%20throughout%2C%20this%20exceptional%20estate%20embodies%20the%20discreet%20elegance%20of%20authentic%20Provence.%20A%20truly%20unique%20property%20for%20those%20seeking%20not%20simply%20a%20residence%2C%20but%20a%20legacy%20to%20preserve%20for%20generations%20to%20come.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1783196783/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmr6t1hmu1m0w02ocl84nv574/117-BASTIDE%20GANAY-%20No-Filigrane-2.jpg.jpg" class="card-img" alt="Puyricard oustanding Provençal bastide">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Puyricard, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Puyricard oustanding Provençal bastide</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>11 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="3500000">€35,00,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmqe7me6s0mf002odyptsnh9i/" class="property-card-link signature-card group" data-region="mauritius" data-beds="3" data-search-info="From%20the%20moment%20you%20step%20inside%2C%20the%20living%20spaces%20captivate%20with%20their%20natural%20elegance%20and%20abundant%20light.%20Framed%20by%20expansive%20floor-to-ceiling%20windows%2C%20the%20living%20room%20flows%20seamlessly%20onto%20the%20terrace%2C%20revealing%20breathtaking%20views%20over%20the%20turquoise%20waters%20of%20the%20Indian%20Ocean.%20Generous%20proportions%2C%20enhanced%20by%20a%20refined%20palette%20of%20understated%20tones%2C%20create%20a%20warm%20and%20contemporary%20atmosphere%2C%20equally%20suited%20to%20moments%20of%20relaxation%20and%20sophisticated%20entertaining.%20Designed%20as%20a%20true%20gathering%20space%2C%20the%20kitchen%20combines%20aesthetics%20and%20functionality%20with%20remarkable%20attention%20to%20detail.%20Featuring%20premium%20appliances%20and%20ample%20storage%2C%20it%20integrates%20effortlessly%20with%20the%20living%20area%2C%20encouraging%20a%20relaxed%20and%20convivial%20lifestyle%20for%20both%20everyday%20living%20and%20social%20occasions.%20The%20principal%20suite%20has%20been%20conceived%20as%20a%20private%20sanctuary%20of%20comfort%20and%20tranquillity.%20Flooded%20with%20natural%20light%20through%20its%20expansive%20openings%2C%20it%20offers%20an%20atmosphere%20of%20understated%20luxury%20where%20refinement%20and%20serenity%20coexist%20harmoniously.%20Facing%20the%20ocean%2C%20this%20intimate%20retreat%20invites%20residents%20to%20unwind%2C%20disconnect%20and%20embrace%20the%20beauty%20of%20their%20surroundings.%20Exceptional%20craftsmanship%20is%20reflected%20throughout%20in%20the%20quality%20of%20the%20finishes%20and%20the%20carefully%20curated%20selection%20of%20materials.%20Every%20detail%20has%20been%20thoughtfully%20considered%20to%20enhance%20the%20living%20experience%2C%20maximise%20ocean%20views%20and%20deliver%20absolute%20comfort.%20The%20contemporary%20architecture%2C%20perfectly%20integrated%20into%20its%20natural%20setting%2C%20gives%20these%20residences%20a%20timeless%20elegance%20within%20one%20of%20the%20most%20exclusive%20and%20secure%20addresses%20on%20Mauritius%E2%80%99%20coveted%20%3Ca%20href%3D%22https%3A%2F%2Fwww.stoneinvestment.fr%2Fen%2Fareas%2Ftamarin%22%3Ewest%20coast%3C%2Fa%3E.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781467503/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqe7me6s0mf002odyptsnh9i/6.jpg.jpg" class="card-img" alt="Le Marais Gât - Apartment">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Mauritius, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Le Marais Gât - Apartment</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>3 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="445000">€4,45,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmqb6rr740qsd02le7u3gou7n/" class="property-card-link signature-card group" data-region="mauritius" data-beds="4" data-search-info="Perched%20above%20%3Ca%20href%3D%22https%3A%2F%2Fwww.stoneinvestment.fr%2Fen%2Fareas%2Fblack-river%22%3EBlack%20River%3C%2Fa%3E%2C%20overlooking%20the%20lagoon%20and%20the%20vastness%20of%20the%20Indian%20Ocean%2C%20these%20exceptional%20penthouses%20offer%20a%20contemporary%20interpretation%20of%20%3Ca%20href%3D%22https%3A%2F%2Fwww.stoneinvestment.fr%2Fen%2Fnews%2Fliving-in-mauritius-as-a-foreigner%22%3EMauritian%20tropical%20luxury%3C%2Fa%3E.%20Designed%20as%20intimate%20retreats%20suspended%20between%20sky%20and%20sea%2C%20the%20living%20spaces%20emphasise%20generous%20volumes%2C%20natural%20light%2C%20and%20seamless%20indoor-outdoor%20living.%20Expansive%20reception%20areas%20are%20centred%20around%20sleek%20open-plan%20kitchens%2C%20while%20each%20of%20the%20four%20suites%20benefits%20from%20its%20own%20private%20bathroom.%20Refined%20materials%2C%20natural%20textures%2C%20and%20subtle%20ethnic%20influences%20create%20an%20elegant%20and%20soothing%20atmosphere%2C%20reinterpreting%20the%20Mauritian%20art%20of%20living%20through%20a%20contemporary%20lens.%20Outdoors%2C%20spacious%20terraces%20extend%20the%20interior%20living%20spaces%20and%20feature%20private%20swimming%20pools%20perfectly%20integrated%20into%20their%20surroundings.%20From%20these%20elevated%20positions%2C%20the%20views%20unfold%20across%20preserved%20natural%20landscapes%2C%20turquoise%20lagoons%2C%20and%20the%20iconic%20reliefs%20of%20the%20%3Ca%20href%3D%22https%3A%2F%2Fwww.stoneinvestment.fr%2Fen%2Fnews%2Fwhere-to-buy-property-in-mauritius%22%3Eisland%E2%80%99s%20west%20coast%3C%2Fa%3E.%20Each%20penthouse%20benefits%20from%20three%20private%20parking%20spaces.%20A%20rare%20address%20where%20luxury%2C%20privacy%2C%20and%20nature%20coexist%20in%20perfect%20harmony.%204%20bedrooms%2C%204%20bathrooms%2C%20private%20pool.%20Interior%20living%20area%3A%20233.4%20m2.%20Exterior%20living%20area%3A%20208.3%20m2.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781284596/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmqb6rr740qsd02le7u3gou7n/Penthouse_4_ch_-_Private_pool__3__01.jpeg.jpg" class="card-img" alt="Legend Hill - Penthouse">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Black River, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Legend Hill - Penthouse</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="3605000">€36,05,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmq90hclk01hv02leikjlpe3f/" class="property-card-link signature-card group" data-region="mauritius" data-beds="4" data-search-info="Unique%20within%20the%20estate%2C%20the%20Vacoa%20villa%20stands%20out%20for%20its%20exceptional%20volumes%20and%20serene%20atmosphere.%20Designed%20as%20a%20true%20sanctuary%2C%20it%20offers%20expansive%20living%20spaces%20filled%20with%20natural%20light%20and%20opening%20onto%20the%20outdoors%20through%20large%20glass%20panels.%20The%20fluid%20layout%2C%20combined%20with%20high-end%20finishes%2C%20creates%20a%20residential%20experience%20where%20comfort%20and%20tranquility%20define%20everyday%20living.%20A%20private%20terrace%2C%20swimming%20pool%2C%20and%20landscaped%20garden%20naturally%20extend%20the%20indoor%20spaces.%20With%20its%204%20en-suite%20bedrooms%2C%20the%20Vacoa%20villa%20represents%20a%20rare%20opportunity%20for%20those%20seeking%20generous%20space%20and%20privacy.%20Total%20living%20area%3A%20357%20sqm%20(220%20sqm%20internal%20%2B%20137%20sqm%20external).">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781153053/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmq90hclk01hv02leikjlpe3f/Vacoa_terrasse.jpeg.jpg" class="card-img" alt="Ekô Savannah - Villa Vacoa">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Tamarin, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Ekô Savannah - Villa Vacoa</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1495000">€14,95,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmq90aep901h302lebb92j625/" class="property-card-link signature-card group" data-region="mauritius" data-beds="5" data-search-info="The%20Flamboyant%20villa%20represents%20the%20ultimate%20expression%20of%20luxury%20and%20elegance%20within%20Ek%C3%B4%20Savannah.%20Set%20on%20expansive%20plots%2C%20it%20offers%20remarkable%20volumes%20and%20refined%20architecture%20perfectly%20integrated%20into%20its%20natural%20surroundings.%20Its%20generous%20living%20spaces%20open%20onto%20landscaped%20terraces%2C%20a%20majestic%20swimming%20pool%2C%20and%20a%20lush%20garden%2C%20creating%20an%20exceptional%20living%20environment.%20Available%20in%204%20or%205%20en-suite%20bedrooms%20with%20an%20office%20and%20kiosk%2C%20it%20is%20designed%20for%20a%20discerning%20clientele%20seeking%20a%20truly%20outstanding%20property.%20The%20Flamboyant%20villa%20delivers%20a%20unique%20lifestyle%20where%20prestige%2C%20privacy%2C%20and%20tropical%20elegance%20come%20together%20seamlessly.%20Total%20living%20area%3A%20494%20sqm%20(300%20sqm%20internal%20%2B%20194%20sqm%20external).">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781152769/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmq90aep901h302lebb92j625/Villa_Flamboyant_01.jpeg.jpg" class="card-img" alt="Ekô Savannah - Villa Flamboyant">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Tamarin, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Ekô Savannah - Villa Flamboyant</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>5 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="2490000">€24,90,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmq9002co01bn02leffghuqtv/" class="property-card-link signature-card group" data-region="mauritius" data-beds="4" data-search-info="Open%20onto%20a%20spectacular%20natural%20environment%2C%20the%20Clusia%20villas%20offer%20full%20immersion%20in%20the%20lush%20landscapes%20of%20the%20Yemen%20plain.%20Designed%20to%20enhance%20the%20connection%20between%20indoor%20and%20outdoor%20living%2C%20they%20feature%20expansive%20glass%20openings%20that%20flood%20the%20interiors%20with%20natural%20light%20while%20offering%20unobstructed%20views.%20The%20generous%20and%20elegant%20living%20spaces%20extend%20seamlessly%20onto%20large%20terraces%2C%20a%20private%20infinity%20pool%2C%20and%20a%20landscaped%20garden%2C%20creating%20a%20serene%20and%20refined%20living%20environment.%20Available%20in%204%20or%205%20en-suite%20bedroom%20configurations%20with%20an%20office%2C%20the%20Clusia%20villas%20cater%20to%20discerning%20buyers%20seeking%20space%2C%20comfort%2C%20and%20a%20deep%20connection%20with%20nature.%20Total%20living%20area%3A%20318%20sqm%20(215%20sqm%20internal%20%2B%20103%20sqm%20external).">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781152269/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmq9002co01bn02leffghuqtv/Clusia.jpeg.jpg" class="card-img" alt="Ekô Savannah - Villa Clusia">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Tamarin, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Ekô Savannah - Villa Clusia</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1445000">€14,45,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmq8z6agt01an02lehecurfgi/" class="property-card-link signature-card group" data-region="provence" data-beds="" data-search-info="Set%20within%20an%20iconic%20environment%2C%20in%20immediate%20proximity%20to%20the%20Rh%C3%B4ne%20River%20and%20the%20prestigious%20vineyards%20of%20Ch%C3%A2teauneuf-du-Pape%2C%20this%20historic%20estate%20presents%20a%20rare%20architectural%20ensemble%20shaped%20by%20nearly%20nine%20centuries%20of%20history.%20Originally%20established%20as%20a%20towpath%20relay%20in%20the%2012th%20century%2C%20and%20subsequently%20transformed%20into%20a%20farm%20and%20later%20a%20hospitality%20residence%2C%20the%20property%20today%20reflects%20a%20seamless%20continuity%20between%20heritage%20and%20refined%20living.%20Spanning%2014%20hectares%20in%20a%20single%20block%2C%20the%20estate%20enjoys%20a%20preserved%20natural%20setting%2C%20comprising%209.7%20hectares%20of%20vineyards%20operated%20by%20renowned%20winegrowers%2C%20truffle%20groves%2C%20an%20orchard%2C%20and%20wooded%20landscaped%20grounds.%20Arranged%20around%20a%20vast%20park%2C%20the%20buildings%20form%20a%20harmonious%20and%20coherent%20ensemble.%20The%20Old%20Ch%C3%A2teau%2C%20dating%20from%20the%2012th%20to%20the%2015th%20centuries%2C%20offers%20approximately%20552%20sqm%20and%20retains%20remarkable%20period%20features%2C%20including%20an%20emblematic%20dovecote%20tower.%20The%20renovated%20residence%2C%20approximately%20278%20sqm%2C%20includes%20a%20contemporary%20kitchen%2C%20a%20breakfast%20room%2C%20and%20four%20elegant%20en-suite%20bedrooms.%20An%20independent%20guest%20house%20of%2093%20sqm%20provides%20three%20en-suite%20bedrooms.%20Two%20adaptable%20apartments%2C%20measuring%20approximately%20180%20sqm%20and%20183%20sqm%2C%20offer%20additional%20flexibility%20for%20hospitality%20or%20professional%20use.%20A%20vaulted%20reception%20hall%20of%20236%20sqm%20is%20ideally%20suited%20for%20events%20such%20as%20weddings%20and%20seminars%2C%20while%20a%20large%20barn%20of%20668%20sqm%20presents%20significant%20conversion%20potential.%20Outdoors%2C%20the%20estate%20features%20a%20swimming%20pool%20area%2C%20expansive%20terraces%2C%20landscaped%20gardens%2C%20and%20parking%20for%20approximately%2050%20vehicles.%20Located%20just%20minutes%20from%20Ch%C3%A2teauneuf-du-Pape%2C%20the%20property%20enjoys%20convenient%20access%2C%20only%2010%20km%20from%20Orange%20and%2018%20km%20from%20Avignon.%20Net-floor%20area%3A%201%20286%20m%C2%B2%20Outbuildings%20%3A%20904%20m%C2%B2%20Energy%20rate%20C%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781150957/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmq8z6agt01an02lehecurfgi/dji_fly_20251104_115150_59_1762252939683_photo.jpg.jpg" class="card-img" alt="Vineyard Châteauneuf-du-Pape">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Châteauneuf-du-Pape, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Vineyard Châteauneuf-du-Pape</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>0 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="3800000">€38,00,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmq8yrldz019w02leek10b0nm/" class="property-card-link signature-card group" data-region="provence" data-beds="4" data-search-info="Set%20within%20one%20of%20the%20most%20sought-after%20private%20and%20secure%20residences%20in%20Marseille%E2%80%99s%20prestigious%208th%20district%2C%20this%20exceptional%20apartment%20offers%20approximately%20230%20sqm%20of%20living%20space%2C%20extended%20by%20a%20spectacular%20100%20sqm%20terrace%20overlooking%20the%20Mediterranean%20Sea.%20From%20the%20moment%20you%20enter%2C%20the%20impressive%20volumes%20create%20an%20immediate%20sense%20of%20elegance%20and%20refinement.%20The%20reception%20area%2C%20spanning%20nearly%20100%20sqm%2C%20is%20bathed%20in%20natural%20light%20thanks%20to%20its%20triple%20exposure%20and%20expansive%20floor-to-ceiling%20windows.%20Open%20views%2C%20a%20constant%20sea%20panorama%2C%20and%20a%20lush%20green%20setting%20enhance%20every%20room%2C%20creating%20a%20peaceful%20and%20privileged%20living%20environment.%20The%20sleeping%20quarters%20comprise%20four%20generously%20proportioned%20bedrooms%2C%20including%20a%20superb%20principal%20suite%20with%20a%20walk-in%20dressing%20room%20and%20private%20bathroom.%20Two%20additional%20shower%20rooms%20complete%20the%20accommodation%2C%20ensuring%20both%20comfort%20and%20privacy%20for%20family%20living%20as%20well%20as%20effortless%20entertaining.%20This%20exclusive%20and%20impeccably%20maintained%20residence%20offers%20an%20exceptional%20lifestyle%20with%2024-hour%20security%20and%20concierge%20services%2C%20swimming%20pools%2C%20tennis%20courts%2C%20a%20private%20shuttle%20service%2C%20restaurants%2C%20and%20extensive%20landscaped%20grounds.%20A%20true%20resort-style%20atmosphere%20in%20the%20heart%20of%20the%20city.%20Monthly%20service%20charges%20amount%20to%20%E2%82%AC1%2C800%20and%20include%20access%20to%20all%20these%20premium%20amenities%2C%20as%20well%20as%20the%20comprehensive%20maintenance%20of%20the%20estate%20and%20its%20facilities%2C%20ensuring%20an%20outstanding%20level%20of%20comfort%20and%20complete%20peace%20of%20mind.%20A%20cellar%2Fstorage%20room%20is%20included%20with%20the%20property.%20Ample%20parking%20is%20available%20within%20the%20estate.%20A%20private%20enclosed%20garage%20may%20be%20acquired%20separately.%20An%20exceptional%20apartment%20distinguished%20by%20its%20remarkable%20volumes%2C%20breathtaking%20sea%20views%2C%20security%2C%20and%20unparalleled%20quality%20of%20life%20within%20one%20of%20Marseille%E2%80%99s%20most%20exclusive%20residential%20environments.">
+        <div class="card-image-wrapper">
+          <img src="../../images/property_marseille.png" class="card-img" alt="Marseille apartment Super Cadenelle">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Marseille, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Marseille apartment Super Cadenelle</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1780000">€17,80,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmq6h83rj9w1i02pndpb2ozio/" class="property-card-link signature-card group" data-region="provence" data-beds="4" data-search-info="Nestled%20within%20one%20of%20Marseille%E2%80%99s%20most%20sought-after%20residential%20lanes%2C%20just%20a%20short%20stroll%20from%20the%20sea%20and%20the%20majestic%20Ch%C3%A2teau%20Promicea%2C%20this%20contemporary%20villa%20offers%20a%20rare%20lifestyle%20opportunity%2C%20combining%20elegance%2C%20tranquillity%2C%20and%20an%20exceptional%20setting.%20Set%20on%20a%20351%20sqm%20plot%2C%20the%20property%20enjoys%20absolute%20peace%20and%20privacy%20while%20remaining%20within%20immediate%20proximity%20of%20the%20coastline.%20Offering%20approximately%20182%20sqm%20of%20living%20space%2C%20the%20villa%20features%20four%20bedrooms%2C%20each%20benefiting%20from%20its%20own%20bathroom%20or%20shower%20room%2C%20ensuring%20comfort%20and%20privacy%20for%20family%20and%20guests%20alike.%20Generous%2C%20light-filled%20interiors%20-%20including%20an%20impressive%2080%20sqm%20open-plan%20living%2C%20dining%20and%20kitchen%20area%20on%20the%20ground%20floor%20-%20reveal%20remarkable%20potential%20for%20those%20wishing%20to%20restore%20the%20property%20to%20its%20full%20splendour%20through%20a%20comprehensive%20renovation%20programme.%20The%20existing%20volumes%20and%20highly%20desirable%20location%20provide%20an%20outstanding%20foundation%20for%20the%20creation%20of%20a%20distinguished%20primary%20or%20secondary%20residence.%20Outside%2C%20a%20summer%20kitchen%20and%20a%20generous%20swimming%20pool%20further%20enhance%20the%20appeal%20of%20this%20privileged%20setting%2C%20creating%20an%20ideal%20environment%20for%20relaxation%20and%20entertaining.%20Two%20enclosed%20garages%20complete%20the%20property%2C%20offering%20both%20convenience%20and%20security.%20A%20property%20of%20significant%20potential%2C%20ideally%20suited%20to%20buyers%20seeking%20a%20renovation%20project%20in%20one%20of%20Marseille%E2%80%99s%20most%20desirable%20coastal%20neighbourhoods%2C%20just%20moments%20from%20the%20sea.">
+        <div class="card-image-wrapper">
+          <img src="../../images/property_marseille.png" class="card-img" alt="Marseille villa Corniche Roucas-Blanc">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Marseille, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Marseille villa Corniche Roucas-Blanc</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1450000">€14,50,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpzsdcdl042202qis612mb4r/" class="property-card-link signature-card group" data-region="mauritius" data-beds="5" data-search-info="Overlooking%20the%20Mauritian%20lagoon%20facing%20Le%20Morne%2C%20within%20the%20exclusive%20Legend%20Hill%20development%20in%20Rivi%C3%A8re%20Noire%2C%20Villa%20Chamarel%20embodies%20a%20refined%20vision%20of%20contemporary%20tropical%20luxury.%20Designed%20as%20an%20intimate%20residence%20fully%20open%20to%20the%20horizon%2C%20this%20exceptional%20property%20offers%20nearly%20677%20sqm%20of%20living%20space%2C%20seamlessly%20blending%20indoor%20and%20outdoor%20living.%20The%20expansive%20reception%20areas%20are%20centred%20around%20an%20elegantly%20integrated%20open-plan%20kitchen%2C%20while%20each%20of%20the%20five%20suites%20benefits%20from%20its%20own%20private%20bathroom.%20A%20dressing%20room%2C%20laundry%20room%2C%20and%20dedicated%20service%20areas%20complete%20amenities%20designed%20for%20absolute%20everyday%20comfort.%20The%20architecture%20emphasises%20generous%20proportions%2C%20natural%20light%2C%20and%20uninterrupted%20views%20across%20the%20lagoon.%20Refined%20materials%2C%20organic%20textures%2C%20and%20subtly%20reinterpreted%20Mauritian%20influences%20create%20an%20elegant%20and%20soothing%20atmosphere%20throughout.%20Outdoors%2C%20spacious%20terraces%20naturally%20extend%20the%20living%20areas%20and%20feature%20a%20spectacular%2036%20sqm%20infinity%20pool%20perfectly%20integrated%20into%20the%20tropical%20surroundings.%20From%20every%20room%2C%20panoramic%20views%20unfold%20across%20the%20lagoon%20and%20the%20iconic%20landscapes%20of%20Mauritius%E2%80%99%20west%20coast.%20The%20property%20accommodates%20up%20to%20ten%20guests%20and%20benefits%20from%20approximately%201%2C291%20sqm%20of%20landscaped%20grounds.%20Owners%20also%20enjoy%20access%20to%20the%20services%20and%20facilities%20of%20the%20Legend%20Hill%20resort%2C%20offering%20a%20level%20of%20comfort%20and%20hospitality%20comparable%20to%20the%20island%E2%80%99s%20finest%20luxury%20destinations.%20A%20rare%20address%20where%20privacy%2C%20nature%2C%20and%20sophistication%20coexist%20in%20perfect%20harmony.%205%20bedrooms%2C%205%20bathrooms%2C%20private%20pool.%20Interior%20living%20area%3A%20330.7%20m2.%20Exterior%20living%20area%3A%20346.6%20m2.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780595304/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzsdcdl042202qis612mb4r/vue_piscine_-_pool_view.jpeg.jpg" class="card-img" alt="Legend Hill - Villa Chamarel">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Black River, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Legend Hill - Villa Chamarel</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>5 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="4841000">€48,41,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpzkwgoj03gh02qip0q681nq/" class="property-card-link signature-card group" data-region="provence" data-beds="" data-search-info="Built%20in%20the%20early%2018th%20century%20and%20listed%20as%20a%20Historic%20Monument%2C%20this%20majestic%20Proven%C3%A7al%20ch%C3%A2teau%20embodies%20the%20elegance%20and%20refinement%20of%20the%20great%20aristocratic%20residences%20of%20its%20era.%20Constructed%20between%201719%20and%201720%20by%20a%20prominent%20local%20noble%20family%2C%20the%20estate%20underwent%20an%20extensive%20restoration%20programme%20during%20the%201980s%2C%20restoring%20the%20full%20splendour%20and%20grandeur%20of%20its%20historic%20heritage.%20Accessed%20via%20a%20remarkable%20pine-lined%20driveway%2C%20the%20ch%C3%A2teau%20gradually%20reveals%20itself%20at%20the%20heart%20of%20an%20exceptional%20landscaped%20setting.%20The%20estate%20extends%20over%20approximately%2015%20hectares%2C%20including%204%20hectares%20of%20officially%20recognised%20%E2%80%9CRemarkable%20Gardens%E2%80%9D%2C%20creating%20a%20rare%20and%20beautifully%20preserved%20atmosphere.%20From%20the%20principal%20fa%C3%A7ade%2C%20the%20views%20extend%20across%20the%20formal%20French%20gardens%20and%20surrounding%20countryside%2C%20enhanced%20by%20an%20ornamental%20pond%20measuring%2035%20x%2020%20metres%20which%20elegantly%20reflects%20the%20architecture%20of%20the%20ch%C3%A2teau.%20Designed%20in%20a%20classical%20style%2C%20the%20ch%C3%A2teau%20offers%20approximately%201%2C500%20sqm%20of%20living%20space%2C%20defined%20by%20grand%20proportions%20and%20beautifully%20preserved%20period%20features.%20The%20central%20section%2C%20distinguished%20by%20a%20balcony%20supported%20by%20four%20columns%20and%20topped%20with%20a%20triangular%20pediment%2C%20reinforces%20the%20noble%20character%20of%20the%20property.%20Inside%2C%20a%20spectacular%20entrance%20hall%20immediately%20conveys%20the%20scale%20and%20prestige%20of%20the%20residence%2C%20with%20impressive%20ceiling%20heights%20and%20magnificent%20windows%20flooding%20the%20interiors%20with%20natural%20light.%20The%20reception%20rooms%20unfold%20with%20elegance%2C%20including%20a%20grand%20salon%20of%20more%20than%2060%20sqm%20overlooking%20the%20formal%20gardens%2C%20a%20dining%20room%20centred%20around%20a%20monumental%20fireplace%2C%20and%20a%20beautifully%20restored%20music%20room.%20Upstairs%2C%20an%20impressive%20forty-five-metre%20gallery%20runs%20the%20full%20length%20of%20the%20ch%C3%A2teau%20and%20leads%20to%20the%20former%20reception%20bedrooms%2C%20all%20meticulously%20restored.%20The%20formal%20French%20gardens%20have%20been%20recreated%20in%20accordance%20with%20original%20historical%20plans%20and%20archival%20documents%2C%20faithfully%20preserving%20the%20spirit%20of%20the%20estate.%20Several%20outbuildings%20complete%20the%20property%3A%20-%20%20%20%20%20%20%20An%20orangery%20facing%20south-west%20with%20a%20private%20garden%2C%20ideally%20suited%20for%20private%20events%2C%20featuring%20a%20professional%20kitchen%20and%20a%20reception%20hall%20of%20approximately%20200%20sqm%20accommodating%20up%20to%20150%20seated%20guests.%20-%20%20%20%20%20%20%20Two%20independent%20guest%20houses%20of%20approximately%2090%20sqm%20and%2050%20sqm%20respectively.%20-%20%20%20%20%20%20%20Finally%2C%20the%20%E2%80%9COld%20Ch%C3%A2teau%E2%80%9D%2C%20dating%20back%20to%20the%2015th%20century%2C%20is%20now%20used%20as%20a%20secure%20garage.%20A%20truly%20exceptional%20property%20and%20a%20rare%20testament%20to%20Provence%E2%80%99s%20historic%20architectural%20heritage.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780582728/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzkwgoj03gh02qip0q681nq/dji_fly_20251103_150156_20_1762178497243_photo%20copie.JPG.jpg" class="card-img" alt="Castle in Provence">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Provence, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Castle in Provence</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>0 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="5900000">€59,00,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpzjrm8v03fb02qi2vyxxck0/" class="property-card-link signature-card group" data-region="mauritius" data-beds="" data-search-info="Sunset%20views%20%26amp%3B%20tropical%20living.%20The%20villa%20type%20W%20embodies%20the%20essence%20of%20tropical%20elegance.%20Designed%20around%20a%20generous%20outdoor%20living%20space%2C%20it%20offers%20the%20perfect%20setting%20to%20enjoy%20long%2C%20sun-filled%20days%20and%20unforgettable%20sunsets%20over%20the%20west%20coast.%20A%20seamless%20blend%20of%20indoor%20and%20outdoor%20living%20creates%20a%20relaxed%20yet%20sophisticated%20lifestyle.%20Key%20features%20%3A%20-%20%20%20%20%20%20%20a%20design%20naturally%20protected%20from%20prevailing%20winds%2C%20ensuring%20year-round%20comfort%2C%20-%20%20%20%20%20%20%20abundant%20natural%20light%20enhancing%20the%20villa%E2%80%99s%20open%20and%20airy%20feel%2C%20-%20%20%20%20%20%20%20panoramic%20views%20over%20the%20golf%20course%20and%20the%20ocean%2C%20with%20spectacular%20sunset%20backdrops.%20Treated%20floor%20area%3A%20177%20sqm.%20Gross%20built%20area%3A%20430%20sqm.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780580826/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzjrm8v03fb02qi2vyxxck0/NEW-%20EXTERIOR.jpg.jpg" class="card-img" alt="Harmonie Golf &amp; Beach Estate - Villa W">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Black River, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Harmonie Golf &amp; Beach Estate - Villa W</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>0 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="3468000">€34,68,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpzjj33w03el02qiqg69mg1c/" class="property-card-link signature-card group" data-region="mauritius" data-beds="" data-search-info="Immerse%20in%20nature%E2%80%99s%20splendour.%20The%20villa%20type%20S%20is%20an%20ode%20to%20nature%20in%20its%20purest%20form.%20Generously%20proportioned%20and%20thoughtfully%20designed%2C%20it%20offers%20a%20serene%20and%20immersive%20living%20experience%2C%20ideal%20for%20those%20seeking%20to%20reconnect%20with%20what%20truly%20matters.%20Surrounded%20by%20breathtaking%20landscapes%2C%20it%20is%20a%20sanctuary%20to%20unwind%20and%20share%20meaningful%20moments%20with%20loved%20ones.%20Key%20features%20%3A%20-%20%20%20%20%20%20%20spectacular%2C%20uninterrupted%20views%20over%20the%20ocean%20and%20the%20iconic%20Le%20Morne%20peninsula%2C%20-%20%20%20%20%20%20%20soft%2C%20natural%20light%20enhancing%20the%20villa%E2%80%99s%20warm%20and%20soothing%20atmosphere%2C%20-%20%20%20%20%20%20%20the%20gentle%20caress%20of%20south-east%20trade%20winds%2C%20bringing%20freshness%20and%20comfort%20year-round.%20Treated%20floor%20area%3A%20204%20sqm.%20Gross%20built%20area%3A%20507%20sqm.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780580439/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzjj33w03el02qiqg69mg1c/NEW-MASTERBEDROOM-S.jpg.jpg" class="card-img" alt="Harmonie Golf &amp; Beach Estate - Villa S">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Black River, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Harmonie Golf &amp; Beach Estate - Villa S</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>0 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="3396000">€33,96,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpzd7sth02ur02qi547jp62d/" class="property-card-link signature-card group" data-region="mauritius" data-beds="" data-search-info="Embrace%20La%20Dolce%20Vita.%20Designed%20to%20offer%20both%20generous%20space%20and%20refined%20privacy%2C%20the%20villa%20type%20N%20is%20an%20invitation%20to%20fully%20embrace%20the%20Mauritian%20art%20of%20living.%20Bathed%20in%20natural%20light%2C%20it%20creates%20the%20perfect%20setting%20to%20share%20precious%20moments%20in%20a%20serene%2C%20sun-drenched%20environment.%20Key%20features%20%3A%20-%20%20%20%20%20%20%20stunning%20panoramic%20views%20over%20the%20ocean%2C%20the%20golf%20course%20and%20the%20iconic%20Tourelle%20of%20Tamarin%2C%20-%20%20%20%20%20%20%20a%20beautifully%20designed%20central%20courtyard%2C%20conceived%20as%20a%20true%20green%20sanctuary%20at%20the%20heart%20of%20the%20villa%2C%20-%20%20%20%20%20%20%20an%20ideal%20orientation%2C%20naturally%20sheltered%20from%20prevailing%20winds%20for%20optimal%20comfort.%20Treated%20floor%20area%3A%20169%20sqm.%20Gross%20built%20area%3A%20401%20sqm.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780569831/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpzd7sth02ur02qi547jp62d/NEW%20-%20OUTDOOR%20VIEW.jpg.jpg" class="card-img" alt="Harmonie Golf &amp; Beach Estate - Villa N">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Black River, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Harmonie Golf &amp; Beach Estate - Villa N</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>0 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="3107000">€31,07,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpyolcp600nv02qi9x693c2q/" class="property-card-link signature-card group" data-region="provence" data-beds="" data-search-info="Set%20within%20an%20unspoilt%20natural%20environment%20on%20a%20plateau%20overlooking%20the%20renowned%20landscapes%20of%20the%20Rh%C3%B4ne%20Valley%2C%20this%20property%20enjoys%20a%20privileged%20location%20close%20to%20some%20of%20the%20region%E2%80%99s%20most%20iconic%20historical%20landmarks.%20Just%20minutes%20from%20Uz%C3%A8s%20and%20the%20Pont-du-Gard%2C%20the%20estate%20also%20benefits%20from%20excellent%20accessibility%2C%20approximately%2030%20minutes%20from%20Avignonand%20its%20TGV%20station%2C%20and%2045%20minutes%20from%20N%C3%AEmes%20Airport.%20The%20estate%20features%20an%20impressive%2094-hectare%20vineyard%20arranged%20in%20a%20single%20contiguous%20holding%20around%20the%20property%E2%80%99s%20buildings%2C%20creating%20a%20rare%20and%20highly%20sought-after%20sense%20of%20unity%20and%20operational%20coherence.%20The%20vineyard%20includes%2037%20hectares%20under%20the%20C%C3%B4tes-du-Rh%C3%B4ne%20Villages%20appellation%2C%2040%20hectares%20in%20Laudun%20and%20a%20further%203%20hectares%20in%20Lirac%2C%20benefiting%20from%20complementary%20and%20diverse%20terroirs.%20This%20rich%20geological%20diversity%20provides%20ideal%20conditions%20for%20producing%20wines%20of%20character%20and%20quality%2C%20expressing%20the%20full%20potential%20of%20the%20land.%20Managed%20using%20sustainable%20farming%20practices%2C%20the%20estate%20embraces%20a%20thoughtful%20approach%20that%20respects%20its%20natural%20surroundings%20while%20combining%20heritage%2C%20authenticity%20and%20outstanding%20viticultural%20potential.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780528505/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpyolcp600nv02qi9x693c2q/CHATEAU%20ST%20MAURICE%20%283%29%20copie.jpg.jpg" class="card-img" alt="Côtes-du-Rhône wine estate">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Provence, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Côtes-du-Rhône wine estate</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>0 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="5500000">€55,00,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpyb7qbe03po02s8jv0de9cm/" class="property-card-link signature-card group" data-region="provence" data-beds="5" data-search-info="Between%20the%20Dentelles%20de%20Montmirail%20and%20Mont%20Ventoux%2C%20at%20the%20heart%20of%20one%20of%20Provence%E2%80%99s%20most%20iconic%20landscapes%2C%20this%20beautifully%20renovated%20farmhouse%20enjoys%20a%20privileged%20setting%20within%20an%20estate%20of%20approximately%20three%20hectares%2C%20including%20nearly%20two%20hectares%20of%20vineyards.%20Positioned%20centrally%20within%20its%20grounds%2C%20the%20property%20benefits%20from%20particularly%20remarkable%20open%20views%20across%20the%20surrounding%20countryside%20and%20mountain%20scenery.%20Meticulously%20restored%20throughout%2C%20the%20farmhouse%20has%20preserved%20the%20authentic%20spirit%20of%20the%20property%20while%20incorporating%20an%20exceptional%20level%20of%20modern%20comfort.%20The%20renovation%20fully%20respects%20the%20codes%20of%20traditional%20Proven%C3%A7al%20architecture%2C%20showcasing%20original%20terracotta%20floors%2C%20French-style%20ceilings%2C%20exposed%20stonework%2C%20and%20warm%20light-filled%20volumes.%20Offering%20approximately%20300%20sqm%20of%20living%20space%20across%20two%20levels%2C%20the%20property%20comprises%20five%20bedrooms%20and%20five%20bathrooms%2C%20including%20one%20with%20a%20bathtub.%20The%20ground%20floor%20features%20a%20bedroom%20with%20en-suite%20shower%20room%20currently%20used%20as%20a%20studio%2C%20an%20elegant%20kitchen%20opening%20onto%20the%20dining%20room%20with%20direct%20access%20to%20a%20shaded%20terrace%2C%20a%20utility%2Flaundry%20room%2C%20and%20a%20vaulted%20cellar%20located%20on%20the%20lower%20ground%20floor.%20The%20living%20room%2C%20enhanced%20by%20an%20insert%20fireplace%20and%20large%20floor-to-ceiling%20windows%2C%20extends%20into%20a%20spacious%20office%20of%20approximately%2026%20sqm.%20Upstairs%2C%20a%20generous%20principal%20suite%20with%20dressing%20room%20spans%20approximately%2045%20sqm%2C%20accompanied%20by%20three%20additional%20large%20bedrooms%2C%20each%20benefiting%20from%20its%20own%20bathroom%20or%20shower%20room.%20An%20attic%20space%20of%20approximately%2027%20sqm%20completes%20the%20upper%20floor.%20The%20landscaped%20grounds%20have%20been%20carefully%20designed%20with%20local%20Mediterranean%20species%2C%20productive%20olive%20trees%2C%20a%20vegetable%20garden%2C%20and%20several%20intimate%20outdoor%20living%20areas%20creating%20a%20warm%20and%20welcoming%20atmosphere.%20A%204%20x%2010%20metre%20swimming%20pool%20blends%20harmoniously%20into%20the%20preserved%20surroundings.%20The%20property%20also%20benefits%20from%20a%20substantial%20enclosed%20outbuilding%20of%20approximately%20170%20sqm%2C%20complemented%20by%20two%20covered%20areas%20and%20distinguished%20by%20its%20former%20dovecote%2C%20adding%20further%20character%20to%20the%20estate.%20An%20ideal%20property%20for%20a%20large%20family%20residence%20or%20a%20high-end%20hospitality%20project%20in%20the%20heart%20of%20Provence.%20Located%20just%20minutes%20from%20Caromb%20and%20its%20amenities%2C%20and%20approximately%2025%20minutes%20from%20Avignon%20and%20its%20TGV%20station.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1780525698/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpyb7qbe03po02s8jv0de9cm/dji_fly_20260423_151506_190_1776948907099_photo%20copie.jpeg.jpg" class="card-img" alt="Caromb renovated farmhouse">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Caromb, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Caromb renovated farmhouse</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>5 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1750000">€17,50,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpiufe7t00og02p6md73i0ab/" class="property-card-link signature-card group" data-region="provence" data-beds="4" data-search-info="Just%20a%20short%20walk%20from%20the%20historic%20centre%20of%20Cucuron%2C%20one%20of%20the%20most%20iconic%20villages%20of%20the%20southern%20Luberon%2C%20this%20property%20enjoys%20a%20rare%20setting%20combining%20vineyards%2C%20Proven%C3%A7al%20light%2C%20and%20open%20views%20across%20the%20surrounding%20countryside.%20Rich%20in%20history%20and%20lively%20throughout%20the%20year%2C%20Cucuron%20is%20renowned%20for%20its%20authenticity%2C%20preserved%20heritage%2C%20renowned%20restaurants%2C%20and%20immediate%20proximity%20to%20Lourmarin%2C%20Ansouis%2C%20and%20the%20region%E2%80%99s%20most%20sought-after%20villages.%20The%20estate%20extends%20over%20approximately%201.6%20hectares%20across%20several%20parcels%2C%20within%20a%20peaceful%20and%20intimate%20environment%20accessible%20on%20foot%20from%20the%20village%20through%20the%20vineyards.%20Built%20during%20the%201970s%2C%20the%20house%20combines%20modernist%20influences%20with%20traditional%20Proven%C3%A7al%20architectural%20elements%2C%20including%20tiled%20roofs%20enhanced%20by%20classic%20g%C3%A9noise%20detailing.%20Positioned%20in%20an%20elevated%20setting%20at%20the%20heart%20of%20the%20land%2C%20the%20property%20enjoys%20particularly%20beautiful%20views%20over%20the%20village%20and%20the%20surrounding%20Luberon%20landscape.%20Bordered%20by%20mature%20pine%20trees%2C%20the%20terraces%20feature%20a%20swimming%20pool%20and%20an%20elegant%20orangery%20used%20as%20a%20summer%20relaxation%20area%2C%20giving%20the%20property%20a%20distinctive%20and%20preserved%20atmosphere.%20Recently%20renovated%2C%20the%20house%20has%20benefited%20from%20upgraded%20openings%20and%20a%20partial%20reconfiguration%20of%20the%20interior%20spaces.%20The%20main%20entrance%20is%20centred%20around%20a%20spiral%20staircase%20leading%20to%20the%20upper%20floor%2C%20while%20the%20open-plan%20living%20areas%20-%20kitchen%2C%20dining%20room%2C%20and%20lounge%20-%20have%20been%20carefully%20designed%20to%20combine%20flow%20and%20conviviality.%20The%20ground%20floor%20includes%20a%20spacious%20principal%20suite%20along%20with%20two%20additional%20bedrooms.%20Upstairs%2C%20a%20large%20study%20with%20water%20point%20and%20access%20to%20convertible%20attic%20space%20offers%20further%20development%20potential.%20Distinctive%20triangular%20openings%20introduce%20abundant%20natural%20light%20and%20provide%20an%20original%20architectural%20signature.%20The%20lower%20level%2C%20accessible%20directly%20from%20outside%20at%20ground%20level%2C%20comprises%20two%20large%20rooms%20that%20could%20easily%20be%20converted%20into%20independent%20accommodation%20or%20additional%20reception%20spaces.%20The%20property%20also%20benefits%20from%20a%20large%20barn%20and%20two%20open-sided%20outbuildings.%20At%20the%20lower%20part%20of%20the%20land%2C%20the%20equestrian%20facilities%20include%20an%20arena%20suitable%20for%20both%20training%20and%20leisure%20riding.%20This%20area%20could%20also%20accommodate%20an%20agricultural%20project%20such%20as%20an%20olive%20grove%20or%20French%20almond%20cultivation.%20A%20property%20with%20significant%20potential%2C%20offering%20tranquillity%2C%20privacy%2C%20and%20an%20exceptional%20quality%20of%20life%20within%20one%20of%20the%20Luberon%E2%80%99s%20most%20desirable%20settings.%20We%20particularly%20appreciate%3A%20the%20immediate%20proximity%20to%20the%20village%2C%20the%20beauty%20of%20the%20grounds%2C%20the%20open%20views%2C%20the%20complete%20tranquillity%2C%20and%20the%20overall%20development%20potential%20of%20the%20estate.%20Aix-en-Provence%20is%20approximately%2045%20minutes%20away%2C%20Marseille-Provence%20international%20airport%20around%2050%20minutes%2C%20and%20the%20village%20can%20be%20reached%20on%20foot%20within%2015%20minutes.%20Energy%20rate%20F379%20GES%20F92.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="../../images/property_cucuron.png" class="card-img" alt="Cucuron property in an exceptional setting">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Cucuron, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Cucuron property in an exceptional setting</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="950000">€9,50,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpfa99yq00ho02og8bnjk0cz/" class="property-card-link signature-card group" data-region="provence" data-beds="7" data-search-info="Just%20minutes%20from%20Lourmarin%2C%20in%20one%20of%20the%20most%20sought-after%20areas%20of%20the%20southern%20Luberon%2C%20this%20character%20property%20enjoys%20an%20exceptional%20natural%20setting%20combining%20rolling%20hills%2C%20Proven%C3%A7al%20light%2C%20and%20far-reaching%20countryside%20views.%20Located%20in%20the%20highly%20desirable%20village%20of%20Vaugines%2C%20the%20estate%20benefits%20from%20a%20rare%20elevated%20position%20within%20a%20peaceful%20and%20preserved%20environment.%20Set%20on%20approximately%202.5%20hectares%20of%20land%2C%20the%20property%20offers%20around%20400%20sqm%20of%20living%20space%20centred%20around%20an%20authentic%20historic%20structure.%20Originally%20restored%20during%20the%201970s%20from%20a%20former%20ruin%20by%20the%20current%20owners%2C%20the%20residence%20today%20retains%20a%20remarkable%20architectural%20foundation%20with%20significant%20potential%20for%20reinterpretation.%20Partially%20stripped%20of%20its%20interior%20fittings%2C%20the%20house%20now%20requires%20comprehensive%20renovation%20in%20order%20to%20fully%20reveal%20its%20elegance%20and%20long-term%20value.%20The%20existing%20volumes%20allow%20for%20a%20thoughtful%20redistribution%20of%20space%2C%20whether%20as%20a%20substantial%20family%20residence%20or%20as%20several%20independent%20living%20units.%20Original%20features%20have%20been%20preserved%20throughout%2C%20including%20stone%20walls%2C%20exposed%20beams%2C%20generous%20ceiling%20heights%2C%20vaulted%20rooms%2C%20and%20an%20original%20fireplace%2C%20all%20contributing%20to%20the%20distinctive%20historical%20character%20of%20the%20property.%20Set%20apart%20from%20the%20main%20building%2C%20the%20swimming%20pool%20enjoys%20exceptional%20privacy%20and%20commands%20magnificent%20views%20over%20the%20surrounding%20landscape.%20This%20property%20represents%20a%20genuine%20opportunity%20for%20enhancement%20in%20an%20area%20where%20authentic%20renovation%20projects%20of%20this%20quality%20are%20becoming%20increasingly%20rare.%20The%20asking%20price%20reflects%20the%20renovation%20work%20required%20to%20achieve%20the%20level%20of%20comfort%20and%20finish%20expected%20within%20this%20sought-after%20part%20of%20the%20Luberon%2C%20offering%20substantial%20long-term%20value%20potential.%20We%20particularly%20appreciate%3A%20the%20highly%20desirable%20location%2C%20the%20quality%20of%20the%20natural%20surroundings%2C%20the%20panoramic%20views%2C%20the%20generous%20volumes%2C%20and%20the%20overall%20redevelopment%20potential.%20Aix-en-Provence%20TGV%20station%20is%20approximately%2050%20minutes%20away%2C%20with%20Marseille-Provence%20International%20Airport%20reachable%20in%20around%20one%20hour.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1782233278/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpfa99yq00ho02og8bnjk0cz/3%C3%88ME%20MAISON_STONE%20INVESTMENT__MG_2006-HDR.jpg.jpg" class="card-img" alt="Vaugines property with high potential">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Vaugines, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Vaugines property with high potential</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>7 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="980000">€9,80,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpeo2zox005e02ogisbpuecr/" class="property-card-link signature-card group" data-region="mauritius" data-beds="4" data-search-info="Overlooking%20breathtaking%20panoramic%20views%20of%20the%20ocean%20and%20lush%20tropical%20surroundings%2C%20the%20two%20penthouses%20at%20Blue%20Vista%20offer%20an%20exclusive%20living%20experience%20combining%20elegance%2C%20privacy%2C%20and%20refined%20island%20living.%20Ideally%20located%20within%20the%20preserved%20setting%20of%20the%20Marguery%20Plantation%20in%20Rivi%C3%A8re%20Noire%2C%20they%20enjoy%20a%20rare%20and%20privileged%20environment%20reserved%20for%20a%20select%20few.%20Designed%20as%20exceptional%20residences%2C%20these%20penthouses%20stand%20out%20for%20their%20generous%20volumes%2C%20abundant%20natural%20light%2C%20and%20seamless%20integration%20into%20their%20surroundings.%20The%20refined%20and%20open-plan%20interiors%20flow%20effortlessly%20onto%20expansive%20terraces%2C%20creating%20a%20harmonious%20indoor-outdoor%20lifestyle.%20Each%20penthouse%20features%20a%20private%20pool%2C%20both%20discreet%20and%20elegant%2C%20offering%20the%20perfect%20setting%20for%20relaxation%20while%20overlooking%20the%20horizon.%20The%20layout%20has%20been%20carefully%20designed%20to%20create%20a%20warm%20and%20inviting%20atmosphere%2C%20ideal%20for%20entertaining%20family%20and%20friends%20in%20a%20setting%20that%20is%20both%20intimate%20and%20prestigious.%20The%20living%20area%2C%20conceived%20as%20the%20heart%20of%20the%20residence%2C%20extends%20naturally%20onto%20a%20spacious%20terrace%2C%20providing%20an%20exceptional%20vantage%20point%20to%20enjoy%20the%20West%20Coast%E2%80%99s%20iconic%20sunsets%20before%20transitioning%20into%20serene%20evenings%20under%20the%20stars.%20Combining%20high-end%20finishes%2C%20stunning%20views%2C%20and%20a%20truly%20exceptional%20environment%2C%20these%20penthouses%20represent%20a%20rare%20opportunity%20to%20own%20a%20unique%20property%20in%20one%20of%20Mauritius%E2%80%99%20most%20sought-after%20locations.%20Total%20living%20area%3A%20294%20sqm%20(169%20sqm%20internal%20%2B%20125%20sqm%20external).%204%20en-suite%20bedrooms.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1779318508/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpeo2zox005e02ogisbpuecr/20240421_M86%20-%20Penthouse%20Terrace%20HR.jpg.jpg" class="card-img" alt="Blue Vista - Penthouse">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Peyrebere, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Blue Vista - Penthouse</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="2575000">€25,75,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmpen0wif004902ogynye7d2s/" class="property-card-link signature-card group" data-region="mauritius" data-beds="4" data-search-info="Overlooking%20an%20exceptional%20natural%20setting%2C%20the%20four%20Blue%20Vista%20villas%20offer%20breathtaking%20panoramic%20views%20over%20the%20ocean%2C%20inviting%20residents%20to%20experience%20a%20rare%20lifestyle%20where%20luxury%2C%20serenity%2C%20and%20nature%20seamlessly%20come%20together.%20Ideally%20located%20within%20the%20prestigious%20Marguery%20Plantation%20in%20Rivi%C3%A8re%20Noire%2C%20they%20benefit%20from%20a%20preserved%20and%20highly%20sought-after%20environment%2C%20renowned%20for%20its%20tranquility%20and%20authentic%20beauty.%20Each%20villa%20has%20been%20conceived%20as%20a%20true%20tropical%20retreat%2C%20elegantly%20integrated%20into%20its%20surroundings%20through%20contemporary%20architecture%20defined%20by%20clean%20lines%20and%20carefully%20selected%20materials.%20Expansive%20openings%20and%20a%20strong%20emphasis%20on%20transparency%20allow%20natural%20light%20to%20flow%20throughout%20the%20day%2C%20while%20offering%20uninterrupted%20views%20of%20the%20ocean%20and%20lush%20landscape.%20The%20generous%20outdoor%20areas%20extend%20the%20living%20spaces%20onto%20wide%20terraces%2C%20a%20private%20swimming%20pool%2C%20and%20a%20landscaped%20garden%20featuring%20local%20flora%2C%20creating%20a%20unique%20sensory%20atmosphere%20infused%20with%20the%20scents%20and%20spirit%20of%20the%20island.%20At%20sunset%2C%20the%20villas%20transform%20into%20an%20intimate%20and%20warm%20sanctuary%2C%20providing%20the%20perfect%20setting%20for%20unforgettable%20evenings%2C%20whether%20relaxing%20or%20entertaining%2C%20against%20the%20backdrop%20of%20the%20West%20Coast%E2%80%99s%20iconic%20sunsets.%20Designed%20for%20a%20discerning%20clientele%2C%20these%20residences%20combine%20generous%20volumes%2C%20high-end%20finishes%2C%20and%20seamless%20indoor-outdoor%20living%2C%20offering%20an%20exclusive%20lifestyle%20in%20one%20of%20Mauritius%E2%80%99%20most%20desirable%20locations.%20Total%20living%20area%3A%20468%20sqm%20(213%20sqm%20internal%20%2B%20255%20sqm%20external).%204%20en-suite%20bedrooms.">
+        <div class="card-image-wrapper">
+          
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Peyrebere, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Blue Vista - Villa</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="2900000">€29,00,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmp9xu8u1006n02pkztkn0kod/" class="property-card-link signature-card group" data-region="provence" data-beds="" data-search-info="Nestled%20between%20Uz%C3%A8s%20and%20Avignon%2C%20in%20the%20heart%20of%20the%20Rh%C3%B4ne%20Valley%2C%20this%20remarkable%20169-hectare%20rural%20estate%20enjoys%20an%20exceptional%20setting%20entirely%20sheltered%20from%20visual%20or%20noise%20disturbance.%20Set%20on%20a%20vast%20plateau%20rising%20to%20nearly%20400%20metres%20above%20sea%20level%2C%20the%20estate%20unfolds%20across%20rolling%20vineyards%2C%20woodland%20and%20unspoilt%20natural%20landscapes%2C%20offering%20far-reaching%20views%20over%20the%20surrounding%20valleys%20and%20a%20rich%20biodiversity.%20A%20true%20land%20reserve%2C%20the%20property%20includes%20more%20than%20100%20hectares%20of%20vineyards%20classified%20under%20the%20C%C3%B4tes-du-Rh%C3%B4ne%20Villages%20and%20C%C3%B4tes-du-Rh%C3%B4ne%20appellations%2C%20benefiting%20from%20a%20terroir%20renowned%20for%20its%20quality%20and%20potential.%20Surrounded%20by%20woodland%20and%20hillside%20vines%2C%20the%20estate%20offers%20a%20particularly%20preserved%20environment%2C%20ideally%20suited%20to%20a%20variety%20of%20projects%20including%20wine%20production%2C%20truffle%20cultivation%2C%20equestrian%20activities%2C%20livestock%20farming%20or%20a%20private%20hunting%20estate.%20At%20the%20heart%20of%20the%20property%2C%20accessed%20via%20a%20private%20track%20crossing%20the%20estate%2C%20stands%20a%20historic%20ch%C3%A2teau%20of%20approximately%20400%20sqm%20set%20within%20landscaped%20grounds%20of%20around%205%2C000%20sqm.%20Originally%20a%20fortified%20farmhouse%20dating%20back%20to%20the%20Wars%20of%20Religion%20and%20later%20transformed%20during%20the%2019th%20century%2C%20the%20property%20retains%20a%20rare%20historical%20character%20and%20a%20truly%20distinctive%20atmosphere.%20Currently%20arranged%20as%20two%20separate%20living%20quarters%2C%20one%20of%20which%20is%20already%20habitable%20and%20enjoys%20commanding%20views%20over%20the%20surrounding%20countryside%2C%20the%20estate%20offers%20outstanding%20renovation%20potential%20for%20the%20creation%20of%20an%20elegant%20family%20residence%2C%20a%20prestigious%20hospitality%20project%20or%20an%20exceptional%20private%20retreat.%20Wrought-iron%20gates%2C%20stone%20walls%2C%20outbuildings%20and%20former%20agricultural%20barns%20totalling%20approximately%20300%20sqm%20further%20enhance%20the%20authenticity%20and%20charm%20of%20the%20property.%20A%20rare%20and%20peaceful%20estate%20of%20remarkable%20character%2C%20ideally%20located%20close%20to%20the%20most%20sought-after%20villages%20and%20cultural%20landmarks%20of%20the%20Gard%20and%20Vaucluse%20regions.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1779032331/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmp9xu8u1006n02pkztkn0kod/dji_fly_20250915_150954_662_1758017003805_photo.jpg.jpg" class="card-img" alt="Vineyard between Uzès et Avignon">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Provence, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Vineyard between Uzès et Avignon</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>0 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="2200000">€22,00,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmp3vii8w00fj02s63g67njci/" class="property-card-link signature-card group" data-region="mauritius" data-beds="3" data-search-info="Sitting%20on%20generous%20plots%20in%20a%20quiet%20cul-de-sac%2C%20the%20Type%20B%20properties%20offer%203%20ensuite%20bedrooms%20plus%20an%20office%2Fspare%20bedroom%20as%20standard%2C%20with%20generous%20and%20well%20laid%20out%20internal%20areas%20that%20optimize%20views%20into%20a%20protected%20nature%20area.%20Elegant%20open%20living%20spaces%20have%20been%20designed%20to%20connect%20seamlessly%20with%20spacious%20terraces%20and%20a%20private%20pool%20with%20integrated%20sundeck.%20Generous%20ensuite%20bedrooms%20have%20built-in%20wardrobes%20and%20access%20to%20private%20terraces%20or%20balconies.%20Each%20property%20is%20offered%20with%20a%20full%20range%20of%20bespoke%20options%20available%20to%20suit%20the%20interests%20and%20needs%20of%20owners%2C%20including%3A%20extended%20swimming%20pool%2C%20covered%20pergola%20on%20pool%20terrace%2C%20custom%20fitted%20outdoor%20kitchen%2C%20BBQ%20%26amp%3B%20bar%20area%2C%20enclosed%20and%20automated%20garage%2C%20lower%20ground%20bedroom%20annex%2C%20office%20and%20storage%2C%20material%20and%20finishing%20upgrades.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778665656/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmp3vii8w00fj02s63g67njci/V7-R4%20Type%20B.jpg.jpg" class="card-img" alt="Valriche by YOO - Villa Type B">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Bel Ombre, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Valriche by YOO - Villa Type B</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>3 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1280000">€12,80,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmp3ts6mm00ca02s6yx3xalgv/" class="property-card-link signature-card group" data-region="mauritius" data-beds="4" data-search-info="Within%20the%20intimate%20Palmaris%20estate%2C%20these%20villas%20have%20been%20conceived%20as%20true%20tropical%20retreats%2C%20where%20privacy%2C%20natural%20light%2C%20and%20lush%20surroundings%20combine%20to%20create%20a%20deeply%20serene%20lifestyle.%20Each%20residence%20is%20thoughtfully%20arranged%20around%20landscaped%20gardens%20designed%20to%20preserve%20complete%20tranquillity%20and%20discretion.%20Once%20inside%2C%20the%20interiors%20immediately%20convey%20a%20sense%20of%20calm%2C%20within%20an%20elegant%20atmosphere%20fully%20connected%20to%20the%20surrounding%20greenery.%20The%20architecture%20harmoniously%20blends%20contemporary%20lines%20with%20subtle%20Mauritian%20vernacular%20influences.%20Natural%20materials%2C%20refined%20finishes%2C%20and%20distinctive%20pitched%20roofs%20give%20the%20villas%20a%20warm%20and%20timeless%20identity.%20The%20living%20spaces%20have%20been%20designed%20to%20encourage%20seamless%20indoor-outdoor%20living.%20Generous%20lounges%20open%20naturally%20onto%20expansive%20sunlit%20terraces%2C%20inviting%20residents%20to%20fully%20embrace%20the%20tropical%20climate%20and%20the%20relaxed%20Mauritian%20way%20of%20life%2C%20whether%20as%20a%20primary%20residence%20or%20a%20holiday%20retreat.%20The%20kitchens%20combine%20contemporary%20aesthetics%20with%20everyday%20functionality%2C%20with%20particular%20attention%20given%20to%20the%20quality%20of%20materials%20and%20the%20durability%20of%20the%20finishes.%20Every%20detail%20contributes%20to%20an%20elegant%2C%20discreet%2C%20and%20comfortable%20residential%20experience.%20These%20villas%20embody%20a%20refined%20vision%20of%20island%20luxury%2C%20centred%20around%20space%2C%20tranquillity%2C%20and%20an%20enduring%20connection%20with%20nature.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1781422977/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmp3ts6mm00ca02s6yx3xalgv/Palmaris_Villa_Vue%20ext%C3%A9rieurejpg.jpg.jpg" class="card-img" alt="Palmaris - Villa">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Palmar, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Palmaris - Villa</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1350000">€13,50,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmp3kyhssaq5c02oz1zooynl0/" class="property-card-link signature-card group" data-region="provence" data-beds="6" data-search-info="Set%20within%20a%20remarkable%20natural%20environment%20in%20the%20Vaucluse%20region%2C%20this%20elegant%20character%20property%20extends%20to%20approximately%20450%20sqm%2C%20including%20around%20390%20sqm%20of%20living%20space%2C%20at%20the%20heart%20of%20a%20beautifully%20landscaped%202.4-hectare%20estate.%20Enjoying%20an%20atmosphere%20of%20complete%20tranquillity%2C%20the%20property%20offers%20a%20rare%20setting%20combining%20Mediterranean%20species%2C%20Roman%20remains%2C%20and%20majestic%20views%20of%20Mont%20Ventoux.%20The%20grounds%20also%20include%20olive%20trees%20and%20an%20orchard%2C%20fully%20contributing%20to%20the%20authentic%20Proven%C3%A7al%20charm%20of%20the%20estate.%20The%20residence%20is%20arranged%20over%20two%20spacious%20levels.%20The%20ground%20floor%20features%20a%20kitchen%20with%20utility%20room%2C%20a%20laundry%2Fstorage%20room%2C%20a%20TV%20lounge%2C%20and%20an%20impressive%20main%20reception%20room%20enhanced%20by%20remarkable%20historic%20pillars%20and%20a%20character%20fireplace.%20Several%20outbuildings%2C%20including%20a%20garage%20and%20attic%20spaces%2C%20complete%20this%20level.%20Upstairs%2C%20the%20sleeping%20quarters%20comprise%20six%20bedrooms%20and%20four%20shower%20rooms%2C%20along%20with%20a%20dressing%20room%20and%20a%20study%20adjoining%20the%20principal%20suite.%20Outdoors%2C%20a%20summer%20kitchen%20allows%20full%20enjoyment%20of%20long%20Proven%C3%A7al%20evenings%20overlooking%20the%20Dentelles%20de%20Montmirail%2C%20while%20the%20swimming%20pool%20blends%20harmoniously%20into%20the%20preserved%20surroundings.%20Authentic%2C%20peaceful%2C%20and%20discreet%2C%20this%20property%20also%20offers%20excellent%20potential%20for%20the%20development%20of%20a%20hospitality%20activity%2C%20subject%20to%20the%20necessary%20administrative%20approvals.%20Energy%20rate%20E%20GES%20E.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778647925/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmp3kyhssaq5c02oz1zooynl0/015%20.jpg.jpg" class="card-img" alt="Caromb character property">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Caromb, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Caromb character property</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>6 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1600000">€16,00,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmp28eb75031e02nx3v7628kb/" class="property-card-link signature-card group" data-region="mauritius" data-beds="3" data-search-info="The%20type%20A%20properties%20offer%203%20ensuite%20bedrooms%20as%20standard%2C%20with%20generous%20and%20well%20laid%20out%20internal%20areas%20that%20optimize%20views%20into%20a%20protected%20nature%20area.%20Elegant%20open%20living%20spaces%20have%20been%20designed%20to%20connect%20seamlessly%20with%20spacious%20terraces%20and%20a%20private%20pool%20with%20integrated%20sundeck.%20Generous%20ensuite%20bedrooms%20have%20built-in%20wardrobes%20and%20access%20to%20private%20terraces%20or%20balconies.%20Each%20property%20is%20offered%20with%20a%20full%20range%20of%20bespoke%20options%20available%20to%20suit%20the%20interests%20and%20needs%20of%20owners%2C%20including%3A%20extended%20swimming%20pool%2C%20covered%20pergola%20on%20pool%20terrace%2C%20custom%20fitted%20outdoor%20kitchen%2C%20BBQ%20%26amp%3B%20bar%20area%2C%20enclosed%20and%20automated%20garage%2C%20lower%20ground%20bedroom%20annex%2C%20office%20and%20storage%2C%20material%20and%20finishing%20upgrades.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1778570766/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmp28eb75031e02nx3v7628kb/VBY%20-%20Masterplan.jpg.jpg" class="card-img" alt="Valriche by YOO - Villa Type A">
+          <div class="flag-strip flag-mu">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+              <div class="flag-strip-segment segment-4"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Bel Ombre, Mauritius
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Valriche by YOO - Villa Type A</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>3 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>Mauritius</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1128000">€11,28,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmordbv3z002m02s9onef3tpi/" class="property-card-link signature-card group" data-region="provence" data-beds="5" data-search-info="A%20charming%20property%20in%20the%20heart%20of%20the%20Luberon%2C%20located%20in%20Vaugines%2C%20just%20moments%20from%20Lourmarin%2C%20in%20one%20of%20the%20region%E2%80%99s%20most%20sought-after%20areas.%20This%20elegant%20character%20home%20is%20immediately%20appealing%20for%20its%20authenticity%20and%20its%20exceptionally%20peaceful%20setting.%20Set%20in%20a%20slightly%20elevated%20position%2C%20the%20property%20enjoys%20panoramic%20views%20stretching%20all%20the%20way%20to%20Sainte-Victoire.%20The%20ground%20floor%20features%20a%20spacious%20living%20room%20with%20a%20fireplace%2C%20a%20welcoming%20kitchen%2C%20a%20cosy%20sitting%20room%2C%20and%20a%20master%20suite%20opening%20onto%20a%20south-facing%20shaded%20terrace.%20The%20former%20garage%2C%20currently%20being%20converted%2C%20offers%20additional%20potential%20to%20create%20an%20independent%20living%20space%20or%20a%20studio%2C%20possibly%20connected%20to%20the%20main%20living%20room.%20Upstairs%2C%20four%20bedrooms%20comfortably%20accommodate%20family%20and%20guests%20in%20a%20warm%20and%20inviting%20atmosphere.%20Below%20the%20house%2C%20a%20generously%20sized%20swimming%20pool%20invites%20relaxation%20in%20a%20private%2C%20green%20setting.%20A%20pine%20grove%20and%20an%20olive%20orchard%20with%20around%20forty%20trees%20complete%20this%20peaceful%20haven%2C%20nestled%20in%20the%20heart%20of%20authentic%2C%20sun-drenched%20Provence.%20A%20rare%20property%20combining%20charm%2C%20tranquillity%2C%20and%20potential%2C%20ideal%20as%20both%20a%20primary%20residence%20and%20a%20holiday%20home.%20Access%3A%2030%20minutes%20from%20Aix-en-Provence%2C%2045%20minutes%20from%20Marseille-Provence%20international%20airport%2C%20and%20just%2010%20minutes%20from%20Lourmarin%20and%20the%20Luberon%20villages.%20We%20love%3A%20the%20location%2C%20the%20tranquillity%2C%20the%20charm%2C%20and%20the%20unique%20atmosphere%20of%20the%20property%2C%20perfect%20for%20year-round%20living%20or%20as%20a%20seasonal%20residence%20with%20attractive%20rental%20potential.%20Energy%20rate%20C178%20GES%20A5.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1777909398/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmordbv3z002m02s9onef3tpi/_MG_5866-HDR.jpg.jpg" class="card-img" alt="Vaugines charming house">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Vaugines, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Vaugines charming house</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>5 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1130000">€11,30,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmor7sls2000902s98omf3sty/" class="property-card-link signature-card group" data-region="provence" data-beds="4" data-search-info="A%20beautiful%20contemporary%20home%20set%20in%20a%20superb%20environment%20with%20panoramic%20views.%20Located%20on%20a%20hillside%20above%20a%20Proven%C3%A7al%20village%2C%20just%20a%20short%20distance%20from%20Avignon%2C%20this%20recent%20200%20sqm%20villa%20enjoys%20breathtaking%20views%20over%20the%20plain.%20Its%20contemporary%20architecture%20is%20defined%20by%20clean%2C%20geometric%20volumes%2C%20a%20flat%20roof%2C%20and%20a%20sleek%2C%20minimalist%20composition.%20The%20design%20emphasises%20strong%20horizontal%20lines%2C%20enhanced%20by%20a%20continuous%20terrace%20and%20expansive%20floor-to-ceiling%20glazing%20that%20maximises%20natural%20light%20and%20creates%20a%20seamless%20connection%20with%20the%20outdoors.%20The%20use%20of%20understated%2C%20contrasting%20materials%E2%80%94such%20as%20light-rendered%20fa%C3%A7ades%20and%20stone%20cladding%E2%80%94adds%20texture%20and%20elegance%20while%20blending%20harmoniously%20into%20the%20surrounding%20landscape.%20This%20architectural%20style%20highlights%20functionality%2C%20simplicity%2C%20and%20openness%2C%20key%20principles%20of%20current%20design.%20The%20property%20enjoys%20exceptional%20views%20of%20the%20Dentelles%20de%20Montmirail%2C%20Mont%20Ventoux%2C%20Monts%20du%20Vaucluse%2C%20Luberon%2C%20and%20Alpilles%20mountain%20range.%20Flooded%20with%20natural%20light%2C%20the%20living%20areas%20are%20oriented%20towards%20this%20remarkable%20panorama%2C%20offering%20a%20truly%20striking%20perspective.%20All%20rooms%20feature%20large%20double-glazed%20windows%2C%20enhancing%20the%20sense%20of%20space%20and%20openness.%20The%20house%20offers%20high-quality%20features%2C%20including%20a%20reversible%20heat%20pump%2C%20underfloor%20heating%20and%20cooling%2C%20...%20It%20also%20benefits%20from%20a%20double%20garage.%20Outside%2C%20a%203%20%C3%97%2025%20m%20lap%20pool%20enhances%20the%20landscaped%20garden.%20Nearby%3A%20Avignon%20TGV%20station%20is%20just%2025%20minutes%20away%2C%20the%20A9%20motorway%2010%20minutes%2C%20and%20Marseille-Provence%20international%20airport%20approximately%201%20hour%20and%2015%20minutes.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1777901048/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmor7sls2000902s98omf3sty/photo_e242a1026541fbb072b62d190d2788d9.jpg.jpg" class="card-img" alt="Rochefort-du-Gard architect house">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Rochefort-du-Gard, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Rochefort-du-Gard architect house</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>4 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="990000">€9,90,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmor7cbhi00qm02r310moue16/" class="property-card-link signature-card group" data-region="provence" data-beds="5" data-search-info="Nearby%20Puyricard%2C%20contemporary%20architecture%20in%20perfect%20harmony%20with%20nature.%20At%20first%20glance%2C%20the%20architectural%20design%20is%20characterised%20by%20bold%20horizontal%20forms%2C%20a%20flat%20roof%20with%20pronounced%20overhangs%2C%20and%20a%20fluid%20layout%20that%20opens%20out%20onto%20the%20outdoors.%20The%20design%20favours%20the%20simplicity%20of%20geometric%20forms%2C%20in%20a%20resolutely%20modern%20spirit.%20The%20fa%C3%A7ades%2C%20clad%20in%20light-coloured%20render%2C%20capture%20the%20light%20and%20contrast%20subtly%20with%20the%20dark%20joinery%2C%20enhancing%20the%20project%E2%80%99s%20elegance.%20A%20perfectly%20balanced%20relationship%20between%20interior%20and%20exterior.%20The%20wide%2C%20continuous%20bay%20windows%20blur%20the%20boundaries%20between%20the%20interior%20and%20the%20garden.%20They%20provide%20constant%20light%2C%20visual%20transparency%2C%20and%20a%20continuous%20immersion%20in%20the%20wooded%20landscape.%20The%20continuous%20terrace%20naturally%20extends%20the%20living%20spaces%2C%20encouraging%20a%20fluid%20flow%20between%20indoors%20and%20outdoors.%20A%20successful%20integration%20into%20the%20landscape.%20Set%20in%20the%20heart%20of%20a%20wooded%20plot%2C%20the%20house%20blends%20discreetly%20into%20its%20surroundings.%20The%20existing%20trees%20have%20been%20preserved%20and%20play%20a%20full%20part%20in%20the%20atmosphere%20of%20the%20site%2C%20providing%20shade%2C%20coolness%20and%20privacy.%20A%20warm%2C%20contemporary%20aesthetic.%20Despite%20the%20clean%20lines%20of%20its%20design%2C%20the%20house%20exudes%20a%20genuine%20sense%20of%20comfort%20and%20serenity.%20The%20play%20of%20light%20in%20the%20evening%2C%20visible%20through%20the%20large%20windows%2C%20reveals%20a%20vibrant%2C%20warm%20and%20lived-in%20architectural%20design.%20In%20summary%3A%20a%20home%20that%20combines%20modernity%2C%20elegance%20and%20a%20certain%20art%20de%20vivre%2C%20designed%20to%20make%20the%20most%20of%20the%20light%20and%20the%20surrounding%20natural%20environment.%20Valid%20planning%20permission%20for%20a%20swimming%20pool.%20Energy%20rate%20A62%20GES%20A1.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="https://res.cloudinary.com/elementary-media/image/upload/v1777899393/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmor7cbhi00qm02r310moue16/IMG_2308%202.JPG.jpg" class="card-img" alt="Le Puy-Sainte-Réparade architect house">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Le Puy-Sainte-Réparade, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Le Puy-Sainte-Réparade architect house</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>5 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1180000">€11,80,000</span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="./cmoqqbuvl00ky02r3cn48atww/" class="property-card-link signature-card group" data-region="provence" data-beds="6" data-search-info="Just%20minutes%20from%20the%20historic%20centre%20of%20Cucuron%2C%20set%20within%20an%20unspoilt%20natural%20environment%2C%20this%20exceptional%20property%20extends%20over%20nearly%20five%20hectares%20in%20an%20elevated%20position%2C%20offering%20spectacular%20panoramic%20views%20reaching%20as%20far%20as%20Sainte-Victoire.%20Located%20in%20one%20of%20the%20most%20sought-after%20villages%20of%20the%20southern%20Luberon%2C%20in%20immediate%20proximity%20to%20Lourmarin%2C%20the%20property%20embodies%20the%20elegance%20and%20authenticity%20of%20the%20Proven%C3%A7al%20art%20of%20living.%20The%20estate%20comprises%20two%20south-facing%20residences%3A%20a%20main%20house%20of%20approximately%20270%20sqm%20and%20a%20secondary%20stone%20house%20of%20around%20210%20sqm.%20The%20main%20residence%2C%20dating%20back%20to%20the%2016th%20century%2C%20has%20evolved%20over%20time%20while%20preserving%20remarkable%20period%20features%2C%20including%20vaulted%20rooms%2C%20fireplaces%2C%20stone%20staircases%2C%20and%20original%20openings.%20It%20now%20offers%20generous%20volumes%20with%20seven%20rooms%2C%20including%20four%20bedrooms%2C%20a%20kitchen%2C%20and%20a%20superb%20vaulted%20living%20room%20with%20a%20fireplace.%20A%20large%20partially%20renovated%20space%20provides%20excellent%20potential%20for%20further%20development%2C%20whether%20as%20an%20impressive%20reception%20room%20or%20a%20principal%20suite.%20To%20the%20rear%2C%20a%20closed%20garage%20also%20offers%20potential%20for%20extension.%20The%20terraces%2C%20widely%20open%20to%20the%20surrounding%20landscape%2C%20lead%20to%20a%20distinctive%20lower%20level%20featuring%20an%20independent%20bedroom%20carved%20into%20the%20rock%2C%20along%20with%20cellars%20and%20technical%20spaces.%20The%20second%20residence%2C%20dating%20from%20the%2017th%20and%2018th%20centuries%2C%20is%20perfectly%20suited%20for%20hosting%20guests.%20It%20offers%20five%20rooms%2C%20including%20two%20bedrooms%2C%20a%20study%2C%20a%20workshop%2C%20a%20kitchen%2C%20and%20a%20spacious%20vaulted%20room.%20Several%20intimate%20terraces%2C%20including%20one%20partially%20covered%20by%20a%20former%20rural%20canopy%2C%20complete%20this%20charming%20ensemble.%20Below%2C%20the%20swimming%20pool%20is%20beautifully%20integrated%20into%20the%20landscape%20and%20enjoys%20exceptional%20views%20in%20complete%20privacy.%20Aix-en-Provence%2C%20its%20TGV%20station%2C%20and%20Marseille-Provence%20International%20Airport%20are%20all%20within%20approximately%2050%20minutes%E2%80%99%20drive.%20Our%20view%3A%20a%20rare%20and%20characterful%20property%20offering%20a%20prime%20location%2C%20extensive%20land%20suitable%20for%20agricultural%20use%20(olive%20grove%2C%20rural%20project)%2C%20and%20outstanding%20potential.%20Some%20renovation%20work%20will%20further%20enhance%20this%20unique%20estate.%20In%20partnership%20with%20our%20London-based%20office%2C%20VIP%20Real%20Estate.">
+        <div class="card-image-wrapper">
+          <img src="../../images/property_cucuron.png" class="card-img" alt="Cucuron historic property">
+          <div class="flag-strip flag-fr">
+            
+              <div class="flag-strip-segment segment-1"></div>
+              <div class="flag-strip-segment segment-2"></div>
+              <div class="flag-strip-segment segment-3"></div>
+            
+          </div>
+          <div class="card-location-overlay">
+            Cucuron, France
+          </div>
+          <div class="card-hover-overlay">
+            <div class="card-hover-circle">
+              <span>View</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-divider-wrapper">
+            <div class="card-divider-line"></div>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-title">Cucuron historic property</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="card-arrow-icon"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <div class="card-specs-row">
+            <span>6 Beds</span>
+            <span class="specs-bullet">|</span>
+            <span>France</span>
+            <span class="specs-bullet">|</span>
+            <span class="price-val-converted" data-price-eur="1650000">€16,50,000</span>
+          </div>
+        </div>
+      </a>
+    
+      </div>
+    </section>
+
+    <!-- Let Us Tell the Story of Your Property CTA -->
+    <section class="showcase-banner" style="height: 50vh;">
+      <div class="showcase-banner-bg-wrapper">
+        <img src="https://res.cloudinary.com/elementary-media/image/upload/v1782233757/routeroyal/organisations/flig032vqbk70a502bbb8on9/properties/cmpiufe7t00og02p6md73i0ab/Route%20de%20Villelaure_STONE%20INVESTMENT__MG_1835-HDR.jpg.jpg" class="showcase-banner-img" alt="Contact Our Agency">
+        <div class="showcase-banner-overlay"></div>
+      </div>
+      <div class="showcase-banner-content text-center">
+        <h2 class="showcase-banner-title" style="font-size: clamp(2rem, 4vw, 3rem);">Let Us Tell the Story of Your Property</h2>
+        <div class="pt-8">
+          <a href="../contact/" class="showcase-banner-btn">Contact Our Agency</a>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+  
+    <footer class="site-footer">
+      <div class="container footer-newsletter-row">
+        <div class="newsletter-info">
+          <h4 class="newsletter-title">Live Inspired</h4>
+          <p class="newsletter-text">
+            Subscribe to receive our latest property selections and market insights.
+          </p>
+        </div>
+        <div class="newsletter-form-wrapper">
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="container footer-top">
+        <div>
+          <h4 class="footer-title">Head Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Indian Ocean Office</h4>
+          <p class="footer-text">123 Prestige Avenue<br>Your City, Country</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Collection</h4>
+          <ul class="footer-list">
+            <li><a href="../../en/properties/?region=mauritius">Mauritius</a></li>
+            <li><a href="../../en/properties/?region=provence">Provence</a></li>
+            <li><a href="../../en/projects/">New Developments</a></li>
+            <li><a href="../../en/news/">The Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Corporate</h4>
+          <ul class="footer-list">
+            <li><a href="../../en/about/">About</a></li>
+            <li><a href="../../en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="container footer-bottom">
+        <p class="footer-copyright">© 2026 Aurelia Luxury Estates. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../../en/privacy/">Privacy Policy</a>
+          <a href="../../en/terms/">Terms of Use</a>
+          <a href="../../en/gdpr/">GDPR</a>
+          <a href="../../en/cookies/">Cookies</a>
+          <a href="../../en/legal/">Legal Notice</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/33616641604?text=Bonjour%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20properties." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-11.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+    <script src="../../js/app.js?v=1.0.2"></script>
+  
+</body>
+</html>
